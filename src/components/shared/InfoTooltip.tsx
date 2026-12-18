@@ -11,7 +11,7 @@ export function InfoTooltip({ text, label = 'More information' }: InfoTooltipPro
       <button
         type="button"
         aria-label={label}
-        className="inline-flex h-4 w-4 items-center justify-center rounded-full text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 cursor-help"
+        className="inline-flex h-4 w-4 items-center justify-center rounded-full text-ink-muted hover:text-info focus:outline-none focus:ring-2 focus:ring-info/30 cursor-help transition-colors"
       >
         <Info className="h-3.5 w-3.5" />
       </button>

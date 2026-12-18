@@ -1,19 +1,9 @@
 import { useLocation } from 'react-router-dom'
-import { Calendar, Languages, Menu, RefreshCw, Wheat } from 'lucide-react'
-import { COMMODITY_LIST } from '@/data/commodities'
-import type { CommodityId } from '@/data/types'
+import { Menu, RefreshCw } from 'lucide-react'
 import { useMarket } from '@/context/useMarket'
-import { CROP_NAMES_I18N, TRANSLATIONS, type AppLanguage } from '@/i18n/translations'
-import { Badge } from '@/components/ui/badge'
+import { TRANSLATIONS, type AppLanguage } from '@/i18n/translations'
 import { Button } from '@/components/ui/button'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { cn, formatINR } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 
 const LANG_OPTIONS: { value: AppLanguage; short: string }[] = [
   { value: 'en', short: 'EN' },
@@ -25,18 +15,16 @@ export function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
   const { pathname } = useLocation()
   const {
     commodityId,
-    setCommodityId,
     dataScope,
+    setDataScope,
     viewState,
     refreshFeed,
-    backendConnected,
     commodityComparisons,
     language,
     setLanguage,
   } = useMarket()
 
   const t = TRANSLATIONS[language]
-  const cropNames = CROP_NAMES_I18N[language]
 
   const titles: Record<string, string> = {
     '/': t.nav.overview,
@@ -54,82 +42,55 @@ export function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
   const latestObsDate = activeComp?.latest_date
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-surface/95 backdrop-blur-sm">
-      <div className="flex h-16 flex-nowrap items-center justify-between gap-3 px-4 sm:px-6">
-        {/* Left: Mobile Drawer Button + Page Title + Freshness Indicator */}
+    <header className="sticky top-0 z-20 border-b border-border bg-surface">
+      <div className="flex h-14 flex-nowrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Left: Mobile Drawer Button + Page Title + Quiet Freshness Indicator */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenMobile}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-ink-secondary hover:bg-surface-muted lg:hidden cursor-pointer"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-ink-secondary hover:bg-surface-muted lg:hidden cursor-pointer"
             aria-label="Open menu"
           >
             <Menu className="h-4 w-4" />
           </button>
 
-          <div className="flex items-center gap-2.5 min-w-0">
-            <h1 className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">
+          <div className="flex items-baseline gap-2.5 min-w-0">
+            <h1 className="truncate text-[15px] font-semibold tracking-tight text-ink">
               {pageTitle}
             </h1>
             {dataScope === 'synthetic_demo' ? (
-              <Badge variant="amber" className="hidden md:inline-flex text-[10px] whitespace-nowrap">
-                Demo Preview Data
-              </Badge>
+              <button
+                type="button"
+                onClick={() => setDataScope('genuine')}
+                className="hidden sm:inline text-xs font-medium text-amber-text hover:underline cursor-pointer whitespace-nowrap"
+              >
+                Demo mode · Switch to genuine
+              </button>
             ) : (
-              <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-border bg-canvas px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary tabular-nums whitespace-nowrap">
-                <Calendar className="h-3 w-3 text-brand" />
-                {latestObsDate ? `Latest: ${latestObsDate} · Historical` : t.freshnessBadge}
-              </span>
+              latestObsDate && (
+                <span className="hidden sm:inline text-xs text-ink-muted tabular-nums whitespace-nowrap">
+                  Latest quote {latestObsDate} · Historical
+                </span>
+              )
             )}
           </div>
         </div>
 
-        {/* Right: Quick Crop Switcher + Trilingual Switch + Refresh */}
+        {/* Right: Clean Language Toggle + Refresh */}
         <div className="flex flex-nowrap items-center gap-2 shrink-0 whitespace-nowrap">
-          <Select value={commodityId} onValueChange={(v) => setCommodityId(v as CommodityId)}>
-            <SelectTrigger
-              className="hidden sm:flex w-[196px] h-9 whitespace-nowrap"
-              aria-label="Select crop"
-            >
-              <div className="flex items-center gap-1.5 truncate">
-                <Wheat className="h-3.5 w-3.5 text-brand shrink-0" />
-                <SelectValue />
-              </div>
-            </SelectTrigger>
-            <SelectContent>
-              {COMMODITY_LIST.map((item) => {
-                const liveComp = commodityComparisons.find((c) => c.commodity_slug === item.id)
-                const priceTxt =
-                  dataScope === 'genuine' && backendConnected && liveComp?.latest_modal_price != null
-                    ? formatINR(liveComp.latest_modal_price)
-                    : dataScope === 'synthetic_demo' && item.benchmarkModal != null
-                      ? formatINR(item.benchmarkModal)
-                      : null
-                return (
-                  <SelectItem key={item.id} value={item.id}>
-                    <span className="font-medium">{cropNames[item.id]}</span>
-                    {priceTxt && (
-                      <span className="ml-1.5 text-ink-muted tabular-nums">({priceTxt})</span>
-                    )}
-                  </SelectItem>
-                )
-              })}
-            </SelectContent>
-          </Select>
-
           <div
-            className="inline-flex h-9 shrink-0 items-center rounded-lg border border-border bg-surface-muted p-0.5"
+            className="inline-flex h-8 shrink-0 items-center rounded-lg border border-border bg-canvas p-0.5"
             role="group"
             aria-label="Language"
           >
-            <Languages className="mx-1.5 h-3.5 w-3.5 text-ink-muted hidden sm:block shrink-0" />
             {LANG_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => setLanguage(opt.value)}
                 className={cn(
-                  'rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
+                  'rounded-md px-2 py-1 text-[11.5px] font-medium transition-colors cursor-pointer whitespace-nowrap',
                   language === opt.value
                     ? 'bg-surface text-ink shadow-2xs'
                     : 'text-ink-muted hover:text-ink'
@@ -141,12 +102,12 @@ export function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
           </div>
 
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
             onClick={refreshFeed}
             title="Refresh data"
             aria-label="Refresh data"
-            className="shrink-0 h-9 w-9"
+            className="shrink-0 h-8 w-8 text-ink-secondary hover:text-ink"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', viewState === 'loading' && 'animate-spin')} />
           </Button>

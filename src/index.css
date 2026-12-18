@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-canvas: #F8FAFC;
@@ -19,11 +19,20 @@
   --color-brand-soft: #ECFDF5;
   --color-brand-border: #A7F3D0;
 
-  --color-amber-text: #92400E;
+  --color-info: #2563EB;
+  --color-info-soft: #EFF6FF;
+  --color-info-border: #BFDBFE;
+
+  --color-success: #059669;
+  --color-success-soft: #ECFDF5;
+  --color-success-border: #A7F3D0;
+
+  --color-amber-text: #B45309;
+  --color-amber-accent: #D97706;
   --color-amber-soft: #FFFBEB;
   --color-amber-border: #FDE68A;
 
-  --color-danger-text: #991B1B;
+  --color-danger-text: #DC2626;
   --color-danger-soft: #FEF2F2;
   --color-danger-border: #FECACA;
 }
@@ -51,10 +60,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D0D7CB;
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #AEB8A7;
+  background: #94A3B8;
 }
