@@ -159,7 +159,7 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
     mandis: {
       title: 'Compare Mandis & Varieties',
       subtitle: 'Search verified Maharashtra APMCs, inspect recorded variety quotes, and estimate net take-home.',
-      searchPlaceholder: 'Search mandi name, district, or APMC code...',
+      searchPlaceholder: 'Search mandi or district...',
       varietyWarning:
         'Quality & Variety Note: Mandi lots differ by variety and grade (such as FAQ vs Non-FAQ). Check the variety breakdown below before comparing rates across markets.',
       calcToggle: 'Estimate Net Take-Home',

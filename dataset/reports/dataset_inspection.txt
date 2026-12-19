@@ -1,0 +1,553 @@
+============================================================================================
+KRISHINIRNAY AI - RAW PARQUET DATASET INSPECTION REPORT (2015-2025)
+============================================================================================
+Source directory           : D:\sipna hackthon\dataset\raw
+Parquet files discovered   : 11
+Total dataset size         : 544,027,248 bytes (518.82 MiB)
+Total combined records     : 47,626,130
+Combined date range        : 2015-01-01 to 2025-12-31
+Arrival quantity column?   : NO (0 / 11 files contain an arrival quantity/volume column; only Arrival_Date exists)
+Distinct States/UTs        : 33
+Distinct (State, District) : 643
+Distinct Markets (Mandis)  : 6,232
+Distinct Commodities       : 373
+Total runtime (streaming)  : 126.37s
+
+--------------------------------------------------------------------------------------------
+1. YEARLY FILE-BY-FILE INSPECTION
+--------------------------------------------------------------------------------------------
+
+FILE: mandi_daily_2015.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2015.parquet
+  Size                   : 40,796,052 bytes (38.91 MiB)
+  Records                : 3,673,823
+  Arrival Quantity Col   : NO
+  Date Range             : 2015-01-01 to 2015-12-31 (out-of-year=0)
+  Geography/Commodities  : states=32, districts=562, markets=2838, commodities=309
+  Maharashtra / Vidarbha : Maharashtra=225,377 rows, Vidarbha-5=42,485 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=195, positive_modal_range=[0.29, 1275000.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=139,675 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=135,416 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2015-01-01 | State=Andhra Pradesh | District=East Godavari | Market=Alamuru | Commodity=Paddy (Dhan)(Common) (Code=2) | Variety=Paddy | Grade=FAQ | Min=1360.0, Max=1400.0, Modal=1360.0
+    [2] Date=2015-01-01 | State=Andhra Pradesh | District=Nellore | Market=Venkatagiri | Commodity=Paddy (Dhan)(Common) (Code=2) | Variety=MTU-1010 | Grade=Medium | Min=1360.0, Max=1400.0, Modal=1380.0
+    [3] Date=2015-01-01 | State=Andhra Pradesh | District=Visakhapatnam | Market=Yellamanchili | Commodity=Paddy (Dhan)(Common) (Code=2) | Variety=Paddy | Grade=Medium | Min=1360.0, Max=1400.0, Modal=1360.0
+    [4] Date=2015-01-01 | State=Assam | District=Barpeta | Market=Bohorihat | Commodity=Lentil (Masur)(Whole) (Code=63) | Variety=Masur Dal | Grade=FAQ | Min=7000.0, Max=7800.0, Modal=7400.0
+    [5] Date=2015-01-01 | State=Gujarat | District=Banaskanth | Market=Amirgadh | Commodity=Bajra (Pearl Millet/Cumbu) (Code=28) | Variety=Other | Grade=FAQ | Min=1170.0, Max=1180.0, Modal=1175.0
+
+FILE: mandi_daily_2016.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2016.parquet
+  Size                   : 40,483,565 bytes (38.61 MiB)
+  Records                : 3,634,455
+  Arrival Quantity Col   : NO
+  Date Range             : 2016-01-01 to 2016-12-31 (out-of-year=0)
+  Geography/Commodities  : states=31, districts=551, markets=2852, commodities=307
+  Maharashtra / Vidarbha : Maharashtra=330,503 rows, Vidarbha-5=61,215 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=281, positive_modal_range=[0.3, 1125000.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=172,494 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=170,941 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2016-01-01 | State=Assam | District=Barpeta | Market=Bohorihat | Commodity=Jute (Code=16) | Variety=TD-5 | Grade=FAQ | Min=4550.0, Max=5000.0, Modal=4775.0
+    [2] Date=2016-01-01 | State=Gujarat | District=Rajkot | Market=Jasdan | Commodity=Wheat (Code=1) | Variety=2189 No. 2 | Grade=FAQ | Min=1850.0, Max=2345.0, Modal=2125.0
+    [3] Date=2016-01-01 | State=Haryana | District=Faridabad | Market=Faridabad | Commodity=Cauliflower (Code=34) | Variety=Cauliflower | Grade=FAQ | Min=800.0, Max=1000.0, Modal=900.0
+    [4] Date=2016-01-01 | State=Haryana | District=Jind | Market=New Grain Market , Jind | Commodity=Cotton (Code=15) | Variety=American | Grade=FAQ | Min=4670.0, Max=4920.0, Modal=4750.0
+    [5] Date=2016-01-01 | State=Kerala | District=Alappuzha | Market=Harippad | Commodity=Onion (Code=23) | Variety=Other | Grade=FAQ | Min=5000.0, Max=5500.0, Modal=5000.0
+
+FILE: mandi_daily_2017.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2017.parquet
+  Size                   : 45,767,840 bytes (43.65 MiB)
+  Records                : 4,089,861
+  Arrival Quantity Col   : NO
+  Date Range             : 2017-01-01 to 2017-12-31 (out-of-year=0)
+  Geography/Commodities  : states=32, districts=547, markets=2876, commodities=299
+  Maharashtra / Vidarbha : Maharashtra=364,745 rows, Vidarbha-5=57,685 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=342, positive_modal_range=[0.18, 1800000.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=117,873 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=113,580 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2017-01-01 | State=Jharkhand | District=Sahebgang | Market=Sahebganj | Commodity=Cabbage (Code=154) | Variety=Cabbage | Grade=FAQ | Min=600.0, Max=800.0, Modal=700.0
+    [2] Date=2017-01-01 | State=Karnataka | District=Kolar | Market=Chickkaballapura | Commodity=Brinjal (Code=35) | Variety=Brinjal | Grade=FAQ | Min=800.0, Max=1200.0, Modal=1000.0
+    [3] Date=2017-01-01 | State=Punjab | District=Patiala | Market=Nabha | Commodity=Apple (Code=17) | Variety=Other | Grade=Medium | Min=6500.0, Max=10000.0, Modal=8500.0
+    [4] Date=2017-01-01 | State=Uttar Pradesh | District=Ayodhya | Market=Faizabad | Commodity=Lentil (Masur)(Whole) (Code=63) | Variety=Masoor Gola | Grade=FAQ | Min=6550.0, Max=6700.0, Modal=6600.0
+    [5] Date=2017-01-01 | State=Uttar Pradesh | District=Muzaffarnagar | Market=Khatauli | Commodity=Mustard (Code=12) | Variety=Sarson (Black) | Grade=FAQ | Min=None, Max=None, Modal=3830.0
+
+FILE: mandi_daily_2018.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2018.parquet
+  Size                   : 47,699,034 bytes (45.49 MiB)
+  Records                : 4,285,826
+  Arrival Quantity Col   : NO
+  Date Range             : 2018-01-01 to 2018-12-31 (out-of-year=0)
+  Geography/Commodities  : states=32, districts=542, markets=2854, commodities=299
+  Maharashtra / Vidarbha : Maharashtra=365,277 rows, Vidarbha-5=59,882 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=487, positive_modal_range=[0.2, 11600000.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=20,407 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=14,671 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2018-01-01 | State=Chattisgarh | District=Kondagaon | Market=Makdi | Commodity=Maize (Code=4) | Variety=Local | Grade=FAQ | Min=950.0, Max=1100.0, Modal=1000.0
+    [2] Date=2018-01-01 | State=Gujarat | District=Morbi | Market=Vankaner | Commodity=Cummin Seed (Jeera) (Code=42) | Variety=Other | Grade=FAQ | Min=18000.0, Max=19000.0, Modal=18500.0
+    [3] Date=2018-01-01 | State=Haryana | District=Bhiwani | Market=Loharu | Commodity=Cotton (Code=15) | Variety=RCH-2 | Grade=FAQ | Min=5300.0, Max=5300.0, Modal=5300.0
+    [4] Date=2018-01-01 | State=Himachal Pradesh | District=Bilaspur | Market=Bilaspur | Commodity=Banana (Code=19) | Variety=Other | Grade=Medium | Min=2100.0, Max=2600.0, Modal=2300.0
+    [5] Date=2018-01-01 | State=Himachal Pradesh | District=Hamirpur | Market=Hamirpur | Commodity=Turnip (Code=341) | Variety=Other | Grade=FAQ | Min=500.0, Max=1500.0, Modal=1000.0
+
+FILE: mandi_daily_2019.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2019.parquet
+  Size                   : 47,920,226 bytes (45.70 MiB)
+  Records                : 4,319,450
+  Arrival Quantity Col   : NO
+  Date Range             : 2019-01-01 to 2019-12-31 (out-of-year=0)
+  Geography/Commodities  : states=30, districts=516, markets=2612, commodities=296
+  Maharashtra / Vidarbha : Maharashtra=327,994 rows, Vidarbha-5=54,621 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=1,143, positive_modal_range=[0.18, 1725000.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=14,621 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=10,777 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2019-01-01 | State=Gujarat | District=Jamnagar | Market=Jamnagar | Commodity=Castor Seed (Code=123) | Variety=Other | Grade=FAQ | Min=4000.0, Max=4865.0, Modal=4433.0
+    [2] Date=2019-01-01 | State=Haryana | District=Panchkula | Market=Barwala | Commodity=Tomato (Code=78) | Variety=Other | Grade=FAQ | Min=1500.0, Max=1500.0, Modal=1500.0
+    [3] Date=2019-01-01 | State=Himachal Pradesh | District=Kangra | Market=Kangra (Jaisinghpur) | Commodity=Lemon (Code=310) | Variety=Lemon | Grade=FAQ | Min=6000.0, Max=6000.0, Modal=6000.0
+    [4] Date=2019-01-01 | State=Himachal Pradesh | District=Kangra | Market=Kangra (Jassour) | Commodity=Carrot (Code=153) | Variety=Other | Grade=FAQ | Min=900.0, Max=1200.0, Modal=1050.0
+    [5] Date=2019-01-01 | State=Himachal Pradesh | District=Kullu | Market=Kullu | Commodity=Sponge gourd (Code=311) | Variety=Other | Grade=FAQ | Min=1400.0, Max=1800.0, Modal=1600.0
+
+FILE: mandi_daily_2020.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2020.parquet
+  Size                   : 39,159,466 bytes (37.35 MiB)
+  Records                : 3,548,553
+  Arrival Quantity Col   : NO
+  Date Range             : 2020-01-01 to 2020-12-31 (out-of-year=0)
+  Geography/Commodities  : states=26, districts=484, markets=2438, commodities=292
+  Maharashtra / Vidarbha : Maharashtra=297,127 rows, Vidarbha-5=40,991 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=697, positive_modal_range=[0.26, 1650000.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=3,516 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=5,339 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2020-01-01 | State=Gujarat | District=Dahod | Market=Dahod (Veg. Market) | Commodity=Potato (Code=24) | Variety=Potato | Grade=FAQ | Min=1000.0, Max=1700.0, Modal=1500.0
+    [2] Date=2020-01-01 | State=Haryana | District=Hissar | Market=Barwala (Hisar) | Commodity=Cabbage (Code=154) | Variety=Other | Grade=FAQ | Min=1500.0, Max=1500.0, Modal=1500.0
+    [3] Date=2020-01-01 | State=Himachal Pradesh | District=Kangra | Market=Kangra (Baijnath) | Commodity=Green Chilli (Code=87) | Variety=Green Chilly | Grade=FAQ | Min=3000.0, Max=4000.0, Modal=3000.0
+    [4] Date=2020-01-01 | State=Karnataka | District=Karwar (Uttar Kannad) | Market=Haliyala | Commodity=Maize (Code=4) | Variety=Hybrid/Local | Grade=FAQ | Min=1700.0, Max=1800.0, Modal=1780.0
+    [5] Date=2020-01-01 | State=Kerala | District=Ernakulam | Market=Kothamangalam | Commodity=Colacasia (Code=318) | Variety=Other | Grade=FAQ | Min=4500.0, Max=5000.0, Modal=4800.0
+
+FILE: mandi_daily_2021.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2021.parquet
+  Size                   : 42,202,301 bytes (40.25 MiB)
+  Records                : 3,827,438
+  Arrival Quantity Col   : NO
+  Date Range             : 2021-01-01 to 2021-12-31 (out-of-year=0)
+  Geography/Commodities  : states=28, districts=481, markets=2429, commodities=291
+  Maharashtra / Vidarbha : Maharashtra=359,465 rows, Vidarbha-5=45,362 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=578, positive_modal_range=[0.2, 1060960.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=2,352 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=4,811 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2021-01-01 | State=Chattisgarh | District=Janjgir | Market=Akaltara | Commodity=Paddy (Dhan)(Common) (Code=2) | Variety=Paddy Medium | Grade=FAQ | Min=1868.0, Max=1868.0, Modal=1868.0
+    [2] Date=2021-01-01 | State=Gujarat | District=Jamnagar | Market=Kalawad | Commodity=Cummin Seed (Jeera) (Code=42) | Variety=Other | Grade=FAQ | Min=7500.0, Max=11300.0, Modal=8500.0
+    [3] Date=2021-01-01 | State=Haryana | District=Ambala | Market=Naraingarh | Commodity=Grapes (Code=22) | Variety=Green | Grade=Medium | Min=7000.0, Max=10000.0, Modal=9000.0
+    [4] Date=2021-01-01 | State=Karnataka | District=Bangalore | Market=Bangalore | Commodity=Dry Chillies (Code=132) | Variety=Byadgi | Grade=FAQ | Min=32000.0, Max=35000.0, Modal=33500.0
+    [5] Date=2021-01-01 | State=Kerala | District=Kasargod | Market=Kanjangadu | Commodity=Cabbage (Code=154) | Variety=Cabbage | Grade=FAQ | Min=1800.0, Max=2400.0, Modal=2000.0
+
+FILE: mandi_daily_2022.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2022.parquet
+  Size                   : 49,824,082 bytes (47.52 MiB)
+  Records                : 4,476,887
+  Arrival Quantity Col   : NO
+  Date Range             : 2022-01-01 to 2022-12-31 (out-of-year=0)
+  Geography/Commodities  : states=30, districts=535, markets=2530, commodities=297
+  Maharashtra / Vidarbha : Maharashtra=370,332 rows, Vidarbha-5=49,949 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=378, positive_modal_range=[0.33, 191820849.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=4,630 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=8,244 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2022-01-01 | State=Chattisgarh | District=Durg | Market=Durg | Commodity=Potato (Code=24) | Variety=Potato | Grade=FAQ | Min=1400.0, Max=1600.0, Modal=1500.0
+    [2] Date=2022-01-01 | State=Gujarat | District=Ahmedabad | Market=Ahmedabad (Rajnagar sub yard) | Commodity=Coriander (Leaves) (Code=43) | Variety=Other | Grade=FAQ | Min=600.0, Max=1000.0, Modal=850.0
+    [3] Date=2022-01-01 | State=Haryana | District=Ambala | Market=Naraingarh | Commodity=Coriander (Leaves) (Code=43) | Variety=Coriander | Grade=FAQ | Min=1100.0, Max=2500.0, Modal=1700.0
+    [4] Date=2022-01-01 | State=Haryana | District=Bhiwani | Market=Bhiwani | Commodity=Tomato (Code=78) | Variety=Tomato | Grade=FAQ | Min=2200.0, Max=2500.0, Modal=2300.0
+    [5] Date=2022-01-01 | State=Himachal Pradesh | District=Hamirpur | Market=Hamirpur | Commodity=Potato (Code=24) | Variety=Other | Grade=FAQ | Min=900.0, Max=1000.0, Modal=950.0
+
+FILE: mandi_daily_2023.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2023.parquet
+  Size                   : 49,297,458 bytes (47.01 MiB)
+  Records                : 4,415,064
+  Arrival Quantity Col   : NO
+  Date Range             : 2023-01-01 to 2023-12-31 (out-of-year=0)
+  Geography/Commodities  : states=30, districts=527, markets=2641, commodities=298
+  Maharashtra / Vidarbha : Maharashtra=386,536 rows, Vidarbha-5=56,350 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=921, positive_modal_range=[0.07, 918421086.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=2,583 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=7,114 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2023-01-01 | State=Haryana | District=Jhajar | Market=Bahadurgarh | Commodity=Carrot (Code=153) | Variety=Other | Grade=FAQ | Min=1000.0, Max=1200.0, Modal=1100.0
+    [2] Date=2023-01-01 | State=Karnataka | District=Mandya | Market=K.R. Pet | Commodity=Tomato (Code=78) | Variety=Tomato | Grade=FAQ | Min=1000.0, Max=1000.0, Modal=1000.0
+    [3] Date=2023-01-01 | State=Maharashtra | District=Pune | Market=Pune | Commodity=Mint (Pudina) (Code=360) | Variety=Other | Grade=FAQ | Min=1.0, Max=4.0, Modal=2.0
+    [4] Date=2023-01-01 | State=Odisha | District=Kendrapara | Market=Chatta Krushak Bazar | Commodity=Tomato (Code=78) | Variety=Tomato | Grade=FAQ | Min=1400.0, Max=1500.0, Modal=1500.0
+    [5] Date=2023-01-01 | State=Odisha | District=Keonjhar | Market=Keonjhar (Dhekikote) | Commodity=Brinjal (Code=35) | Variety=Other | Grade=FAQ | Min=3000.0, Max=3000.0, Modal=3000.0
+
+FILE: mandi_daily_2024.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2024.parquet
+  Size                   : 69,018,866 bytes (65.82 MiB)
+  Records                : 5,527,169
+  Arrival Quantity Col   : NO
+  Date Range             : 2024-01-01 to 2024-12-31 (out-of-year=0)
+  Geography/Commodities  : states=29, districts=567, markets=3182, commodities=320
+  Maharashtra / Vidarbha : Maharashtra=356,114 rows, Vidarbha-5=57,530 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=1,514, positive_modal_range=[0.29, 917588483.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=6,754 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=5,404 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2024-01-04 | State=Punjab | District=Bhatinda | Market=Bhagta Bhai Ka | Commodity=Orange (Code=18) | Variety=Other | Grade=Medium | Min=1700.0, Max=1700.0, Modal=1700.0
+    [2] Date=2024-01-06 | State=Gujarat | District=Vadodara (Baroda) | Market=Padra | Commodity=Methi (Leaves) (Code=46) | Variety=Other | Grade=FAQ | Min=2500.0, Max=3250.0, Modal=2900.0
+    [3] Date=2024-01-09 | State=Punjab | District=Hoshiarpur | Market=Mukerian | Commodity=Banana (Code=19) | Variety=Banana - Ripe | Grade=Medium | Min=2600.0, Max=3200.0, Modal=2900.0
+    [4] Date=2024-01-15 | State=Haryana | District=Mahendragarh-Narnaul | Market=Mohindergarh | Commodity=Cucumbar (Kheera) (Code=159) | Variety=Cucumbar | Grade=FAQ | Min=1000.0, Max=1000.0, Modal=1000.0
+    [5] Date=2024-01-22 | State=Rajasthan | District=Kota | Market=Kota | Commodity=Paddy (Dhan)(Common) (Code=2) | Variety=Other | Grade=FAQ | Min=2901.0, Max=4100.0, Modal=3600.0
+
+FILE: mandi_daily_2025.parquet
+  Path                   : D:\sipna hackthon\dataset\raw\mandi_daily_2025.parquet
+  Size                   : 71,858,358 bytes (68.53 MiB)
+  Records                : 5,827,604
+  Arrival Quantity Col   : NO
+  Date Range             : 2025-01-01 to 2025-12-31 (out-of-year=0)
+  Geography/Commodities  : states=30, districts=583, markets=5488, commodities=338
+  Maharashtra / Vidarbha : Maharashtra=341,675 rows, Vidarbha-5=54,961 rows
+  Price Anomalies        : nonpositive_rows=0 (min<=0:0, max<=0:0, modal<=0:0, negative_any:0)
+  Price Order & Outliers : order_violations=0 (min>modal:0, modal>max:0, min>max:0), modal>100000=1,917, positive_modal_range=[0.05, 4000000.0]
+  Within-file Duplicates : identical_rows=0, duplicate_(State,District,Market,Commodity,Variety,Grade,Arrival_Date)_keys=0
+  Columns & Missing Values:
+    - State            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - District         | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Market           | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity        | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Variety          | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Grade            | string       | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Arrival_Date     | date32[day]  | nullable=False | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Min_Price        | double       | nullable=True  | nulls=4,418 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Max_Price        | double       | nullable=True  | nulls=4,718 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Modal_Price      | double       | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+    - Commodity_Code   | int64        | nullable=True  | nulls=0 | nans=0 | empty_str=0 | placeholder(-/NA/null)=0
+  First 5 Sample Records:
+    [1] Date=2025-12-30 | State=Tamil Nadu | District=Theni | Market=Theni (Uzhavar Sandhai ) APMC | Commodity=Chow Chow (Code=167) | Variety=Chow Chow | Grade=Local | Min=2400.0, Max=2400.0, Modal=2400.0
+    [2] Date=2025-12-31 | State=Punjab | District=Jalandhar | Market=Adampur APMC | Commodity=Potato (Code=24) | Variety=Local | Grade=FAQ | Min=200.0, Max=300.0, Modal=300.0
+    [3] Date=2025-01-03 | State=Tamil Nadu | District=Coimbatore | Market=Vadavalli (Uzhavar Sandhai ) | Commodity=Apple (Code=17) | Variety=American | Grade=Local | Min=18000.0, Max=20000.0, Modal=20000.0
+    [4] Date=2025-01-08 | State=Telangana | District=Warangal | Market=Warangal | Commodity=Tomato (Code=78) | Variety=Tomato | Grade=FAQ | Min=1000.0, Max=1500.0, Modal=1250.0
+    [5] Date=2025-01-09 | State=Tamil Nadu | District=Coimbatore | Market=Vadavalli (Uzhavar Sandhai ) | Commodity=Chow Chow (Code=167) | Variety=Chow Chow | Grade=Local | Min=2200.0, Max=2600.0, Modal=2600.0
+
+--------------------------------------------------------------------------------------------
+2. TARGET COMMODITY AVAILABILITY & DATE COVERAGE (ALL INDIA + MAHARASHTRA + VIDARBHA-5)
+--------------------------------------------------------------------------------------------
+Primary AGMARKNET commodity labels mapped:
+  * Soybean  ('Soyabean', codes=[13]) -> total=649,082 | states=16 | markets=1218 | MH=210,235 | Vidarbha5=57,629 | range=2015-01-01..2025-12-31 | nonpos_modal=0 | order_viol=0
+      yearly: 2015:54,010, 2016:56,279, 2017:63,380, 2018:57,357, 2019:59,536, 2020:43,854, 2021:47,759, 2022:62,178, 2023:62,575, 2024:75,819, 2025:66,335
+  * Wheat    ('Wheat', codes=[1]) -> total=1,828,390 | states=20 | markets=2486 | MH=229,879 | Vidarbha5=40,222 | range=2015-01-01..2025-12-31 | nonpos_modal=0 | order_viol=0
+      yearly: 2015:157,276, 2016:153,881, 2017:179,588, 2018:182,592, 2019:180,216, 2020:132,445, 2021:149,528, 2022:171,135, 2023:157,883, 2024:174,989, 2025:188,857
+  * Cotton   ('Cotton', codes=[15]) -> total=465,788 | states=14 | markets=1038 | MH=58,402 | Vidarbha5=20,863 | range=2015-01-01..2025-12-31 | nonpos_modal=0 | order_viol=0
+      yearly: 2015:60,312, 2016:62,274, 2017:63,036, 2018:53,313, 2019:41,141, 2020:27,788, 2021:25,025, 2022:34,941, 2023:41,926, 2024:31,559, 2025:24,473
+  * Maize    ('Maize', codes=[4]) -> total=811,349 | states=26 | markets=2032 | MH=113,067 | Vidarbha5=7,014 | range=2015-01-01..2025-12-31 | nonpos_modal=0 | order_viol=0
+      yearly: 2015:82,659, 2016:82,523, 2017:94,664, 2018:84,942, 2019:71,615, 2020:55,307, 2021:55,371, 2022:67,035, 2023:67,517, 2024:76,948, 2025:72,768
+  * Tur      ('Arhar (Tur/Red Gram)(Whole)', codes=[49]) -> total=514,500 | states=22 | markets=1406 | MH=178,395 | Vidarbha5=52,665 | range=2015-01-01..2025-12-31 | nonpos_modal=0 | order_viol=0
+      yearly: 2015:45,239, 2016:60,430, 2017:67,157, 2018:57,552, 2019:48,365, 2020:34,593, 2021:38,454, 2022:48,969, 2023:40,695, 2024:34,859, 2025:38,187
+  * Chana    ('Bengal Gram (Gram)(Whole)', codes=[6]) -> total=965,462 | states=22 | markets=1708 | MH=221,581 | Vidarbha5=48,138 | range=2015-01-01..2025-12-31 | nonpos_modal=0 | order_viol=0
+      yearly: 2015:66,943, 2016:81,651, 2017:95,277, 2018:104,764, 2019:106,568, 2020:77,414, 2021:84,714, 2022:98,599, 2023:88,427, 2024:74,614, 2025:86,491
+
+Related Variant Commodities in Dataset (kept separate from primary raw crops):
+  - Tur_Variant    ('Red Gram', codes=[7]) -> total=26,207 | MH=0 | Vidarbha5=0 | range=2015-01-01..2025-12-31
+  - Tur_Variant    ('Arhar Dal (Tur Dal)', codes=[260]) -> total=181,424 | MH=2,564 | Vidarbha5=7 | range=2015-01-01..2025-12-31
+  - Tur_Variant    ('Pegeon Pea (Arhar Fali)', codes=[301]) -> total=15,723 | MH=0 | Vidarbha5=0 | range=2015-01-01..2025-12-30
+  - Chana_Variant  ('Kabuli Chana (Chickpeas-White)', codes=[362]) -> total=65,682 | MH=11 | Vidarbha5=11 | range=2015-01-01..2025-12-31
+  - Chana_Variant  ('Bengal Gram Dal (Chana Dal)', codes=[263]) -> total=87,683 | MH=2,349 | Vidarbha5=1 | range=2015-01-01..2025-12-31
+  - Chana_Variant  ('Gram Raw (Chholia)', codes=[359]) -> total=8,827 | MH=0 | Vidarbha5=0 | range=2015-01-01..2025-12-31
+  - Cotton_Variant ('Cotton Seed', codes=[99]) -> total=3,193 | MH=1 | Vidarbha5=0 | range=2015-01-01..2025-12-31
+  - Wheat_Variant  ('Wheat Atta', codes=[287]) -> total=21,130 | MH=0 | Vidarbha5=0 | range=2015-01-01..2025-12-31
+
+--------------------------------------------------------------------------------------------
+3. STATE & DISTRICT COVERAGE SUMMARY (TOP-LEVEL COMBINED 2015-2025)
+--------------------------------------------------------------------------------------------
+State / UT                            Records  Districts    Markets  Commodities Date Range
+Uttar Pradesh                       9,389,257         74        436          173 2015-01-01..2025-12-31
+Kerala                              5,064,873         15        606          150 2015-01-01..2025-12-31
+Maharashtra                         3,725,145         34        627          150 2015-01-01..2025-12-31
+Tamil Nadu                          3,667,255         36        613          144 2015-01-01..2025-12-31
+Punjab                              3,548,334         23        347          157 2015-01-01..2025-12-31
+Madhya Pradesh                      3,415,668         51        624          223 2015-01-01..2025-12-31
+Gujarat                             2,764,079         31        443          175 2015-01-01..2025-12-31
+Haryana                             2,187,500         21        237          150 2015-01-01..2025-12-31
+Rajasthan                           2,181,841         50        396          149 2015-01-01..2025-12-31
+Karnataka                           1,924,542         27        242          161 2015-01-01..2025-12-31
+West Bengal                         1,866,503         24        147           96 2015-01-01..2025-12-31
+Odisha                              1,438,634         30        165          163 2015-01-01..2025-12-31
+Himachal Pradesh                    1,123,388         10         77           89 2015-01-01..2025-12-31
+Telangana                           1,057,945         13        254          190 2015-01-01..2025-12-31
+Chattisgarh                           625,540         27        300          158 2015-01-01..2025-12-31
+Tripura                               568,379          9         53           97 2015-01-01..2025-12-31
+Uttrakhand                            567,924          6         22          122 2015-01-01..2025-11-05
+Andhra Pradesh                        565,007         16        225          127 2015-01-01..2025-12-31
+Jammu and Kashmir                     375,001         12         29           90 2015-01-01..2025-12-31
+NCT of Delhi                          351,883          1         14          126 2015-01-01..2025-12-31
+Jharkhand                             325,066         21         27           84 2015-01-01..2023-01-24
+Assam                                 254,489         25         99          104 2015-01-01..2025-12-31
+Bihar                                 184,035         39        115          131 2015-01-19..2025-12-31
+Manipur                               108,854          5         10           29 2015-01-05..2025-12-30
+Goa                                    89,881          2         16           39 2015-01-01..2025-12-31
+Meghalaya                              89,661         10         29           87 2015-01-01..2025-12-30
+Nagaland                               77,752         12         37           76 2015-01-28..2025-12-31
+Chandigarh                             31,458          1          3           26 2015-01-02..2025-12-31
+Pondicherry                            27,722          2          4           23 2015-01-02..2025-12-31
+Mizoram                                13,141          2          4           66 2015-01-27..2019-11-28
+Andaman and Nicobar                    11,679          3          4           73 2015-04-09..2024-12-31
+Uttarakhand                             1,872          6         22           58 2025-11-29..2025-12-31
+Arunachal Pradesh                       1,822          5          5           21 2015-03-03..2025-11-04
+
+--------------------------------------------------------------------------------------------
+4. MAHARASHTRA & TARGET VIDARBHA DISTRICTS (AKOLA, AMRAVATI, NAGPUR, WASHIM, YAVATMAL)
+--------------------------------------------------------------------------------------------
+Total Maharashtra records  : 3,725,145
+Maharashtra raw districts  : 34 -> ['Ahmednagar', 'Akola', 'Amarawati', 'Beed', 'Bhandara', 'Buldhana', 'Chandrapur', 'Chattrapati Sambhajinagar', 'Dharashiv (Usmanabad)', 'Dhule', 'Gadchiroli', 'Gondiya', 'Hingoli', 'Jalana', 'Jalgaon', 'Kolhapur', 'Latur', 'Mumbai', 'Murum', 'Nagpur', 'Nanded', 'Nandurbar', 'Nashik', 'Parbhani', 'Pune', 'Raigad', 'Ratnagiri', 'Sangli', 'Satara', 'Sholapur', 'Thane', 'Vashim', 'Wardha', 'Yavatmal']
+Maharashtra distinct mandis: 627
+NOTE ON DISTRICT SPELLINGS : Dataset uses 'Amarawati' (not 'Amravati') and 'Vashim' (not 'Washim').
+
+District: Akola (raw labels=['Akola']) | Markets=12 | Total Records=48,381
+  - Akola                               | rows= 23,849 | years=11 (2015-01-01..2025-11-04) | commodities=26 | targets: [Chana=3,576, Cotton=339, Maize=797, Soybean=2,609, Tur=2,661, Wheat=3,650]
+  - Telhara                             | rows=  6,439 | years=11 (2015-01-03..2025-10-14) | commodities= 9 | targets: [Chana=1,130, Cotton=413, Maize=69, Soybean=1,094, Tur=1,116, Wheat=1,107]
+  - Murtizapur                          | rows=  6,191 | years=11 (2015-01-05..2025-11-04) | commodities= 8 | targets: [Chana=1,268, Soybean=1,590, Tur=1,352, Wheat=1,211]
+  - Akot                                | rows=  5,183 | years=11 (2015-01-05..2025-10-11) | commodities=17 | targets: [Chana=865, Cotton=442, Maize=112, Soybean=612, Tur=896, Wheat=586]
+  - Patur                               | rows=  3,137 | years=11 (2015-01-23..2025-10-11) | commodities= 8 | targets: [Chana=428, Soybean=716, Tur=605, Wheat=689]
+  - Balapur                             | rows=  2,794 | years=11 (2015-01-04..2025-10-05) | commodities=14 | targets: [Chana=421, Cotton=27, Maize=4, Soybean=440, Tur=437, Wheat=431]
+  - Barshi Takli                        | rows=    615 | years=10 (2015-11-23..2025-10-31) | commodities= 6 | targets: [Chana=9, Cotton=367, Soybean=190, Tur=29, Wheat=19]
+  - Akola APMC                          | rows=    110 | years= 1 (2025-12-03..2025-12-31) | commodities=16 | targets: [Chana=12, Cotton=4, Maize=5, Soybean=8, Tur=8, Wheat=9]
+  - Murtizapur APMC                     | rows=     31 | years= 1 (2025-12-03..2025-12-31) | commodities= 5 | targets: [Chana=8, Soybean=8, Tur=7, Wheat=4]
+  - Shri Gajanan Maharaj Khajagi Krushi Utpanna Bazar | rows=     28 | years= 3 (2023-07-03..2025-06-20) | commodities= 1 | targets: [Cotton=28]
+  - Barshi Takli APMC                   | rows=      3 | years= 1 (2025-12-05..2025-12-29) | commodities= 1 | targets: [Cotton=3]
+  - Late Vasantraoji Dandale Khajgi Krushi Bazar | rows=      1 | years= 1 (2023-11-13..2023-11-13) | commodities= 1 | targets: [Cotton=1]
+
+District: Amravati (raw labels=['Amarawati']) | Markets=26 | Total Records=142,983
+  - Amrawati (Frui & Veg. Market)       | rows= 57,437 | years=10 (2016-01-20..2025-11-03) | commodities=41 | targets: [Maize=26]
+  - Amarawati                           | rows= 32,586 | years=11 (2015-01-01..2025-11-03) | commodities=51 | targets: [Chana=2,486, Cotton=944, Maize=2,158, Soybean=2,336, Tur=2,382, Wheat=3,478]
+  - Daryapur                            | rows=  7,985 | years=11 (2015-01-02..2025-11-03) | commodities=15 | targets: [Chana=1,823, Cotton=8, Soybean=1,372, Tur=1,855, Wheat=100]
+  - Morshi                              | rows=  6,691 | years=11 (2015-01-02..2025-11-03) | commodities=17 | targets: [Chana=1,008, Maize=206, Soybean=1,234, Tur=1,080, Wheat=928]
+  - Anajngaon                           | rows=  6,411 | years=11 (2015-01-02..2025-11-01) | commodities=18 | targets: [Chana=1,123, Cotton=73, Maize=4, Soybean=1,036, Tur=1,154, Wheat=776]
+  - Chandur Bazar                       | rows=  6,234 | years=11 (2015-01-04..2025-11-04) | commodities=10 | targets: [Chana=1,483, Maize=362, Soybean=1,332, Tur=1,441, Wheat=1,241]
+  - Dhamngaon-Railway                   | rows=  4,835 | years=11 (2015-02-02..2025-10-29) | commodities=10 | targets: [Chana=955, Cotton=445, Soybean=1,229, Tur=1,097, Wheat=936]
+  - Nandgaon Khandeshwar                | rows=  4,521 | years=11 (2015-02-04..2025-10-13) | commodities=10 | targets: [Chana=889, Soybean=1,155, Tur=1,183, Wheat=718]
+  - Achalpur                            | rows=  4,170 | years=11 (2015-01-08..2025-11-03) | commodities=19 | targets: [Chana=599, Cotton=1, Maize=459, Soybean=823, Tur=822, Wheat=980]
+  - Chandur Railway                     | rows=  3,454 | years=11 (2015-01-02..2025-10-17) | commodities= 8 | targets: [Chana=704, Cotton=42, Soybean=1,101, Tur=1,207, Wheat=211]
+  - Varud (Rajura Bazar)                | rows=  3,278 | years=11 (2015-01-08..2025-10-31) | commodities=18 | targets: [Chana=516, Maize=57, Soybean=263, Tur=272, Wheat=211]
+  - Varud                               | rows=  2,090 | years=11 (2015-02-18..2025-08-20) | commodities=13 | targets: [Chana=137, Cotton=720, Maize=130, Soybean=119, Tur=191, Wheat=44]
+  - Dharni                              | rows=  1,792 | years= 9 (2015-11-30..2025-11-01) | commodities=11 | targets: [Chana=1, Cotton=290, Maize=397, Soybean=142, Tur=228, Wheat=407]
+  - Shetkari Khushi Bazar               | rows=  1,036 | years= 3 (2023-06-27..2025-10-30) | commodities= 8 | targets: [Chana=161, Soybean=308, Tur=259]
+  - Amrawati (Frui & Veg. Market) APMC  | rows=    207 | years= 1 (2025-11-29..2025-12-31) | commodities=30 | targets: []
+  - Tiwasa                              | rows=    118 | years= 2 (2016-02-18..2017-11-29) | commodities= 5 | targets: [Chana=2, Cotton=66, Soybean=25, Tur=24]
+  - Amarawati APMC                      | rows=     92 | years= 1 (2025-12-03..2025-12-31) | commodities=11 | targets: [Chana=7, Cotton=8, Maize=10, Soybean=5, Tur=10, Wheat=13]
+  - Morshi APMC                         | rows=     12 | years= 1 (2025-12-04..2025-12-22) | commodities= 6 | targets: [Chana=3, Maize=2, Soybean=2, Tur=1, Wheat=3]
+  - Varud (Rajura Bazar) APMC           | rows=     10 | years= 1 (2025-12-05..2025-12-26) | commodities= 4 | targets: [Chana=2, Soybean=2, Tur=1]
+  - Varud APMC                          | rows=      6 | years= 1 (2025-12-15..2025-12-22) | commodities= 3 | targets: [Chana=3, Maize=1, Soybean=2]
+  - Daryapur APMC                       | rows=      6 | years= 1 (2025-12-03..2025-12-16) | commodities= 3 | targets: [Chana=2, Soybean=2, Tur=2]
+  - Dharni APMC                         | rows=      4 | years= 1 (2025-12-10..2025-12-29) | commodities= 2 | targets: [Cotton=1, Maize=3]
+  - Dhamngaon-Railway APMC              | rows=      3 | years= 1 (2025-12-09..2025-12-13) | commodities= 3 | targets: [Chana=1, Cotton=1, Soybean=1]
+  - Chandur Bazar APMC                  | rows=      2 | years= 1 (2025-12-11..2025-12-11) | commodities= 2 | targets: [Chana=1, Maize=1]
+  - Achalpur APMC                       | rows=      2 | years= 1 (2025-12-13..2025-12-20) | commodities= 1 | targets: [Wheat=2]
+  - Chandur Railway APMC                | rows=      1 | years= 1 (2025-12-24..2025-12-24) | commodities= 1 | targets: [Tur=1]
+
+District: Nagpur (raw labels=['Nagpur']) | Markets=24 | Total Records=277,110
+  - Nagpur                              | rows= 89,600 | years=11 (2015-01-01..2025-11-04) | commodities=70 | targets: [Chana=2,042, Maize=647, Soybean=2,087, Tur=1,653, Wheat=4,794]
+  - Kamthi                              | rows= 65,915 | years=11 (2015-01-01..2025-11-04) | commodities=46 | targets: []
+  - Kalmeshwar                          | rows= 33,837 | years=11 (2015-01-01..2025-11-04) | commodities=21 | targets: [Chana=507, Cotton=1,786, Soybean=668, Tur=762, Wheat=123]
+  - Ramtek                              | rows= 32,207 | years=11 (2015-02-19..2025-11-04) | commodities=57 | targets: [Chana=418, Cotton=7, Soybean=44, Tur=413, Wheat=527]
+  - Katol                               | rows= 13,056 | years=11 (2015-01-01..2025-11-04) | commodities=13 | targets: [Chana=2,542, Cotton=1,129, Maize=500, Soybean=2,627, Tur=2,368, Wheat=2,395]
+  - Hingna                              | rows= 11,992 | years= 6 (2020-05-14..2025-11-04) | commodities=53 | targets: [Cotton=448, Tur=1]
+  - Savner                              | rows= 10,456 | years=11 (2015-01-01..2025-11-03) | commodities=10 | targets: [Chana=1,881, Cotton=1,404, Maize=1,009, Soybean=1,782, Tur=2,207, Wheat=1,667]
+  - Umared                              | rows=  7,299 | years=11 (2015-01-01..2025-11-03) | commodities=21 | targets: [Chana=893, Cotton=1,087, Soybean=945, Tur=686, Wheat=835]
+  - Mandhal                             | rows=  3,151 | years=11 (2015-01-01..2025-10-28) | commodities=14 | targets: [Chana=365, Cotton=536, Soybean=490, Tur=320, Wheat=186]
+  - Bhiwapur                            | rows=  2,850 | years=11 (2015-01-02..2025-10-29) | commodities=17 | targets: [Chana=258, Cotton=670, Soybean=474, Tur=236, Wheat=134]
+  - Narkhed                             | rows=  2,355 | years=11 (2015-01-17..2025-03-10) | commodities=12 | targets: [Chana=36, Cotton=1,621, Maize=20, Soybean=38, Tur=80]
+  - Parshiwani                          | rows=  2,240 | years=11 (2015-01-27..2025-10-27) | commodities=16 | targets: [Chana=47, Cotton=1,223, Soybean=14, Tur=104]
+  - MS Kalpana Agri Commodities Marketing | rows=  1,094 | years= 4 (2022-06-03..2025-10-16) | commodities= 8 | targets: [Chana=326, Cotton=173, Soybean=275, Tur=179]
+  - Nagpur APMC                         | rows=    321 | years= 1 (2025-11-29..2025-12-31) | commodities=49 | targets: [Chana=11, Maize=8, Soybean=7, Tur=3, Wheat=15]
+  - Mauda                               | rows=    205 | years= 5 (2021-10-25..2025-05-30) | commodities= 7 | targets: [Chana=28, Cotton=107, Soybean=14, Tur=28, Wheat=17]
+  - Kamthi APMC                         | rows=    144 | years= 1 (2025-12-03..2025-12-31) | commodities=28 | targets: []
+  - Hingna APMC                         | rows=    144 | years= 1 (2025-11-29..2025-12-31) | commodities=30 | targets: [Cotton=3]
+  - Kalmeshwar APMC                     | rows=     80 | years= 1 (2025-12-03..2025-12-31) | commodities=10 | targets: []
+  - Ramtek APMC                         | rows=     44 | years= 1 (2025-12-04..2025-12-31) | commodities=15 | targets: []
+  - Savner APMC                         | rows=     35 | years= 1 (2025-12-03..2025-12-31) | commodities= 7 | targets: [Chana=4, Cotton=7, Maize=6, Soybean=7, Tur=6, Wheat=4]
+  - Umared APMC                         | rows=     34 | years= 1 (2025-12-04..2025-12-31) | commodities= 7 | targets: [Chana=5, Cotton=10, Soybean=3, Wheat=4]
+  - Katol APMC                          | rows=     34 | years= 1 (2025-12-03..2025-12-30) | commodities= 7 | targets: [Chana=8, Cotton=10, Maize=2, Soybean=6, Tur=4, Wheat=3]
+  - Parshiwani APMC                     | rows=      9 | years= 1 (2025-12-04..2025-12-26) | commodities= 1 | targets: [Cotton=9]
+  - Bhiwapur APMC                       | rows=      8 | years= 1 (2025-12-04..2025-12-28) | commodities= 4 | targets: [Cotton=2, Soybean=2]
+
+District: Washim (raw labels=['Vashim']) | Markets=16 | Total Records=60,155
+  - Karanja                             | rows= 13,519 | years=11 (2015-01-02..2025-11-04) | commodities=15 | targets: [Chana=2,192, Soybean=2,201, Tur=2,349, Wheat=2,183]
+  - Washim                              | rows= 12,194 | years=11 (2015-01-03..2025-11-03) | commodities=14 | targets: [Chana=1,745, Maize=2, Soybean=2,091, Tur=1,726, Wheat=2,062]
+  - Mangrulpeer                         | rows=  9,934 | years=11 (2015-01-05..2025-11-04) | commodities= 9 | targets: [Chana=1,682, Cotton=425, Soybean=1,836, Tur=1,838, Wheat=1,640]
+  - Manora                              | rows=  8,162 | years=11 (2015-01-01..2025-11-03) | commodities=11 | targets: [Chana=1,420, Soybean=1,728, Tur=1,879, Wheat=1,007]
+  - Washim (Ansing)                     | rows=  5,213 | years=10 (2016-05-24..2025-10-31) | commodities= 8 | targets: [Chana=763, Soybean=1,508, Tur=1,252, Wheat=695]
+  - Risod                               | rows=  4,553 | years=11 (2015-01-14..2025-11-03) | commodities= 7 | targets: [Chana=1,064, Soybean=1,478, Tur=1,108, Wheat=14]
+  - Malegaon (Vashim)                   | rows=  3,912 | years=11 (2015-04-06..2025-10-30) | commodities=11 | targets: [Chana=669, Soybean=1,536, Tur=843, Wheat=239]
+  - N N Mundhada Agriculture Market Produce | rows=  1,659 | years= 3 (2023-07-06..2025-11-03) | commodities= 6 | targets: [Chana=258, Soybean=407, Tur=398]
+  - Krushna Krishi Bazar                | rows=    710 | years= 3 (2023-07-01..2025-10-31) | commodities= 8 | targets: [Chana=177, Soybean=241, Tur=208, Wheat=4]
+  - Jai Gajanan Krishi Bazar            | rows=    213 | years= 2 (2023-06-29..2024-04-05) | commodities= 7 | targets: [Chana=45, Soybean=36, Tur=45, Wheat=35]
+  - Washim APMC                         | rows=     33 | years= 1 (2025-12-03..2025-12-31) | commodities= 6 | targets: [Chana=5, Soybean=10, Tur=4, Wheat=8]
+  - Karanja APMC                        | rows=     23 | years= 1 (2025-12-04..2025-12-30) | commodities= 8 | targets: [Chana=6, Soybean=5, Tur=2, Wheat=4]
+  - Mangrulpeer APMC                    | rows=     17 | years= 1 (2025-12-04..2025-12-24) | commodities= 5 | targets: [Chana=2, Soybean=8, Wheat=3]
+  - Risod APMC                          | rows=      8 | years= 1 (2025-12-09..2025-12-31) | commodities= 3 | targets: [Chana=1, Soybean=4, Tur=3]
+  - Washim (Ansing) APMC                | rows=      4 | years= 1 (2025-12-12..2025-12-22) | commodities= 3 | targets: [Soybean=1, Tur=1, Wheat=2]
+  - Manora APMC                         | rows=      1 | years= 1 (2025-12-10..2025-12-10) | commodities= 1 | targets: [Soybean=1]
+
+District: Yavatmal (raw labels=['Yavatmal']) | Markets=30 | Total Records=52,402
+  - Yeotmal                             | rows=  8,985 | years=11 (2015-01-01..2025-11-03) | commodities=14 | targets: [Chana=1,682, Cotton=311, Soybean=1,875, Tur=1,888, Wheat=1,496]
+  - Vani                                | rows=  5,882 | years=11 (2015-01-01..2025-11-03) | commodities=11 | targets: [Chana=1,144, Cotton=619, Maize=9, Soybean=1,883, Tur=1,556, Wheat=39]
+  - Digras                              | rows=  5,655 | years=11 (2015-01-02..2025-11-04) | commodities=16 | targets: [Chana=941, Cotton=142, Soybean=1,349, Tur=1,244, Wheat=1,077]
+  - Ner Parasopant                      | rows=  5,180 | years=11 (2015-01-02..2025-10-15) | commodities=10 | targets: [Chana=953, Cotton=170, Soybean=1,705, Tur=1,885, Wheat=45]
+  - Umarkhed                            | rows=  3,450 | years=11 (2015-01-01..2025-10-31) | commodities=10 | targets: [Chana=1,107, Cotton=115, Soybean=1,764, Tur=268, Wheat=132]
+  - Umarked (Danki)                     | rows=  3,388 | years=11 (2015-01-01..2025-10-31) | commodities= 9 | targets: [Chana=1,066, Soybean=1,609, Tur=347, Wheat=254]
+  - Babhulgaon                          | rows=  2,514 | years=11 (2015-01-02..2025-10-15) | commodities= 6 | targets: [Chana=383, Cotton=40, Soybean=1,232, Tur=740, Wheat=81]
+  - Pandhakawada                        | rows=  2,357 | years=11 (2015-01-05..2025-09-12) | commodities=10 | targets: [Chana=300, Cotton=245, Soybean=594, Tur=975, Wheat=5]
+  - ZariZamini                          | rows=  1,809 | years=11 (2015-01-27..2025-05-28) | commodities= 9 | targets: [Chana=254, Cotton=855, Soybean=350, Tur=311, Wheat=1]
+  - Pusad                               | rows=  1,684 | years= 9 (2015-01-05..2025-11-04) | commodities=18 | targets: [Chana=243, Cotton=2, Maize=1, Soybean=208, Tur=225, Wheat=282]
+  - Kisan Market Yard                   | rows=  1,418 | years= 3 (2023-07-07..2025-11-01) | commodities=13 | targets: [Chana=153, Cotton=111, Maize=1, Soybean=306, Tur=220, Wheat=191]
+  - Ralegaon                            | rows=  1,415 | years=11 (2015-01-07..2025-11-04) | commodities= 4 | targets: [Chana=27, Cotton=1,169, Soybean=52, Tur=167]
+  - Kalamb                              | rows=  1,375 | years=10 (2015-10-09..2025-10-31) | commodities= 9 | targets: [Chana=136, Cotton=80, Soybean=567, Tur=510, Wheat=20]
+  - Ghatanji                            | rows=  1,286 | years=11 (2015-01-01..2025-06-20) | commodities= 5 | targets: [Chana=59, Cotton=658, Soybean=270, Tur=253]
+  - Mahesh Krushi Utpanna Bazar, Digras | rows=  1,113 | years= 3 (2023-01-17..2025-11-03) | commodities= 9 | targets: [Chana=152, Soybean=273, Tur=231, Wheat=175]
+  - Aarni                               | rows=    976 | years=11 (2015-01-02..2025-10-27) | commodities=10 | targets: [Chana=107, Soybean=407, Tur=286, Wheat=19]
+  - Cottoncity Agro Foods Private Ltd   | rows=    885 | years= 3 (2023-04-03..2025-11-03) | commodities=12 | targets: [Chana=153, Cotton=76, Maize=6, Soybean=152, Tur=152]
+  - Ramdev Krushi Bazaar                | rows=    745 | years= 3 (2023-07-10..2025-10-28) | commodities= 8 | targets: [Chana=118, Soybean=303, Tur=175]
+  - Maregoan                            | rows=    677 | years=10 (2015-12-15..2025-04-22) | commodities= 4 | targets: [Chana=5, Cotton=666, Soybean=2, Tur=4]
+  - Mahagaon                            | rows=    675 | years=10 (2015-12-03..2025-10-09) | commodities= 9 | targets: [Chana=63, Cotton=384, Soybean=75, Tur=47, Wheat=31]
+  - Bori Arab                           | rows=    445 | years= 8 (2015-10-16..2025-05-05) | commodities= 4 | targets: [Chana=61, Soybean=246, Tur=118]
+  - Jagdamba Agrocare                   | rows=    216 | years= 3 (2023-07-07..2025-11-01) | commodities= 2 | targets: [Cotton=215]
+  - Darwha                              | rows=    204 | years= 9 (2015-01-21..2024-11-13) | commodities= 5 | targets: [Chana=6, Cotton=120, Soybean=38, Tur=26, Wheat=14]
+  - Yeotmal APMC                        | rows=     28 | years= 1 (2025-12-03..2025-12-31) | commodities= 6 | targets: [Chana=2, Soybean=5, Tur=9, Wheat=6]
+  - Babhulgaon APMC                     | rows=     10 | years= 1 (2025-12-06..2025-12-27) | commodities= 2 | targets: [Soybean=9, Tur=1]
+  - Ghatanji APMC                       | rows=      8 | years= 1 (2025-12-03..2025-12-29) | commodities= 2 | targets: [Cotton=4, Soybean=4]
+  - Mahavira Agricare                   | rows=      7 | years= 1 (2023-10-07..2023-11-30) | commodities= 2 | targets: [Cotton=1, Soybean=6]
+  - Umarked (Danki) APMC                | rows=      7 | years= 1 (2025-12-06..2025-12-30) | commodities= 1 | targets: [Soybean=7]
+  - Umarkhed APMC                       | rows=      6 | years= 1 (2025-12-06..2025-12-30) | commodities= 1 | targets: [Soybean=6]
+  - Bori Arab APMC                      | rows=      2 | years= 1 (2025-12-20..2025-12-29) | commodities= 1 | targets: [Soybean=2]
+
+--------------------------------------------------------------------------------------------
+5. DATA QUALITY ISSUES DISCOVERED
+--------------------------------------------------------------------------------------------
+1. Missing Arrival Quantity Column : 0 of 11 files contain an arrival tonnage/quantity column; only Arrival_Date is present.
+2. AGMARKNET Naming Variants       : 'Soyabean' (not 'Soybean'), 'Arhar (Tur/Red Gram)(Whole)' (for Tur), 'Bengal Gram (Gram)(Whole)' (for Chana),
+                                     and Maharashtra districts spelled 'Amarawati' (Amravati) and 'Vashim' (Washim) + 'Sholapur'/'Jalana'/'Chattrapati Sambhajinagar'.
+3. Null / NaN / Empty Cells        : nulls=970,338, NaN_floats=0, empty_strings=0.
+4. Non-Positive Prices (<= 0)      : 0 rows across all files contain Min_Price <= 0, Max_Price <= 0, or Modal_Price <= 0.
+5. Price Order Violations          : 0 rows violate Min_Price <= Modal_Price <= Max_Price.
+6. Extreme Modal Prices (>100,000) : 8,453 rows have Modal_Price > 100,000 INR/quintal.
+7. Within-File Duplicate Rows/Keys : 0 identical duplicate rows and 0 duplicate 7-column business keys (exact PyArrow group_by within each file).
+8. Out-of-Year Dates               : 0 rows have Arrival_Date outside the file's filename year.
+9. APMC Suffix Drift (2024-2025)   : Recent files include ' APMC' suffixes on market names (e.g., 'Adampur APMC'), requiring market-name canonicalization against earlier years.

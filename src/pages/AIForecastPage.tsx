@@ -149,7 +149,7 @@ export function AIForecastPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base sm:text-lg font-semibold text-ink">{t.forecast.title}</h2>
-                <Badge variant="brand" className="text-[10.5px]">
+                <Badge variant="info" className="text-[10.5px]">
                   Soybean Only
                 </Badge>
               </div>
@@ -214,8 +214,8 @@ export function AIForecastPage() {
             </div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-lg border border-brand-border bg-brand-soft/45 px-3.5 py-2.5 text-xs text-ink">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
+          <div className="flex items-start gap-2 rounded-lg border border-info-border bg-info-soft/45 px-3.5 py-2.5 text-xs text-ink">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-info" />
             <span>{t.forecast.horizonNotice}</span>
           </div>
         </CardContent>
@@ -292,10 +292,10 @@ export function AIForecastPage() {
               </CardContent>
             </Card>
 
-            <Card className="h-full border-brand-border bg-brand-soft/35">
+            <Card className="h-full border-info-border bg-info-soft/35">
               <CardContent className="flex h-full flex-col justify-between p-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-brand">
+                  <span className="text-xs font-medium text-info">
                     Predicted Next-Observation Price
                   </span>
                   <InfoTooltip
@@ -445,7 +445,7 @@ export function AIForecastPage() {
                 <Line
                   type="monotone"
                   dataKey="baseline"
-                  stroke="#92400E"
+                  stroke="#D97706"
                   strokeWidth={1.5}
                   strokeDasharray="5 4"
                   dot={false}
@@ -473,8 +473,8 @@ export function AIForecastPage() {
               <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 list-disc pl-4">
                 <li>
                   Trained on <strong>134 eligible Tier-1/Tier-2 Maharashtra mandis (144 series)</strong>{' '}
-                  across 2015–2022 Train, 2023 Validation, and 2024–2025 Unseen Test (`Test MAE ₹73.89`
-                  vs `₹79.01/qtl` persistence pooled).
+                  across 2015–2022 Train, 2023 Validation, and 2024–2025 Unseen Test (<strong>Test MAE ₹73.89</strong>{' '}
+                  vs <strong>₹79.01/qtl</strong> persistence pooled).
                 </li>
                 <li>
                   Evaluated chronologically on future time periods of known mandis — does{' '}

@@ -1,0 +1,487 @@
+original_district,standardized_district,is_target_vidarbha_district,original_market,standardized_market,mapping_rule,apmc_suffix_justified,pre_cutoff_records,pre_cutoff_min_date,pre_cutoff_max_date,post_cutoff_records,post_cutoff_min_date,post_cutoff_max_date,nov2025_transition_gap_days,total_raw_records
+Akola,Akola,True,Akola,Akola,identity,False,13632,2015-01-01,2025-11-04,0,,,,13632
+Akola,Akola,True,Akola APMC,Akola,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,46,2025-12-04,2025-12-31,29,46
+Akola,Akola,True,Akot,Akot,identity,False,3513,2015-04-04,2025-10-11,0,,,,3513
+Akola,Akola,True,Balapur,Balapur,identity,False,1760,2015-01-04,2025-10-05,0,,,,1760
+Akola,Akola,True,Barshi Takli,Barshi Takli,identity,False,614,2015-11-23,2025-10-31,0,,,,614
+Akola,Akola,True,Barshi Takli APMC,Barshi Takli,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-05,2025-12-29,34,3
+Akola,Akola,True,Late Vasantraoji Dandale Khajgi Krushi Bazar,Late Vasantraoji Dandale Khajgi Krushi Bazar,identity,False,1,2023-11-13,2023-11-13,0,,,,1
+Akola,Akola,True,Murtizapur,Murtizapur,identity,False,5421,2015-01-05,2025-11-04,0,,,,5421
+Akola,Akola,True,Murtizapur APMC,Murtizapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,27,2025-12-03,2025-12-27,28,27
+Akola,Akola,True,Patur,Patur,identity,False,2438,2015-01-23,2025-10-11,0,,,,2438
+Akola,Akola,True,Shri Gajanan Maharaj Khajagi Krushi Utpanna Bazar,Shri Gajanan Maharaj Khajagi Krushi Utpanna Bazar,identity,False,28,2023-07-03,2025-06-20,0,,,,28
+Akola,Akola,True,Telhara,Telhara,identity,False,4929,2015-01-03,2025-10-14,0,,,,4929
+Amarawati,Amravati,True,Achalpur,Achalpur,identity,False,3684,2015-01-08,2025-11-03,0,,,,3684
+Amarawati,Amravati,True,Achalpur APMC,Achalpur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-13,2025-12-20,39,2
+Amarawati,Amravati,True,Amarawati,Amravati,spell_Amarawati_to_Amravati,False,13784,2015-01-02,2025-11-03,0,,,,13784
+Amarawati,Amravati,True,Amarawati APMC,Amravati,strip_nov2025_APMC_suffix_matched_legacy|spell_Amarawati_to_Amravati,True,0,,,53,2025-12-03,2025-12-31,29,53
+Amarawati,Amravati,True,Amrawati (Frui & Veg. Market),Amravati (Frui & Veg. Market),spell_Amrawati_to_Amravati,False,26,2019-07-21,2021-06-29,0,,,,26
+Amarawati,Amravati,True,Anajngaon,Anajngaon,identity,False,4166,2015-01-02,2025-11-01,0,,,,4166
+Amarawati,Amravati,True,Chandur Bazar,Chandur Bazar,identity,False,5859,2015-01-04,2025-11-04,0,,,,5859
+Amarawati,Amravati,True,Chandur Bazar APMC,Chandur Bazar,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-11,2025-12-11,36,2
+Amarawati,Amravati,True,Chandur Railway,Chandur Railway,identity,False,3265,2015-01-02,2025-10-17,0,,,,3265
+Amarawati,Amravati,True,Chandur Railway APMC,Chandur Railway,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-24,2025-12-24,67,1
+Amarawati,Amravati,True,Daryapur,Daryapur,identity,False,5158,2015-01-02,2025-11-03,0,,,,5158
+Amarawati,Amravati,True,Daryapur APMC,Daryapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,6,2025-12-03,2025-12-16,29,6
+Amarawati,Amravati,True,Dhamngaon-Railway,Dhamngaon-Railway,identity,False,4662,2015-02-02,2025-10-29,0,,,,4662
+Amarawati,Amravati,True,Dhamngaon-Railway APMC,Dhamngaon-Railway,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-09,2025-12-13,40,3
+Amarawati,Amravati,True,Dharni,Dharni,identity,False,1465,2015-11-30,2025-11-01,0,,,,1465
+Amarawati,Amravati,True,Dharni APMC,Dharni,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-10,2025-12-29,38,4
+Amarawati,Amravati,True,Morshi,Morshi,identity,False,4456,2015-01-02,2025-11-03,0,,,,4456
+Amarawati,Amravati,True,Morshi APMC,Morshi,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,11,2025-12-04,2025-12-22,30,11
+Amarawati,Amravati,True,Nandgaon Khandeshwar,Nandgaon Khandeshwar,identity,False,3945,2015-02-04,2025-10-13,0,,,,3945
+Amarawati,Amravati,True,Shetkari Khushi Bazar,Shetkari Khushi Bazar,identity,False,728,2023-06-27,2025-10-30,0,,,,728
+Amarawati,Amravati,True,Tiwasa,Tiwasa,identity,False,117,2016-02-18,2017-11-29,0,,,,117
+Amarawati,Amravati,True,Varud,Varud,identity,False,1341,2015-02-18,2025-08-20,0,,,,1341
+Amarawati,Amravati,True,Varud APMC,Varud,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,6,2025-12-15,2025-12-22,116,6
+Amarawati,Amravati,True,Varud (Rajura Bazar),Varud (Rajura Bazar),identity,False,1319,2015-01-08,2025-10-31,0,,,,1319
+Amarawati,Amravati,True,Varud (Rajura Bazar) APMC,Varud (Rajura Bazar),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,5,2025-12-05,2025-12-26,34,5
+Nagpur,Nagpur,True,Bhiwapur,Bhiwapur,identity,False,1772,2015-01-11,2025-10-29,0,,,,1772
+Nagpur,Nagpur,True,Bhiwapur APMC,Bhiwapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-21,2025-12-28,52,4
+Nagpur,Nagpur,True,Hingna,Hingna,identity,False,449,2020-05-14,2025-04-01,0,,,,449
+Nagpur,Nagpur,True,Hingna APMC,Hingna,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-15,2025-12-31,257,3
+Nagpur,Nagpur,True,Kalmeshwar,Kalmeshwar,identity,False,3846,2015-01-02,2025-10-15,0,,,,3846
+Nagpur,Nagpur,True,Katol,Katol,identity,False,11561,2015-01-01,2025-11-04,0,,,,11561
+Nagpur,Nagpur,True,Katol APMC,Katol,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,33,2025-12-03,2025-12-30,28,33
+Nagpur,Nagpur,True,MS Kalpana Agri Commodities Marketing,MS Kalpana Agri Commodities Marketing,identity,False,953,2022-06-03,2025-10-16,0,,,,953
+Nagpur,Nagpur,True,Mandhal,Mandhal,identity,False,1897,2015-01-04,2025-10-16,0,,,,1897
+Nagpur,Nagpur,True,Mauda,Mauda,identity,False,194,2021-10-25,2025-05-30,0,,,,194
+Nagpur,Nagpur,True,Nagpur,Nagpur,identity,False,11223,2015-01-01,2025-11-04,0,,,,11223
+Nagpur,Nagpur,True,Nagpur APMC,Nagpur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,44,2025-12-03,2025-12-31,28,44
+Nagpur,Nagpur,True,Narkhed,Narkhed,identity,False,1795,2015-12-14,2025-02-08,0,,,,1795
+Nagpur,Nagpur,True,Parshiwani,Parshiwani,identity,False,1388,2015-01-27,2025-05-19,0,,,,1388
+Nagpur,Nagpur,True,Parshiwani APMC,Parshiwani,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-04,2025-12-26,198,9
+Nagpur,Nagpur,True,Ramtek,Ramtek,identity,False,1409,2015-02-19,2025-02-16,0,,,,1409
+Nagpur,Nagpur,True,Savner,Savner,identity,False,9950,2015-01-01,2025-11-03,0,,,,9950
+Nagpur,Nagpur,True,Savner APMC,Savner,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,34,2025-12-03,2025-12-31,29,34
+Nagpur,Nagpur,True,Umared,Umared,identity,False,4446,2015-01-01,2025-11-03,0,,,,4446
+Nagpur,Nagpur,True,Umared APMC,Umared,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,22,2025-12-04,2025-12-31,30,22
+Vashim,Washim,True,Jai Gajanan Krishi Bazar,Jai Gajanan Krishi Bazar,identity,False,161,2023-06-29,2024-04-05,0,,,,161
+Vashim,Washim,True,Karanja,Karanja,identity,False,8925,2015-01-02,2025-11-04,0,,,,8925
+Vashim,Washim,True,Karanja APMC,Karanja,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,17,2025-12-04,2025-12-30,29,17
+Vashim,Washim,True,Krushna Krishi Bazar,Krushna Krishi Bazar,identity,False,630,2023-07-01,2025-10-31,0,,,,630
+Vashim,Washim,True,Malegaon (Vashim),Malegaon (Washim),spell_Vashim_to_Washim,False,3287,2015-04-06,2025-10-30,0,,,,3287
+Vashim,Washim,True,Mangrulpeer,Mangrulpeer,identity,False,7421,2015-01-05,2025-11-04,0,,,,7421
+Vashim,Washim,True,Mangrulpeer APMC,Mangrulpeer,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,13,2025-12-04,2025-12-24,29,13
+Vashim,Washim,True,Manora,Manora,identity,False,6034,2015-01-01,2025-11-03,0,,,,6034
+Vashim,Washim,True,Manora APMC,Manora,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-10,2025-12-10,36,1
+Vashim,Washim,True,N N Mundhada Agriculture Market Produce,N N Mundhada Agriculture Market Produce,identity,False,1063,2023-07-06,2025-10-31,0,,,,1063
+Vashim,Washim,True,Risod,Risod,identity,False,3664,2015-01-14,2025-11-03,0,,,,3664
+Vashim,Washim,True,Risod APMC,Risod,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,8,2025-12-09,2025-12-31,35,8
+Vashim,Washim,True,Washim,Washim,identity,False,7626,2015-01-03,2025-11-03,0,,,,7626
+Vashim,Washim,True,Washim APMC,Washim,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,27,2025-12-03,2025-12-31,29,27
+Vashim,Washim,True,Washim (Ansing),Washim (Ansing),identity,False,4218,2016-05-24,2025-10-31,0,,,,4218
+Vashim,Washim,True,Washim (Ansing) APMC,Washim (Ansing),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-12,2025-12-22,41,4
+Yavatmal,Yavatmal,True,Aarni,Aarni,identity,False,819,2015-01-02,2025-10-27,0,,,,819
+Yavatmal,Yavatmal,True,Babhulgaon,Babhulgaon,identity,False,2476,2015-01-02,2025-10-15,0,,,,2476
+Yavatmal,Yavatmal,True,Babhulgaon APMC,Babhulgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,10,2025-12-06,2025-12-27,51,10
+Yavatmal,Yavatmal,True,Bori Arab,Bori Arab,identity,False,425,2015-10-16,2025-05-05,0,,,,425
+Yavatmal,Yavatmal,True,Bori Arab APMC,Bori Arab,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-20,2025-12-29,228,2
+Yavatmal,Yavatmal,True,Cottoncity Agro Foods Private Ltd,Cottoncity Agro Foods Private Ltd,identity,False,539,2023-04-03,2025-11-03,0,,,,539
+Yavatmal,Yavatmal,True,Darwha,Darwha,identity,False,204,2015-01-21,2024-11-13,0,,,,204
+Yavatmal,Yavatmal,True,Digras,Digras,identity,False,4753,2015-01-02,2025-11-04,0,,,,4753
+Yavatmal,Yavatmal,True,Ghatanji,Ghatanji,identity,False,1240,2015-01-01,2025-06-20,0,,,,1240
+Yavatmal,Yavatmal,True,Ghatanji APMC,Ghatanji,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,8,2025-12-03,2025-12-29,165,8
+Yavatmal,Yavatmal,True,Jagdamba Agrocare,Jagdamba Agrocare,identity,False,215,2023-07-07,2025-11-01,0,,,,215
+Yavatmal,Yavatmal,True,Kalamb,Kalamb,identity,False,1313,2015-10-09,2025-10-31,0,,,,1313
+Yavatmal,Yavatmal,True,Kisan Market Yard,Kisan Market Yard,identity,False,982,2023-07-07,2025-11-01,0,,,,982
+Yavatmal,Yavatmal,True,Mahagaon,Mahagaon,identity,False,600,2015-12-03,2025-10-09,0,,,,600
+Yavatmal,Yavatmal,True,Mahavira Agricare,Mahavira Agricare,identity,False,7,2023-10-07,2023-11-30,0,,,,7
+Yavatmal,Yavatmal,True,"Mahesh Krushi Utpanna Bazar, Digras","Mahesh Krushi Utpanna Bazar, Digras",identity,False,831,2023-01-17,2025-11-03,0,,,,831
+Yavatmal,Yavatmal,True,Maregoan,Maregoan,identity,False,677,2015-12-15,2025-04-22,0,,,,677
+Yavatmal,Yavatmal,True,Ner Parasopant,Ner Parasopant,identity,False,4758,2015-01-02,2025-10-15,0,,,,4758
+Yavatmal,Yavatmal,True,Pandhakawada,Pandhakawada,identity,False,2119,2015-01-05,2025-09-12,0,,,,2119
+Yavatmal,Yavatmal,True,Pusad,Pusad,identity,False,961,2015-01-05,2025-11-04,0,,,,961
+Yavatmal,Yavatmal,True,Ralegaon,Ralegaon,identity,False,1415,2015-01-07,2025-11-04,0,,,,1415
+Yavatmal,Yavatmal,True,Ramdev Krushi Bazaar,Ramdev Krushi Bazaar,identity,False,596,2023-07-10,2025-10-28,0,,,,596
+Yavatmal,Yavatmal,True,Umarked (Danki),Umarked (Danki),identity,False,3276,2015-01-01,2025-10-31,0,,,,3276
+Yavatmal,Yavatmal,True,Umarked (Danki) APMC,Umarked (Danki),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-06,2025-12-30,35,7
+Yavatmal,Yavatmal,True,Umarkhed,Umarkhed,identity,False,3386,2015-01-01,2025-10-31,0,,,,3386
+Yavatmal,Yavatmal,True,Umarkhed APMC,Umarkhed,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,6,2025-12-06,2025-12-30,35,6
+Yavatmal,Yavatmal,True,Vani,Vani,identity,False,5250,2015-01-01,2025-11-03,0,,,,5250
+Yavatmal,Yavatmal,True,Yeotmal,Yavatmal,spell_Yeotmal_to_Yavatmal,False,7252,2015-01-01,2025-11-03,0,,,,7252
+Yavatmal,Yavatmal,True,Yeotmal APMC,Yavatmal,strip_nov2025_APMC_suffix_matched_legacy|spell_Yeotmal_to_Yavatmal,True,0,,,22,2025-12-03,2025-12-31,29,22
+Yavatmal,Yavatmal,True,ZariZamini,ZariZamini,identity,False,1771,2015-01-27,2025-05-28,0,,,,1771
+Ahmednagar,Ahmednagar,False,Ahmednagar,Ahmednagar,identity,False,7020,2015-01-09,2025-10-30,0,,,,7020
+Ahmednagar,Ahmednagar,False,Ahmednagar APMC,Ahmednagar,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-12,2025-12-27,42,7
+Ahmednagar,Ahmednagar,False,Akole,Akole,identity,False,512,2015-01-16,2024-04-25,0,,,,512
+Ahmednagar,Ahmednagar,False,Jamkhed,Jamkhed,identity,False,6669,2015-01-01,2025-11-03,0,,,,6669
+Ahmednagar,Ahmednagar,False,Jamkhed APMC,Jamkhed,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,28,2025-12-04,2025-12-30,30,28
+Ahmednagar,Ahmednagar,False,Karjat,Karjat,identity,False,1561,2024-02-28,2025-10-31,0,,,,1561
+Ahmednagar,Ahmednagar,False,Karjat (Rashin),Karjat (Rashin),identity,False,266,2016-01-05,2025-11-02,0,,,,266
+Ahmednagar,Ahmednagar,False,Kopargaon,Kopargaon,identity,False,9557,2015-01-01,2025-11-03,0,,,,9557
+Ahmednagar,Ahmednagar,False,Kopargaon APMC,Kopargaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,27,2025-12-04,2025-12-30,30,27
+Ahmednagar,Ahmednagar,False,Newasa,Newasa,identity,False,883,2015-01-01,2025-10-15,0,,,,883
+Ahmednagar,Ahmednagar,False,Om Chaitanya Multistate Agro Purpose CoOp Society,Om Chaitanya Multistate Agro Purpose CoOp Society,identity,False,1584,2023-07-05,2025-11-02,0,,,,1584
+Ahmednagar,Ahmednagar,False,Parner,Parner,identity,False,11,2017-01-24,2017-02-20,0,,,,11
+Ahmednagar,Ahmednagar,False,Pathardi,Pathardi,identity,False,1550,2015-01-07,2025-10-11,0,,,,1550
+Ahmednagar,Ahmednagar,False,Pathardi APMC,Pathardi,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-20,2025-12-30,69,2
+Ahmednagar,Ahmednagar,False,Rahata,Rahata,identity,False,7467,2015-01-02,2025-11-03,0,,,,7467
+Ahmednagar,Ahmednagar,False,Rahata APMC,Rahata,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-04,2025-12-04,30,2
+Ahmednagar,Ahmednagar,False,Rahuri,Rahuri,identity,False,3744,2015-01-13,2025-11-02,0,,,,3744
+Ahmednagar,Ahmednagar,False,Rahuri APMC,Rahuri,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-07,2025-12-19,34,2
+Ahmednagar,Ahmednagar,False,Rahuri (Songaon),Rahuri (Songaon),identity,False,23,2016-05-24,2018-06-14,0,,,,23
+Ahmednagar,Ahmednagar,False,Rahuri (Vambori),Rahuri (Vambori),identity,False,7220,2015-01-01,2025-11-04,0,,,,7220
+Ahmednagar,Ahmednagar,False,Rahuri (Vambori) APMC,Rahuri (Vambori),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,15,2025-12-05,2025-12-31,30,15
+Ahmednagar,Ahmednagar,False,Sangamner,Sangamner,identity,False,2565,2015-01-05,2025-07-07,0,,,,2565
+Ahmednagar,Ahmednagar,False,Shevgaon,Shevgaon,identity,False,5966,2015-01-02,2025-11-04,0,,,,5966
+Ahmednagar,Ahmednagar,False,Shevgaon APMC,Shevgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-30,2025-12-30,55,2
+Ahmednagar,Ahmednagar,False,Shevgaon (Bodhegaon),Shevgaon (Bodhegaon),identity,False,4389,2015-01-01,2025-10-29,0,,,,4389
+Ahmednagar,Ahmednagar,False,Shevgaon (Bodhegaon) APMC,Shevgaon (Bodhegaon),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,10,2025-12-06,2025-12-31,37,10
+Ahmednagar,Ahmednagar,False,Shrigonda,Shrigonda,identity,False,2275,2015-01-01,2025-10-15,0,,,,2275
+Ahmednagar,Ahmednagar,False,Shrigonda (Gogargaon),Shrigonda (Gogargaon),identity,False,841,2015-10-22,2025-07-02,0,,,,841
+Ahmednagar,Ahmednagar,False,Shrirampur,Shrirampur,identity,False,7698,2015-01-01,2025-11-03,0,,,,7698
+Ahmednagar,Ahmednagar,False,Shrirampur APMC,Shrirampur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-13,2025-12-13,39,3
+Ahmednagar,Ahmednagar,False,Shrirampur (Belapur),Shrirampur (Belapur),identity,False,3335,2015-08-06,2025-10-16,0,,,,3335
+Beed,Beed,False,Ambejaogai,Ambejaogai,identity,False,3685,2015-01-01,2025-10-31,0,,,,3685
+Beed,Beed,False,Beed,Beed,identity,False,6130,2015-01-01,2025-11-04,0,,,,6130
+Beed,Beed,False,Beed APMC,Beed,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-17,2025-12-22,42,3
+Beed,Beed,False,Gevrai,Gevrai,identity,False,9166,2015-01-01,2025-11-03,0,,,,9166
+Beed,Beed,False,Gevrai APMC,Gevrai,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-05,2025-12-30,31,7
+Beed,Beed,False,Kada,Kada,identity,False,1430,2015-01-04,2025-09-02,0,,,,1430
+Beed,Beed,False,Kada (Ashti),Kada (Ashti),identity,False,100,2015-04-23,2025-05-21,0,,,,100
+Beed,Beed,False,Kai Madhavrao Pawar Khajgi Krushi Utappan Bazar Sa,Kai Madhavrao Pawar Khajgi Krushi Utappan Bazar Sa,identity,False,46,2022-04-01,2022-05-23,0,,,,46
+Beed,Beed,False,Kaij,Kaij,identity,False,5135,2015-01-17,2025-10-16,0,,,,5135
+Beed,Beed,False,Kille Dharur,Kille Dharur,identity,False,5283,2015-01-02,2025-10-28,0,,,,5283
+Beed,Beed,False,Majalgaon,Majalgaon,identity,False,8180,2015-01-01,2025-11-04,0,,,,8180
+Beed,Beed,False,Majalgaon APMC,Majalgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,27,2025-12-04,2025-12-31,29,27
+Beed,Beed,False,Parali Vaijyanath,Parali Vaijyanath,identity,False,6093,2015-01-01,2025-11-03,0,,,,6093
+Beed,Beed,False,Patoda,Patoda,identity,False,15,2024-07-01,2025-10-23,0,,,,15
+Beed,Beed,False,Vadvani,Vadvani,identity,False,1780,2015-01-21,2025-11-01,0,,,,1780
+Beed,Beed,False,Vadvani APMC,Vadvani,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-15,2025-12-29,43,4
+Bhandara,Bhandara,False,Bhandara,Bhandara,identity,False,4281,2015-07-02,2025-11-01,0,,,,4281
+Bhandara,Bhandara,False,Bhandara APMC,Bhandara,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,5,2025-12-04,2025-12-13,32,5
+Bhandara,Bhandara,False,Lakhandur,Lakhandur,identity,False,520,2015-05-08,2024-04-02,0,,,,520
+Bhandara,Bhandara,False,Lakhani,Lakhani,identity,False,2,2018-08-17,2018-08-17,0,,,,2
+Bhandara,Bhandara,False,Pavani,Pavani,identity,False,299,2015-03-23,2025-05-17,0,,,,299
+Bhandara,Bhandara,False,Tumsar,Tumsar,identity,False,4184,2015-02-26,2025-10-15,0,,,,4184
+Buldhana,Buldhana,False,ACF Agro Marketing,ACF Agro Marketing,identity,False,169,2023-07-01,2025-10-23,0,,,,169
+Buldhana,Buldhana,False,BSK Krishi Bazar Private Ltd,BSK Krishi Bazar Private Ltd,identity,False,1268,2023-07-01,2025-11-01,0,,,,1268
+Buldhana,Buldhana,False,Buldhana,Buldhana,identity,False,2589,2015-09-09,2025-11-02,0,,,,2589
+Buldhana,Buldhana,False,Buldhana APMC,Buldhana,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-04,2025-12-28,31,2
+Buldhana,Buldhana,False,Buldhana (Dhad),Buldhana (Dhad),identity,False,2742,2015-01-07,2025-10-31,0,,,,2742
+Buldhana,Buldhana,False,Buldhana (Dhad) APMC,Buldhana (Dhad),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-05,2025-12-31,34,9
+Buldhana,Buldhana,False,Chikali,Chikali,identity,False,9253,2015-01-12,2025-11-03,0,,,,9253
+Buldhana,Buldhana,False,Chikali APMC,Chikali,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,25,2025-12-03,2025-12-31,29,25
+Buldhana,Buldhana,False,Deoulgaon Raja,Deoulgaon Raja,identity,False,10704,2015-01-01,2025-11-03,0,,,,10704
+Buldhana,Buldhana,False,Deoulgaon Raja APMC,Deoulgaon Raja,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,24,2025-12-11,2025-12-31,37,24
+Buldhana,Buldhana,False,Deulgaon Raja Balaji Agro Marketing Private Market,Deulgaon Raja Balaji Agro Marketing Private Market,identity,False,57,2023-07-01,2025-10-18,0,,,,57
+Buldhana,Buldhana,False,Jalgaon (Jamod),Jalgaon (Jamod),identity,False,159,2015-01-07,2025-07-22,0,,,,159
+Buldhana,Buldhana,False,Jalgaon Jamod (Aasalgaon),Jalgaon Jamod (Aasalgaon),identity,False,2118,2015-01-06,2025-10-07,0,,,,2118
+Buldhana,Buldhana,False,Jaykissan Krushi Uttpan Khajgi Bazar,Jaykissan Krushi Uttpan Khajgi Bazar,identity,False,609,2023-07-04,2025-10-08,0,,,,609
+Buldhana,Buldhana,False,Khamgaon,Khamgaon,identity,False,12022,2015-01-02,2025-10-31,0,,,,12022
+Buldhana,Buldhana,False,Lonar,Lonar,identity,False,7244,2015-01-01,2025-11-01,0,,,,7244
+Buldhana,Buldhana,False,Lonar APMC,Lonar,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,30,2025-12-04,2025-12-27,32,30
+Buldhana,Buldhana,False,Maharaja Agresen Private Krushi Utappan Bazar Sama,Maharaja Agresen Private Krushi Utappan Bazar Sama,identity,False,147,2023-07-01,2025-06-27,0,,,,147
+Buldhana,Buldhana,False,Malkapur,Malkapur,identity,False,12134,2015-01-01,2025-11-01,0,,,,12134
+Buldhana,Buldhana,False,Malkapur APMC,Malkapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,46,2025-12-03,2025-12-31,31,46
+Buldhana,Buldhana,False,Mehekar,Mehekar,identity,False,7827,2015-01-01,2025-11-03,0,,,,7827
+Buldhana,Buldhana,False,Motala,Motala,identity,False,70,2018-04-12,2025-10-16,0,,,,70
+Buldhana,Buldhana,False,Nandura,Nandura,identity,False,8012,2015-01-02,2025-11-03,0,,,,8012
+Buldhana,Buldhana,False,Nandura APMC,Nandura,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-20,2025-12-31,46,7
+Buldhana,Buldhana,False,Sangrampur,Sangrampur,identity,False,163,2015-01-03,2020-11-05,0,,,,163
+Buldhana,Buldhana,False,Sangrampur (Varvatbakal),Sangrampur (Varvatbakal),identity,False,2527,2015-10-03,2025-09-27,0,,,,2527
+Buldhana,Buldhana,False,Shegaon,Shegaon,identity,False,8511,2015-01-02,2025-10-30,0,,,,8511
+Buldhana,Buldhana,False,Shegaon APMC,Shegaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-04,2025-12-27,34,7
+Buldhana,Buldhana,False,Sindkhed Raja,Sindkhed Raja,identity,False,1111,2015-12-02,2025-11-01,0,,,,1111
+Buldhana,Buldhana,False,Sindkhed Raja APMC,Sindkhed Raja,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-06,2025-12-06,34,2
+Chandrapur,Chandrapur,False,Bhadrawati,Bhadrawati,identity,False,1721,2015-10-26,2025-11-02,0,,,,1721
+Chandrapur,Chandrapur,False,Bhadrawati APMC,Bhadrawati,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-05,2025-12-27,32,9
+Chandrapur,Chandrapur,False,Chandrapur,Chandrapur,identity,False,3349,2015-01-01,2025-11-04,0,,,,3349
+Chandrapur,Chandrapur,False,Chandrapur APMC,Chandrapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,5,2025-12-03,2025-12-27,28,5
+Chandrapur,Chandrapur,False,Chandrapur (Ganjwad),Chandrapur (Ganjwad),identity,False,157,2018-04-30,2021-06-11,0,,,,157
+Chandrapur,Chandrapur,False,Chimur,Chimur,identity,False,2077,2015-04-24,2025-09-16,0,,,,2077
+Chandrapur,Chandrapur,False,Gondpimpri,Gondpimpri,identity,False,327,2015-01-02,2022-11-09,0,,,,327
+Chandrapur,Chandrapur,False,Korpana,Korpana,identity,False,1021,2015-01-08,2025-11-01,0,,,,1021
+Chandrapur,Chandrapur,False,Korpana APMC,Korpana,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-05,2025-12-30,33,4
+Chandrapur,Chandrapur,False,Nagbhid,Nagbhid,identity,False,4,2015-04-10,2020-05-08,0,,,,4
+Chandrapur,Chandrapur,False,Pombhurni,Pombhurni,identity,False,31,2021-11-26,2025-05-13,0,,,,31
+Chandrapur,Chandrapur,False,Rajura,Rajura,identity,False,4157,2015-01-01,2025-11-04,0,,,,4157
+Chandrapur,Chandrapur,False,Rajura APMC,Rajura,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,5,2025-12-08,2025-12-31,33,5
+Chandrapur,Chandrapur,False,Savali,Savali,identity,False,12,2016-03-08,2020-05-06,0,,,,12
+Chandrapur,Chandrapur,False,Varora,Varora,identity,False,5827,2015-01-07,2025-10-30,0,,,,5827
+Chandrapur,Chandrapur,False,Varora APMC,Varora,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-11,2025-12-31,41,3
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,identity,False,6969,2015-01-13,2025-11-04,0,,,,6969
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Chattrapati Sambhajinagar APMC,Chattrapati Sambhajinagar,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,34,2025-12-04,2025-12-31,29,34
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Fulmbri,Fulmbri,identity,False,823,2015-12-15,2025-05-26,0,,,,823
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Gangapur,Gangapur,identity,False,6728,2015-01-03,2025-11-04,0,,,,6728
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Gangapur APMC,Gangapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-04,2025-12-05,29,2
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Kannad,Kannad,identity,False,4567,2015-03-01,2025-11-01,0,,,,4567
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Khultabad,Khultabad,identity,False,177,2015-11-05,2023-06-17,0,,,,177
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Lasur Station,Lasur Station,identity,False,8371,2015-01-03,2025-10-29,0,,,,8371
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Paithan,Paithan,identity,False,6929,2015-04-27,2025-11-04,0,,,,6929
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Paithan APMC,Paithan,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,21,2025-12-04,2025-12-31,29,21
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Sillod,Sillod,identity,False,8195,2015-07-01,2025-11-04,0,,,,8195
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Sillod APMC,Sillod,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,14,2025-12-03,2025-12-31,28,14
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Sillod (Bharadi),Sillod (Bharadi),identity,False,1885,2015-08-01,2025-11-01,0,,,,1885
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Soygaon,Soygaon,identity,False,23,2015-05-13,2016-04-13,0,,,,23
+Chattrapati Sambhajinagar,Chattrapati Sambhajinagar,False,Vaijpur,Vaijpur,identity,False,5381,2015-01-13,2025-08-02,0,,,,5381
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Bhoom,Bhoom,identity,False,9,2016-05-25,2025-10-14,0,,,,9
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Dharashiv,Dharashiv,identity,False,339,2015-01-01,2025-02-12,0,,,,339
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Kalamb (Dharashiv),Kalamb (Dharashiv),identity,False,8612,2015-01-01,2025-10-31,0,,,,8612
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Kalamb (Dharashiv) APMC,Kalamb (Dharashiv),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-13,2025-12-18,42,3
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Lohara,Lohara,identity,False,184,2015-12-04,2017-03-10,0,,,,184
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Murum,Murum,identity,False,602,2025-02-01,2025-11-03,0,,,,602
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Murum APMC,Murum,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,22,2025-12-03,2025-12-27,29,22
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Paranda,Paranda,identity,False,1963,2015-06-01,2025-11-03,0,,,,1963
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Paranda APMC,Paranda,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,11,2025-12-04,2025-12-29,30,11
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Tuljapur,Tuljapur,identity,False,4719,2015-01-09,2025-10-24,0,,,,4719
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Tuljapur APMC,Tuljapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,14,2025-12-04,2025-12-24,40,14
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Umarga,Umarga,identity,False,4208,2015-01-02,2025-11-04,0,,,,4208
+Dharashiv (Usmanabad),Dharashiv (Usmanabad),False,Washi (Dharashiv),Washi (Dharashiv),identity,False,209,2015-12-02,2025-10-29,0,,,,209
+Dhule,Dhule,False,Dhule,Dhule,identity,False,9810,2015-01-01,2025-11-03,0,,,,9810
+Dhule,Dhule,False,Dhule APMC,Dhule,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,14,2025-12-03,2025-12-31,29,14
+Dhule,Dhule,False,Dondaicha,Dondaicha,identity,False,7020,2015-01-01,2025-10-29,0,,,,7020
+Dhule,Dhule,False,Dondaicha APMC,Dondaicha,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,21,2025-12-03,2025-12-31,34,21
+Dhule,Dhule,False,Dondaicha (Sindhkheda),Dondaicha (Sindhkheda),identity,False,1904,2015-12-01,2025-11-03,0,,,,1904
+Dhule,Dhule,False,Sakri,Sakri,identity,False,2744,2015-06-01,2025-10-29,0,,,,2744
+Dhule,Dhule,False,Shirpur,Shirpur,identity,False,9753,2015-01-16,2025-11-03,0,,,,9753
+Dhule,Dhule,False,Shirpur APMC,Shirpur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-08,2025-12-08,34,1
+Gadchiroli,Gadchiroli,False,Aheri,Aheri,identity,False,476,2015-01-16,2024-05-11,0,,,,476
+Gadchiroli,Gadchiroli,False,Sironcha,Sironcha,identity,False,368,2020-05-14,2025-03-15,0,,,,368
+Hingoli,Hingoli,False,Akhadabalapur,Akhadabalapur,identity,False,3141,2015-01-01,2025-09-20,0,,,,3141
+Hingoli,Hingoli,False,Basmat,Basmat,identity,False,1064,2015-01-07,2025-10-17,0,,,,1064
+Hingoli,Hingoli,False,Basmat (Kurunda),Basmat (Kurunda),identity,False,116,2016-09-28,2022-10-26,0,,,,116
+Hingoli,Hingoli,False,Gajanan Krushi Utpanna Bazar (India) Pvt Ltd,Gajanan Krushi Utpanna Bazar (India) Pvt Ltd,identity,False,79,2023-08-18,2025-03-21,0,,,,79
+Hingoli,Hingoli,False,Hingoli,Hingoli,identity,False,5691,2015-01-02,2025-11-04,0,,,,5691
+Hingoli,Hingoli,False,Hingoli APMC,Hingoli,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,25,2025-12-03,2025-12-31,28,25
+Hingoli,Hingoli,False,Hingoli (Kanegoan Naka),Hingoli (Kanegoan Naka),identity,False,4952,2016-10-03,2025-11-03,0,,,,4952
+Hingoli,Hingoli,False,Hingoli (Kanegoan Naka) APMC,Hingoli (Kanegoan Naka),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-08,2025-12-17,34,2
+Hingoli,Hingoli,False,Jawala-Bajar,Jawala-Bajar,identity,False,2221,2015-01-04,2025-10-07,0,,,,2221
+Hingoli,Hingoli,False,Kalamnuri,Kalamnuri,identity,False,1507,2015-01-29,2025-10-20,0,,,,1507
+Hingoli,Hingoli,False,Marathawada Shetkari Khajgi Bazar Parisar,Marathawada Shetkari Khajgi Bazar Parisar,identity,False,126,2023-06-07,2025-04-25,0,,,,126
+Hingoli,Hingoli,False,Sengoan,Sengoan,identity,False,5460,2015-07-02,2025-11-04,0,,,,5460
+Hingoli,Hingoli,False,Sengoan APMC,Sengoan,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-08,2025-12-27,33,2
+Hingoli,Hingoli,False,Vitthal Krushi Utpanna Bazar,Vitthal Krushi Utpanna Bazar,identity,False,211,2023-04-03,2025-07-03,0,,,,211
+Jalana,Jalana,False,Ambad (Vadigodri),Ambad (Vadigodri),identity,False,4073,2015-01-01,2025-09-13,0,,,,4073
+Jalana,Jalana,False,Ashti (Jalna),Ashti (Jalna),identity,False,595,2015-10-22,2025-03-11,0,,,,595
+Jalana,Jalana,False,Bhokardan,Bhokardan,identity,False,3040,2015-01-10,2025-11-01,0,,,,3040
+Jalana,Jalana,False,Bhokardan APMC,Bhokardan,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-06,2025-12-27,34,4
+Jalana,Jalana,False,Bhokardan (Pimpalgaon Renu),Bhokardan (Pimpalgaon Renu),identity,False,1321,2015-01-06,2025-10-14,0,,,,1321
+Jalana,Jalana,False,Bhokardan (Pimpalgaon Renu) APMC,Bhokardan (Pimpalgaon Renu),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-23,2025-12-30,69,2
+Jalana,Jalana,False,Ghansawangi,Ghansawangi,identity,False,1074,2015-01-28,2025-05-21,0,,,,1074
+Jalana,Jalana,False,Jafrabad,Jafrabad,identity,False,447,2020-05-15,2025-10-04,0,,,,447
+Jalana,Jalana,False,Jafrabad APMC,Jafrabad,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-05,2025-12-20,61,3
+Jalana,Jalana,False,Jalana,Jalana,identity,False,13273,2015-01-01,2025-11-03,0,,,,13273
+Jalana,Jalana,False,Jalana APMC,Jalana,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,42,2025-12-04,2025-12-31,30,42
+Jalana,Jalana,False,Jalna (Badnapur),Jalna (Badnapur),identity,False,559,2015-10-14,2025-01-03,0,,,,559
+Jalana,Jalana,False,Mantha,Mantha,identity,False,2727,2015-04-06,2025-10-03,0,,,,2727
+Jalana,Jalana,False,Partur,Partur,identity,False,5473,2015-01-02,2025-11-03,0,,,,5473
+Jalana,Jalana,False,Partur APMC,Partur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-22,2025-12-30,48,3
+Jalana,Jalana,False,Partur (Vatur),Partur (Vatur),identity,False,110,2017-01-06,2023-03-22,0,,,,110
+Jalgaon,Jalgaon,False,Amalner,Amalner,identity,False,9026,2015-06-02,2025-11-04,0,,,,9026
+Jalgaon,Jalgaon,False,Bhusaval,Bhusaval,identity,False,1077,2015-01-08,2023-11-11,0,,,,1077
+Jalgaon,Jalgaon,False,Bodwad,Bodwad,identity,False,65,2017-01-02,2024-03-16,0,,,,65
+Jalgaon,Jalgaon,False,Bodwad (Varangaon),Bodwad (Varangaon),identity,False,5,2016-04-04,2016-05-13,0,,,,5
+Jalgaon,Jalgaon,False,Chalisgaon,Chalisgaon,identity,False,5766,2015-01-06,2025-11-03,0,,,,5766
+Jalgaon,Jalgaon,False,Chalisgaon APMC,Chalisgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-04,2025-12-22,30,4
+Jalgaon,Jalgaon,False,Chopada,Chopada,identity,False,7587,2015-01-05,2025-10-28,0,,,,7587
+Jalgaon,Jalgaon,False,Dharangaon,Dharangaon,identity,False,1857,2016-04-06,2025-10-30,0,,,,1857
+Jalgaon,Jalgaon,False,Gopal Krishna Agro,Gopal Krishna Agro,identity,False,121,2023-04-01,2023-07-31,0,,,,121
+Jalgaon,Jalgaon,False,J S K Agro Market,J S K Agro Market,identity,False,166,2023-03-31,2023-07-31,0,,,,166
+Jalgaon,Jalgaon,False,Jalgaon,Jalgaon,identity,False,5575,2015-01-03,2025-11-04,0,,,,5575
+Jalgaon,Jalgaon,False,Jalgaon APMC,Jalgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,11,2025-12-05,2025-12-30,30,11
+Jalgaon,Jalgaon,False,Jalgaon (Masawat),Jalgaon (Masawat),identity,False,1724,2016-09-10,2025-10-18,0,,,,1724
+Jalgaon,Jalgaon,False,Jalgaon (Masawat) APMC,Jalgaon (Masawat),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-05,2025-12-27,47,9
+Jalgaon,Jalgaon,False,Jamner,Jamner,identity,False,1774,2015-11-18,2024-04-06,0,,,,1774
+Jalgaon,Jalgaon,False,Jamner (Neri),Jamner (Neri),identity,False,997,2015-11-02,2024-04-06,0,,,,997
+Jalgaon,Jalgaon,False,Mahavir Agri Market,Mahavir Agri Market,identity,False,45,2023-06-01,2025-06-30,0,,,,45
+Jalgaon,Jalgaon,False,Pachora,Pachora,identity,False,5583,2015-09-01,2025-11-03,0,,,,5583
+Jalgaon,Jalgaon,False,Pachora APMC,Pachora,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,25,2025-12-08,2025-12-30,34,25
+Jalgaon,Jalgaon,False,Pachora (Bhadgaon),Pachora (Bhadgaon),identity,False,329,2017-01-02,2025-10-16,0,,,,329
+Jalgaon,Jalgaon,False,Pachora (Bhadgaon) APMC,Pachora (Bhadgaon),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-11,2025-12-27,55,4
+Jalgaon,Jalgaon,False,Parola,Parola,identity,False,2146,2015-11-03,2025-10-30,0,,,,2146
+Jalgaon,Jalgaon,False,Raver,Raver,identity,False,5447,2015-01-01,2025-10-28,0,,,,5447
+Jalgaon,Jalgaon,False,Raver APMC,Raver,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-22,2025-12-29,54,2
+Jalgaon,Jalgaon,False,Raver (Sauda),Raver (Sauda),identity,False,19,2016-05-20,2025-05-31,0,,,,19
+Jalgaon,Jalgaon,False,Shantilal Jain Agro,Shantilal Jain Agro,identity,False,81,2023-06-24,2025-05-31,0,,,,81
+Jalgaon,Jalgaon,False,Yashika Agro Marketing,Yashika Agro Marketing,identity,False,17,2023-07-03,2023-07-27,0,,,,17
+Jalgaon,Jalgaon,False,Yawal,Yawal,identity,False,3116,2015-11-18,2025-11-03,0,,,,3116
+Jalgaon,Jalgaon,False,Yawal APMC,Yawal,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-06,2025-12-06,32,1
+Kolhapur,Kolhapur,False,Kolhapur (Laxmipuri),Kolhapur (Laxmipuri),identity,False,2154,2015-01-09,2018-04-03,0,,,,2154
+Kolhapur,Kolhapur,False,Kolhapur (Laxmipuri) APMC,Kolhapur (Laxmipuri),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,8,2025-12-16,2025-12-30,2813,8
+Latur,Latur,False,Ahmedpur,Ahmedpur,identity,False,5208,2015-06-20,2025-10-16,0,,,,5208
+Latur,Latur,False,Ahmedpur APMC,Ahmedpur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,13,2025-12-03,2025-12-27,47,13
+Latur,Latur,False,Aurad Shahajani,Aurad Shahajani,identity,False,4290,2015-12-17,2025-11-03,0,,,,4290
+Latur,Latur,False,Aurad Shahajani APMC,Aurad Shahajani,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,23,2025-12-03,2025-12-31,29,23
+Latur,Latur,False,Ausa,Ausa,identity,False,4589,2015-01-01,2025-10-31,0,,,,4589
+Latur,Latur,False,Ausa APMC,Ausa,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,8,2025-12-04,2025-12-23,33,8
+Latur,Latur,False,Chakur,Chakur,identity,False,4020,2015-02-05,2025-10-29,0,,,,4020
+Latur,Latur,False,Devani,Devani,identity,False,1945,2020-05-14,2025-11-01,0,,,,1945
+Latur,Latur,False,Devani APMC,Devani,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-03,2025-12-13,31,4
+Latur,Latur,False,Jalkot,Jalkot,identity,False,1120,2015-08-26,2025-10-31,0,,,,1120
+Latur,Latur,False,Latur,Latur,identity,False,7700,2015-01-01,2025-11-04,0,,,,7700
+Latur,Latur,False,Latur APMC,Latur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,14,2025-12-04,2025-12-29,29,14
+Latur,Latur,False,Latur (Murud),Latur (Murud),identity,False,3151,2015-06-11,2025-11-01,0,,,,3151
+Latur,Latur,False,Latur (Murud) APMC,Latur (Murud),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-04,2025-12-23,32,4
+Latur,Latur,False,Nilanga,Nilanga,identity,False,2042,2015-07-01,2025-11-04,0,,,,2042
+Latur,Latur,False,Nilanga APMC,Nilanga,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-22,2025-12-31,47,4
+Latur,Latur,False,Rangrao Patil Krushi Utpanna Khajgi Bazar,Rangrao Patil Krushi Utpanna Khajgi Bazar,identity,False,35,2024-06-21,2025-08-19,0,,,,35
+Latur,Latur,False,Renapur,Renapur,identity,False,215,2017-01-23,2018-06-12,0,,,,215
+Latur,Latur,False,Udgir,Udgir,identity,False,5636,2015-01-01,2025-09-13,0,,,,5636
+Mumbai,Mumbai,False,Mumbai,Mumbai,identity,False,5535,2015-08-20,2025-11-04,0,,,,5535
+Mumbai,Mumbai,False,Mumbai APMC,Mumbai,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,16,2025-12-08,2025-12-31,33,16
+Murum,Murum,False,Dharashiv,Dharashiv,identity,False,4750,2015-01-01,2025-03-11,0,,,,4750
+Nanded,Nanded,False,Bhokar,Bhokar,identity,False,8196,2015-01-02,2025-11-03,0,,,,8196
+Nanded,Nanded,False,Bhokar APMC,Bhokar,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,5,2025-12-22,2025-12-30,48,5
+Nanded,Nanded,False,Deglur,Deglur,identity,False,305,2015-12-02,2024-02-20,0,,,,305
+Nanded,Nanded,False,Dharmabad,Dharmabad,identity,False,1819,2015-04-08,2025-10-16,0,,,,1819
+Nanded,Nanded,False,Hadgaon,Hadgaon,identity,False,1129,2015-06-13,2024-05-15,0,,,,1129
+Nanded,Nanded,False,Hadgaon APMC,Hadgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-09,2025-12-17,572,2
+Nanded,Nanded,False,Hadgaon (Tamsa),Hadgaon (Tamsa),identity,False,872,2015-12-01,2024-03-07,0,,,,872
+Nanded,Nanded,False,Hadgaon (Tamsa) APMC,Hadgaon (Tamsa),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-17,2025-12-23,649,2
+Nanded,Nanded,False,Hanegaon,Hanegaon,identity,False,97,2015-12-26,2018-10-26,0,,,,97
+Nanded,Nanded,False,Himalyatnagar,Himalyatnagar,identity,False,1288,2015-11-02,2025-09-18,0,,,,1288
+Nanded,Nanded,False,Kandhar,Kandhar,identity,False,614,2015-12-02,2025-10-07,0,,,,614
+Nanded,Nanded,False,Kinwat,Kinwat,identity,False,1710,2015-02-10,2025-11-03,0,,,,1710
+Nanded,Nanded,False,Kinwat APMC,Kinwat,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,6,2025-12-04,2025-12-20,30,6
+Nanded,Nanded,False,Kundalwadi,Kundalwadi,identity,False,132,2015-12-02,2019-10-14,0,,,,132
+Nanded,Nanded,False,Kuntur,Kuntur,identity,False,1,2016-01-05,2016-01-05,0,,,,1
+Nanded,Nanded,False,Loha,Loha,identity,False,2494,2015-01-02,2025-11-03,0,,,,2494
+Nanded,Nanded,False,Loha APMC,Loha,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,6,2025-12-03,2025-12-31,29,6
+Nanded,Nanded,False,Mahur,Mahur,identity,False,454,2015-10-01,2020-05-20,0,,,,454
+Nanded,Nanded,False,Mudkhed,Mudkhed,identity,False,364,2015-12-01,2025-11-04,0,,,,364
+Nanded,Nanded,False,Mukhed,Mukhed,identity,False,1504,2015-09-10,2025-10-28,0,,,,1504
+Nanded,Nanded,False,Mukhed APMC,Mukhed,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-04,2025-12-15,36,4
+Nanded,Nanded,False,Mukhed (Mukkambad),Mukhed (Mukkambad),identity,False,2,2025-10-28,2025-11-03,0,,,,2
+Nanded,Nanded,False,Mukhed (Mukkambad) APMC,Mukhed (Mukkambad),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,6,2025-12-05,2025-12-29,31,6
+Nanded,Nanded,False,Naigaon,Naigaon,identity,False,653,2015-01-07,2025-10-16,0,,,,653
+Nanded,Nanded,False,Nanded,Nanded,identity,False,5497,2015-01-01,2025-11-03,0,,,,5497
+Nanded,Nanded,False,Shetkari Khajgi Bajar,Shetkari Khajgi Bajar,identity,False,113,2022-12-07,2025-10-16,0,,,,113
+Nanded,Nanded,False,Umari,Umari,identity,False,916,2015-12-03,2025-10-15,0,,,,916
+Nandurbar,Nandurbar,False,Akkalkuwa,Akkalkuwa,identity,False,473,2015-05-07,2025-04-02,0,,,,473
+Nandurbar,Nandurbar,False,Dhadgaon,Dhadgaon,identity,False,730,2016-03-09,2025-09-04,0,,,,730
+Nandurbar,Nandurbar,False,Dhadgaon APMC,Dhadgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-06,2025-12-27,92,4
+Nandurbar,Nandurbar,False,Nandurbar,Nandurbar,identity,False,8275,2015-01-01,2025-11-03,0,,,,8275
+Nandurbar,Nandurbar,False,Navapur,Navapur,identity,False,2238,2015-11-06,2025-10-13,0,,,,2238
+Nandurbar,Nandurbar,False,Shahada,Shahada,identity,False,7079,2015-01-01,2025-11-03,0,,,,7079
+Nandurbar,Nandurbar,False,Taloda,Taloda,identity,False,2505,2015-01-16,2025-10-24,0,,,,2505
+Nandurbar,Nandurbar,False,Taloda APMC,Taloda,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-26,2025-12-29,62,2
+Nashik,Nashik,False,Chandvad,Chandvad,identity,False,859,2015-11-06,2025-10-31,0,,,,859
+Nashik,Nashik,False,Chandvad APMC,Chandvad,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-08,2025-12-08,37,1
+Nashik,Nashik,False,Devala,Devala,identity,False,6275,2015-01-05,2025-11-03,0,,,,6275
+Nashik,Nashik,False,Devala APMC,Devala,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,26,2025-12-03,2025-12-31,29,26
+Nashik,Nashik,False,Dindori,Dindori,identity,False,191,2017-03-19,2023-04-16,0,,,,191
+Nashik,Nashik,False,Ghoti,Ghoti,identity,False,2,2020-06-19,2020-06-20,0,,,,2
+Nashik,Nashik,False,Kalvan,Kalvan,identity,False,3212,2015-01-05,2025-11-04,0,,,,3212
+Nashik,Nashik,False,Kalvan APMC,Kalvan,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-06,2025-12-31,31,7
+Nashik,Nashik,False,Lasalgaon,Lasalgaon,identity,False,8621,2015-01-01,2025-11-03,0,,,,8621
+Nashik,Nashik,False,Lasalgaon APMC,Lasalgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-05,2025-12-17,31,4
+Nashik,Nashik,False,Lasalgaon (Niphad),Lasalgaon (Niphad),identity,False,8458,2015-06-20,2025-11-03,0,,,,8458
+Nashik,Nashik,False,Lasalgaon (Niphad) APMC,Lasalgaon (Niphad),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,40,2025-12-03,2025-12-31,29,40
+Nashik,Nashik,False,Lasalgaon (Vinchur),Lasalgaon (Vinchur),identity,False,3375,2020-05-15,2025-11-03,0,,,,3375
+Nashik,Nashik,False,Lasalgaon (Vinchur) APMC,Lasalgaon (Vinchur),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,10,2025-12-04,2025-12-31,30,10
+Nashik,Nashik,False,Malegaon,Malegaon,identity,False,6535,2015-01-03,2025-11-04,0,,,,6535
+Nashik,Nashik,False,Malegaon APMC,Malegaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,28,2025-12-03,2025-12-31,28,28
+Nashik,Nashik,False,Mankamneshwar Farmar Producer CoLtd Sanchalit Mank,Mankamneshwar Farmar Producer CoLtd Sanchalit Mank,identity,False,21,2023-06-08,2024-11-27,0,,,,21
+Nashik,Nashik,False,Manmad,Manmad,identity,False,5122,2015-01-02,2025-11-03,0,,,,5122
+Nashik,Nashik,False,Nampur,Nampur,identity,False,1145,2020-05-15,2025-11-03,0,,,,1145
+Nashik,Nashik,False,Nandgaon,Nandgaon,identity,False,6326,2015-09-01,2025-11-03,0,,,,6326
+Nashik,Nashik,False,Nandgaon APMC,Nandgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,16,2025-12-03,2025-12-31,29,16
+Nashik,Nashik,False,Satana,Satana,identity,False,4456,2015-02-12,2025-11-04,0,,,,4456
+Nashik,Nashik,False,Satana APMC,Satana,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,18,2025-12-03,2025-12-31,28,18
+Nashik,Nashik,False,Shivsiddha Govind Producer Company Limited Sanchal,Shivsiddha Govind Producer Company Limited Sanchal,identity,False,123,2024-11-25,2025-03-20,0,,,,123
+Nashik,Nashik,False,Shree Rameshwar Krushi Market,Shree Rameshwar Krushi Market,identity,False,2,2023-11-20,2023-11-22,0,,,,2
+Nashik,Nashik,False,Sinner,Sinner,identity,False,5614,2015-01-01,2025-10-14,0,,,,5614
+Nashik,Nashik,False,Sinner APMC,Sinner,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-04,2025-12-19,50,3
+Nashik,Nashik,False,Suragana,Suragana,identity,False,3,2017-01-17,2017-01-25,0,,,,3
+Nashik,Nashik,False,Yeola,Yeola,identity,False,7413,2015-01-03,2025-10-31,0,,,,7413
+Parbhani,Parbhani,False,Bori,Bori,identity,False,739,2020-05-18,2025-11-04,0,,,,739
+Parbhani,Parbhani,False,Bori APMC,Bori,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-10,2025-12-10,35,1
+Parbhani,Parbhani,False,Gangakhed,Gangakhed,identity,False,4823,2015-11-16,2025-11-03,0,,,,4823
+Parbhani,Parbhani,False,Gangakhed APMC,Gangakhed,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,19,2025-12-03,2025-12-31,29,19
+Parbhani,Parbhani,False,Hari Har Khajagi Bazar Parisar,Hari Har Khajagi Bazar Parisar,identity,False,214,2024-02-29,2025-11-03,0,,,,214
+Parbhani,Parbhani,False,Jintur,Jintur,identity,False,5125,2015-01-02,2025-11-04,0,,,,5125
+Parbhani,Parbhani,False,Jintur APMC,Jintur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-05,2025-12-30,30,9
+Parbhani,Parbhani,False,Manwat,Manwat,identity,False,3274,2015-06-22,2025-10-13,0,,,,3274
+Parbhani,Parbhani,False,Manwat APMC,Manwat,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-23,2025-12-23,70,1
+Parbhani,Parbhani,False,Palam,Palam,identity,False,677,2015-10-09,2025-11-04,0,,,,677
+Parbhani,Parbhani,False,Parbhani,Parbhani,identity,False,5723,2015-01-01,2025-10-23,0,,,,5723
+Parbhani,Parbhani,False,Pathari,Pathari,identity,False,3782,2015-01-01,2025-11-03,0,,,,3782
+Parbhani,Parbhani,False,Purna,Purna,identity,False,1051,2015-01-05,2025-10-16,0,,,,1051
+Parbhani,Parbhani,False,Selu,Selu,identity,False,1875,2015-01-03,2025-11-03,0,,,,1875
+Parbhani,Parbhani,False,Selu APMC,Selu,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,5,2025-12-10,2025-12-27,36,5
+Parbhani,Parbhani,False,Shree Salasar Krushi Bazar,Shree Salasar Krushi Bazar,identity,False,309,2023-06-02,2025-10-06,0,,,,309
+Parbhani,Parbhani,False,Sonpeth,Sonpeth,identity,False,3319,2015-05-02,2025-11-03,0,,,,3319
+Parbhani,Parbhani,False,Tadkalas,Tadkalas,identity,False,875,2016-09-08,2025-10-27,0,,,,875
+Parbhani,Parbhani,False,Tadkalas APMC,Tadkalas,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-22,2025-12-22,55,1
+Pune,Pune,False,Baramati,Baramati,identity,False,3830,2015-01-02,2025-10-30,0,,,,3830
+Pune,Pune,False,Baramati APMC,Baramati,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-12,2025-12-26,42,3
+Pune,Pune,False,Dound,Dound,identity,False,3995,2015-01-01,2025-11-02,0,,,,3995
+Pune,Pune,False,Indapur,Indapur,identity,False,620,2015-04-19,2025-04-21,0,,,,620
+Pune,Pune,False,Indapur (Bhigwan),Indapur (Bhigwan),identity,False,736,2015-01-04,2025-09-21,0,,,,736
+Pune,Pune,False,Indapur (Nimgaon Ketki),Indapur (Nimgaon Ketki),identity,False,448,2015-08-08,2025-10-15,0,,,,448
+Pune,Pune,False,Junnar (Otur),Junnar (Otur),identity,False,43,2017-01-02,2023-12-18,0,,,,43
+Pune,Pune,False,Mulshi,Mulshi,identity,False,6,2017-02-15,2021-08-07,0,,,,6
+Pune,Pune,False,Nira,Nira,identity,False,25,2015-01-22,2015-10-14,0,,,,25
+Pune,Pune,False,Nira (Saswad),Nira (Saswad),identity,False,439,2015-10-13,2025-10-15,0,,,,439
+Pune,Pune,False,Pune,Pune,identity,False,7694,2015-01-02,2025-11-04,0,,,,7694
+Pune,Pune,False,Pune APMC,Pune,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,21,2025-12-03,2025-12-31,28,21
+Pune,Pune,False,Pune (Khadiki),Pune (Khadiki),identity,False,9,2018-08-31,2020-12-25,0,,,,9
+Pune,Pune,False,Pune (Pimpri),Pune (Pimpri),identity,False,42,2015-12-16,2016-02-22,0,,,,42
+Pune,Pune,False,Shirur,Shirur,identity,False,5287,2015-01-01,2025-10-31,0,,,,5287
+Pune,Pune,False,Shirur APMC,Shirur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-22,2025-12-26,51,7
+Raigad,Raigad,False,Karjat (Raigad),Karjat (Raigad),identity,False,4654,2015-10-30,2024-02-23,0,,,,4654
+Raigad,Raigad,False,Khalapur (Shil-Phata),Khalapur (Shil-Phata),identity,False,20,2016-05-12,2016-08-12,0,,,,20
+Sangli,Sangli,False,Aatpadi,Aatpadi,identity,False,24,2015-07-04,2017-09-09,0,,,,24
+Sangli,Sangli,False,Palus,Palus,identity,False,67,2017-08-15,2025-07-22,0,,,,67
+Sangli,Sangli,False,Sangli,Sangli,identity,False,4330,2015-01-01,2025-11-01,0,,,,4330
+Sangli,Sangli,False,Sangli APMC,Sangli,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,6,2025-12-04,2025-12-27,32,6
+Sangli,Sangli,False,Sangli (Miraj),Sangli (Miraj),identity,False,856,2015-08-04,2020-10-10,0,,,,856
+Sangli,Sangli,False,Tasgaon,Tasgaon,identity,False,2788,2015-01-02,2025-10-29,0,,,,2788
+Sangli,Sangli,False,Tasgaon APMC,Tasgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-05,2025-12-05,36,3
+Satara,Satara,False,Jawali,Jawali,identity,False,8,2024-03-27,2025-04-03,0,,,,8
+Satara,Satara,False,Koregaon,Koregaon,identity,False,262,2015-01-15,2025-01-31,0,,,,262
+Satara,Satara,False,Koregaon APMC,Koregaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-17,2025-12-31,319,4
+Satara,Satara,False,Lonand,Lonand,identity,False,525,2015-01-01,2020-06-18,0,,,,525
+Satara,Satara,False,Phaltan,Phaltan,identity,False,695,2015-01-05,2025-10-12,0,,,,695
+Satara,Satara,False,Vaduj,Vaduj,identity,False,1679,2015-01-17,2025-11-01,0,,,,1679
+Satara,Satara,False,Vaduj APMC,Vaduj,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-20,2025-12-27,48,2
+Sholapur,Sholapur,False,Akkalkot,Akkalkot,identity,False,1117,2015-01-01,2025-08-26,0,,,,1117
+Sholapur,Sholapur,False,Akluj,Akluj,identity,False,556,2015-01-02,2025-10-31,0,,,,556
+Sholapur,Sholapur,False,Akluj APMC,Akluj,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-05,2025-12-05,34,1
+Sholapur,Sholapur,False,Barshi,Barshi,identity,False,6587,2015-01-16,2025-11-04,0,,,,6587
+Sholapur,Sholapur,False,Barshi APMC,Barshi,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-31,2025-12-31,56,1
+Sholapur,Sholapur,False,Barshi (Vairag),Barshi (Vairag),identity,False,2605,2015-01-30,2025-11-03,0,,,,2605
+Sholapur,Sholapur,False,Barshi (Vairag) APMC,Barshi (Vairag),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-31,2025-12-31,57,2
+Sholapur,Sholapur,False,Dudhani,Dudhani,identity,False,4827,2015-01-01,2025-11-01,0,,,,4827
+Sholapur,Sholapur,False,Dudhani APMC,Dudhani,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,20,2025-12-03,2025-12-31,31,20
+Sholapur,Sholapur,False,Karmala,Karmala,identity,False,4994,2015-04-17,2025-11-04,0,,,,4994
+Sholapur,Sholapur,False,Karmala APMC,Karmala,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,32,2025-12-08,2025-12-30,33,32
+Sholapur,Sholapur,False,Kurdwadi,Kurdwadi,identity,False,2835,2015-01-02,2025-11-02,0,,,,2835
+Sholapur,Sholapur,False,Kurdwadi (Modnimb),Kurdwadi (Modnimb),identity,False,2427,2015-01-30,2025-11-03,0,,,,2427
+Sholapur,Sholapur,False,Kurdwadi (Modnimb) APMC,Kurdwadi (Modnimb),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-25,2025-12-25,51,3
+Sholapur,Sholapur,False,Laxmi Sopan Agriculture Produce Marketing Co Ltd,Laxmi Sopan Agriculture Produce Marketing Co Ltd,identity,False,1,2024-08-21,2024-08-21,0,,,,1
+Sholapur,Sholapur,False,Mangal Wedha,Mangal Wedha,identity,False,3167,2015-01-01,2025-11-03,0,,,,3167
+Sholapur,Sholapur,False,Mangal Wedha APMC,Mangal Wedha,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-04,2025-12-29,30,9
+Sholapur,Sholapur,False,Mohol,Mohol,identity,False,1097,2015-01-02,2025-11-03,0,,,,1097
+Sholapur,Sholapur,False,Mohol APMC,Mohol,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-19,2025-12-19,45,1
+Sholapur,Sholapur,False,Pandharpur,Pandharpur,identity,False,1388,2015-01-14,2025-01-17,0,,,,1388
+Sholapur,Sholapur,False,Solapur,Solapur,identity,False,5854,2015-01-01,2025-11-03,0,,,,5854
+Sholapur,Sholapur,False,Solapur APMC,Solapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,20,2025-12-03,2025-12-29,29,20
+Thane,Thane,False,Bhivandi,Bhivandi,identity,False,439,2015-01-02,2021-11-17,0,,,,439
+Thane,Thane,False,Kalyan,Kalyan,identity,False,1917,2015-01-06,2025-11-02,0,,,,1917
+Thane,Thane,False,Kalyan APMC,Kalyan,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,5,2025-12-03,2025-12-31,30,5
+Thane,Thane,False,Palghar,Palghar,identity,False,1507,2015-01-02,2025-11-04,0,,,,1507
+Thane,Thane,False,Palghar APMC,Palghar,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,3,2025-12-05,2025-12-24,30,3
+Thane,Thane,False,Ulhasnagar,Ulhasnagar,identity,False,2398,2015-12-07,2025-11-04,0,,,,2398
+Thane,Thane,False,Ulhasnagar APMC,Ulhasnagar,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,2,2025-12-22,2025-12-26,47,2
+Thane,Thane,False,Vasai,Vasai,identity,False,1183,2015-05-06,2025-05-24,0,,,,1183
+Wardha,Wardha,False,Arvi,Arvi,identity,False,5582,2015-01-05,2025-11-01,0,,,,5582
+Wardha,Wardha,False,Arvi APMC,Arvi,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-03,2025-12-23,31,9
+Wardha,Wardha,False,Ashti,Ashti,identity,False,1381,2015-01-08,2025-11-03,0,,,,1381
+Wardha,Wardha,False,Ashti APMC,Ashti,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,1,2025-12-10,2025-12-10,36,1
+Wardha,Wardha,False,Ashti (Karanja),Ashti (Karanja),identity,False,2822,2015-05-27,2025-10-28,0,,,,2822
+Wardha,Wardha,False,Higanghat Infrastructure Private Limited,Higanghat Infrastructure Private Limited,identity,False,1,2023-07-28,2023-07-28,0,,,,1
+Wardha,Wardha,False,Hinganghat,Hinganghat,identity,False,11450,2015-01-01,2025-11-03,0,,,,11450
+Wardha,Wardha,False,Hinganghat APMC,Hinganghat,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,47,2025-12-03,2025-12-31,29,47
+Wardha,Wardha,False,Pulgaon,Pulgaon,identity,False,4214,2015-01-02,2025-11-03,0,,,,4214
+Wardha,Wardha,False,Pulgaon APMC,Pulgaon,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,9,2025-12-03,2025-12-30,29,9
+Wardha,Wardha,False,Samudrapur,Samudrapur,identity,False,1815,2015-01-18,2025-10-31,0,,,,1815
+Wardha,Wardha,False,Samudrapur APMC,Samudrapur,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,7,2025-12-03,2025-12-27,32,7
+Wardha,Wardha,False,Sindi,Sindi,identity,False,3439,2015-01-12,2025-11-04,0,,,,3439
+Wardha,Wardha,False,Sindi APMC,Sindi,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,4,2025-12-08,2025-12-27,33,4
+Wardha,Wardha,False,Sindi (Selu),Sindi (Selu),identity,False,7612,2015-01-05,2025-11-03,0,,,,7612
+Wardha,Wardha,False,Sindi (Selu) APMC,Sindi (Selu),strip_nov2025_APMC_suffix_matched_legacy,True,0,,,28,2025-12-03,2025-12-31,29,28
+Wardha,Wardha,False,Wardha,Wardha,identity,False,7803,2015-01-02,2025-10-31,0,,,,7803
+Wardha,Wardha,False,Wardha APMC,Wardha,strip_nov2025_APMC_suffix_matched_legacy,True,0,,,16,2025-12-04,2025-12-31,33,16

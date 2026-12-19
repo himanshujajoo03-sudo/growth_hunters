@@ -2,6 +2,7 @@ import { CheckCircle2, Database, Download, ShieldCheck, Sparkles, Upload } from 
 import { useRef, useState } from 'react'
 import { useMarket } from '@/context/useMarket'
 import { TRANSLATIONS } from '@/i18n/translations'
+import { LoadingPanel } from '@/components/shared/StateFeedback'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -10,6 +11,7 @@ import { formatNumberIN } from '@/lib/utils'
 export function AboutDataPage() {
   const {
     backendConnected,
+    backendLoading,
     backendHealth,
     dataQualityReport,
     commodityComparisons,
@@ -58,7 +60,7 @@ export function AboutDataPage() {
       <Card>
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-border bg-brand-soft text-brand">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-soft text-brand">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
@@ -76,7 +78,7 @@ export function AboutDataPage() {
         </CardHeader>
 
         <CardContent className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-border bg-canvas p-4">
+          <div className="rounded-lg border border-border bg-canvas p-4">
             <div className="text-[11px] font-medium text-ink-muted">Verified Market Records</div>
             <div className="mt-1.5 text-xl font-semibold text-ink tabular-nums">
               {formatNumberIN(backendHealth?.genuine_price_records ?? 0)}
@@ -86,7 +88,7 @@ export function AboutDataPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-canvas p-4">
+          <div className="rounded-lg border border-border bg-canvas p-4">
             <div className="text-[11px] font-medium text-ink-muted">Historical Date Span</div>
             <div className="mt-1.5 text-xl font-semibold text-ink tabular-nums">
               2015 – 2025
@@ -97,15 +99,15 @@ export function AboutDataPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-canvas p-4">
+          <div className="rounded-lg border border-border bg-canvas p-4">
             <div className="text-[11px] font-medium text-ink-muted">Forecast Coverage</div>
-            <div className="mt-1.5 text-xl font-semibold text-brand">Soybean Only</div>
+            <div className="mt-1.5 text-xl font-semibold text-info">Soybean Only</div>
             <div className="mt-1 text-[11px] text-ink-secondary">
               134 Tier-1/2 mandis · 1–7d next obs
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-canvas p-4">
+          <div className="rounded-lg border border-border bg-canvas p-4">
             <div className="text-[11px] font-medium text-ink-muted">Missing Arrivals Policy</div>
             <div className="mt-1.5 text-xl font-semibold text-ink">Strict NULL</div>
             <div className="mt-1 text-[11px] text-ink-secondary">
@@ -124,7 +126,9 @@ export function AboutDataPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-0">
-          {!backendConnected || !dataQualityReport ? (
+          {backendLoading ? (
+            <LoadingPanel heightClass="h-44" rows={4} />
+          ) : !backendConnected || !dataQualityReport ? (
             <p className="py-6 text-center text-xs text-ink-muted">
               Connect the FastAPI backend to inspect live per-commodity record counts.
             </p>
@@ -157,7 +161,7 @@ export function AboutDataPage() {
                       </td>
                       <td className="py-2.5 pl-3 text-right">
                         {c.commodity_slug === 'soybean' ? (
-                          <Badge variant="brand">
+                          <Badge variant="info">
                             <Sparkles className="mr-1 h-3 w-3" />
                             XGBoost Trained (1–7d Next-Obs)
                           </Badge>
@@ -206,7 +210,7 @@ export function AboutDataPage() {
           </CardHeader>
           <CardContent className="text-xs leading-relaxed text-ink-secondary space-y-2 pt-0">
             <p>
-              Only Maharashtra Soybean has a trained and audited XGBoost model (`models/soybean`),
+              Only Maharashtra Soybean has a trained and audited XGBoost model (<code>models/soybean</code>),
               predicting the <strong>next available observation within 1–7 calendar days</strong>{' '}
               from the origin date across 134 eligible Tier-1/Tier-2 mandis.
             </p>

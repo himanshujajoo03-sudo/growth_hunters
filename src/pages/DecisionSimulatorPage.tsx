@@ -60,10 +60,13 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
     setSelectedSimulatorMandiId,
     dataScope,
     backendConnected,
+    backendLoading,
     viewState,
     refreshFeed,
     resetFilters,
   } = useMarket()
+
+  const effectiveViewState = viewState !== 'ready' ? viewState : backendLoading ? 'loading' : 'ready'
 
   const fallbackMandi = activeMandis[0]
   const activeMandi =
@@ -270,14 +273,14 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
   return (
     <div className="space-y-6">
       {/* Slim Assumption / Non-Guarantee Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-border bg-amber-soft/50 px-4 py-2.5 text-xs text-ink">
-        <div className="flex items-center gap-2 min-w-0">
-          <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-text" />
-          <span className="truncate">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-border bg-amber-soft/50 px-4 py-2.5 text-xs text-ink">
+        <div className="flex items-start sm:items-center gap-2 min-w-0">
+          <AlertCircle className="mt-0.5 sm:mt-0 h-3.5 w-3.5 shrink-0 text-amber-text" />
+          <span className="leading-relaxed">
             <strong>Assumptions Notice:</strong> Future-price scenarios are estimates or model forecasts — not guaranteed prices.
           </span>
         </div>
-        <span className="text-[11px] font-medium text-amber-text shrink-0 tabular-nums">
+        <span className="text-[11px] font-medium text-amber-text leading-relaxed tabular-nums">
           Future Price: {futurePriceSourceLabel}
         </span>
       </div>
@@ -523,7 +526,7 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
               size="sm"
               className="w-full"
               onClick={handleExportCsv}
-              disabled={viewState !== 'ready'}
+              disabled={effectiveViewState !== 'ready'}
             >
               <Download className="h-3.5 w-3.5" />
               Export 3-Scenario Comparison (CSV)
@@ -542,20 +545,22 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
                   key={sc.id}
                   className={cn(
                     'transition-colors',
-                    isPreferred && 'border-brand-border bg-brand-soft/35'
+                    isPreferred && 'border-info-border bg-info-soft/35'
                   )}
                 >
                   <CardContent className="p-4 space-y-2">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-xs font-semibold text-ink">{sc.label}</span>
                       {isPreferred && (
-                        <Badge variant="brand" className="text-[10px] py-0 px-1.5">
+                        <Badge variant="info" className="text-[10px] py-0 px-1.5">
                           Suggested
                         </Badge>
                       )}
                     </div>
 
-                    {sc.available && sc.netReturn !== null ? (
+                    {effectiveViewState === 'loading' ? (
+                      <div className="py-2 text-xs text-ink-muted">Loading mandi benchmark...</div>
+                    ) : sc.available && sc.netReturn !== null ? (
                       <>
                         <div className="text-xl font-semibold text-ink tabular-nums">
                           {formatINR(sc.netReturn)}
@@ -580,7 +585,9 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
                       </>
                     ) : (
                       <div className="py-2 text-xs text-ink-muted">
-                        Future price unavailable — enter an estimated future price to model this scenario.
+                        {sc.id === 'immediate'
+                          ? 'Enter a spot selling price and quantity to compute immediate return.'
+                          : 'Future price unavailable — enter an estimated future price to model this scenario.'}
                       </div>
                     )}
                   </CardContent>
@@ -590,10 +597,10 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
           </div>
 
           {/* Urgency & Guidance Callout */}
-          {viewState === 'ready' && (
-            <Card className="border-brand-border/80 bg-surface">
+          {effectiveViewState === 'ready' && (
+            <Card className="border-info-border/80 bg-surface">
               <CardContent className="flex items-start gap-2.5 p-4 text-xs">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-info" />
                 <div>
                   <span className="font-semibold text-ink">
                     Decision Guidance (Cash Urgency: {cashUrgency.toUpperCase()}):
@@ -609,7 +616,7 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
             <ChartCard
               title="Scenario Net Return vs. Immediate Cash"
               description="Total estimated net return vs. cash unlocked on Day 0"
-              viewState={viewState}
+              viewState={effectiveViewState}
               onReset={resetFilters}
               onRetry={refreshFeed}
               heightClass="h-60"
@@ -646,7 +653,7 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
                   />
                   <Bar
                     dataKey="immediateCash"
-                    fill="#94B59E"
+                    fill="#64748B"
                     radius={[6, 6, 0, 0]}
                     maxBarSize={42}
                     isAnimationActive={false}
@@ -658,7 +665,7 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
             <ChartCard
               title="Duration Sensitivity (0–120 Days)"
               description="Net return decay from storage carrying costs across holding periods"
-              viewState={viewState}
+              viewState={effectiveViewState}
               isEmpty={effectiveFuturePrice === null}
               emptyTitle="Enter an estimated future price"
               emptyDescription="Duration sensitivity requires an assumed or forecasted future price."
@@ -704,7 +711,7 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
                   <Line
                     type="monotone"
                     dataKey="partialNet"
-                    stroke="#8C560D"
+                    stroke="#2563EB"
                     strokeWidth={2}
                     strokeDasharray="4 3"
                     dot={{ r: 2.5 }}
@@ -727,11 +734,11 @@ function DecisionSimulatorWorkspace({ prefill }: { prefill: RouterSimPrefill | n
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-0">
-              {viewState === 'loading' ? (
+              {effectiveViewState === 'loading' ? (
                 <LoadingPanel heightClass="h-44" />
-              ) : viewState === 'error' ? (
+              ) : effectiveViewState === 'error' ? (
                 <ErrorStatePanel onRetry={refreshFeed} className="h-44" />
-              ) : viewState === 'empty' ? (
+              ) : effectiveViewState === 'empty' ? (
                 <EmptyStatePanel onAction={resetFilters} className="h-44" />
               ) : (
                 <div className="overflow-x-auto">

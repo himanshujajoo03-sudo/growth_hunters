@@ -22,6 +22,9 @@ __pycache__/
 .venv/
 venv/
 
+# Raw source datasets (~500 MB multi-year raw dumps — never push to GitHub; processed Parquet lives in dataset/processed/)
+dataset/raw/
+
 # Logs & Editor
 logs
 *.log

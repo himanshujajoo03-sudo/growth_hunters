@@ -1,0 +1,42 @@
+{
+  "GET /agmarknet/commodities": {
+    "status_code": 401,
+    "body": {
+      "status": "failure",
+      "message": "Unauthorised, no api key passed.",
+      "isAuthenticated": false
+    }
+  },
+  "GET /agmarknet/geographies": {
+    "status_code": 401,
+    "body": {
+      "status": "failure",
+      "message": "Unauthorised, no api key passed.",
+      "isAuthenticated": false
+    }
+  },
+  "POST /agmarknet/markets": {
+    "status_code": 401,
+    "body": {
+      "status": "failure",
+      "message": "Unauthorised, no api key passed.",
+      "isAuthenticated": false
+    }
+  },
+  "POST /agmarknet/prices": {
+    "status_code": 401,
+    "body": {
+      "status": "failure",
+      "message": "Unauthorised, no api key passed.",
+      "isAuthenticated": false
+    }
+  },
+  "POST /agmarknet/quantities": {
+    "status_code": 401,
+    "body": {
+      "status": "failure",
+      "message": "Unauthorised, no api key passed.",
+      "isAuthenticated": false
+    }
+  }
+}

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
+import importlib.util
 import json
 import math
 from threading import Lock
@@ -8,7 +9,6 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 
 from app.config import settings
 from app.schemas import (
@@ -19,12 +19,15 @@ from app.schemas import (
 )
 from app.services.genuine_parquet import get_parquet_store, resolve_apmc_code
 
-try:
-    from xgboost import XGBRegressor
+XGBOOST_AVAILABLE = importlib.util.find_spec('xgboost') is not None
 
-    XGBOOST_AVAILABLE = True
-except ImportError:
-    XGBOOST_AVAILABLE = False
+
+def _mae(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    return float(np.mean(np.abs(np.asarray(y_true, dtype=float) - np.asarray(y_pred, dtype=float))))
+
+
+def _rmse(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    return float(np.sqrt(np.mean((np.asarray(y_true, dtype=float) - np.asarray(y_pred, dtype=float)) ** 2)))
 
 TRAIN_CUTOFF = date(2022, 12, 31)
 TEST_START = date(2024, 1, 1)
@@ -187,16 +190,24 @@ def get_soybean_model_bundle() -> dict[str, Any]:
             )
 
         try:
-            model = XGBRegressor()
-            model.load_model(str(xgb_file))
+            import xgboost as xgb
+
+            booster = xgb.Booster({'nthread': 1})
+            booster.load_model(str(xgb_file))
             metrics_payload = json.loads(metrics_file.read_text(encoding='utf-8'))
+            raw_best_it = booster.attributes().get('best_iteration')
+            best_iteration = (
+                int(raw_best_it)
+                if raw_best_it is not None
+                else int(metrics_payload.get('best_params', {}).get('best_iteration', 0) or 0)
+            )
         except Exception as exc:
             raise SoybeanModelUnavailableError(
                 f'Failed to load Soybean XGBoost artifacts from {model_dir}: {exc}'
             ) from exc
 
         # Validate exact trained feature ordering matches FEATURE_COLS
-        loaded_features = list(getattr(model, 'feature_names_in_', []))
+        loaded_features = list(booster.feature_names or [])
         if loaded_features and loaded_features != FEATURE_COLS:
             raise SoybeanModelUnavailableError(
                 'Feature schema mismatch between loaded xgboost_model.json and inference pipeline.'
@@ -248,7 +259,8 @@ def get_soybean_model_bundle() -> dict[str, Any]:
         ]
 
         _MODEL_BUNDLE = {
-            'model': model,
+            'booster': booster,
+            'best_iteration': best_iteration,
             'metrics_payload': metrics_payload,
             'cat_dtypes': cat_dtypes,
             'tier_markets': tier_markets,
@@ -375,8 +387,16 @@ def predict_soybean_series(
     for col in CAT_COLS:
         valid_feats[col] = pd.Categorical(valid_feats[col].astype(str), dtype=bundle['cat_dtypes'][col])
 
-    model: XGBRegressor = bundle['model']
-    valid_feats['pred_delta'] = model.predict(valid_feats[FEATURE_COLS])
+    import xgboost as xgb
+
+    dmat = xgb.DMatrix(valid_feats[FEATURE_COLS], enable_categorical=True)
+    it_end = int(bundle['best_iteration']) + 1 if bundle['best_iteration'] > 0 else 0
+    valid_feats['pred_delta'] = (
+        bundle['booster'].predict(dmat, iteration_range=(0, it_end))
+        if it_end > 0
+        else bundle['booster'].predict(dmat)
+    )
+    del dmat
     valid_feats['pred_modal'] = valid_feats['modal_origin'] + valid_feats['pred_delta']
 
     # Build 2024-2025 OOS evaluation exclusively for next observation within 1..7 calendar days
@@ -397,10 +417,10 @@ def predict_soybean_series(
         ya = test_pairs['next_modal'].to_numpy(dtype=float)
         yx = test_pairs['pred_modal'].to_numpy(dtype=float)
         yb = test_pairs['modal_origin'].to_numpy(dtype=float)
-        series_mae = round(float(mean_absolute_error(ya, yx)), 2)
-        series_rmse = round(float(root_mean_squared_error(ya, yx)), 2)
-        series_base_mae = round(float(mean_absolute_error(ya, yb)), 2)
-        series_base_rmse = round(float(root_mean_squared_error(ya, yb)), 2)
+        series_mae = round(_mae(ya, yx), 2)
+        series_rmse = round(_rmse(ya, yx), 2)
+        series_base_mae = round(_mae(ya, yb), 2)
+        series_base_rmse = round(_rmse(ya, yb), 2)
         mae_imp = round(((series_base_mae - series_mae) / series_base_mae) * 100.0, 2) if series_base_mae > 0 else 0.0
         beats = series_mae < series_base_mae
 

@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from types import SimpleNamespace
 from typing import Any
@@ -22,14 +23,9 @@ from app.services.genuine_parquet import (
 from app.services.price_intelligence import compute_price_intelligence
 from app.services.soybean_forecaster import predict_soybean_series
 
-try:
-    from google import genai
-    from google.genai import types
-    GENAI_SDK_AVAILABLE = True
-except ImportError:
-    genai = None  # type: ignore[assignment]
-    types = None  # type: ignore[assignment]
-    GENAI_SDK_AVAILABLE = False
+genai: Any = None
+types: Any = None
+GENAI_SDK_AVAILABLE = importlib.util.find_spec('google.genai') is not None
 
 
 class _GeminiNarrativePayload(BaseModel):
@@ -738,19 +734,37 @@ def run_grounded_market_advisor(db: Session, req: AdvisorRequest) -> AdvisorResp
             f'6) {lang_instruction}'
         )
         try:
-            client = genai.Client(
-                api_key=gemini_key,
-                http_options=types.HttpOptions(timeout=20000),
+            global genai, types
+            active_genai = genai
+            active_types = types
+            if active_genai is None:
+                from google import genai as _genai
+                from google.genai import types as _types
+
+                genai = _genai
+                types = _types
+                active_genai = _genai
+                active_types = _types
+            http_opts = active_types.HttpOptions(timeout=20000) if active_types else None
+            client = (
+                active_genai.Client(api_key=gemini_key, http_options=http_opts)
+                if http_opts is not None
+                else active_genai.Client(api_key=gemini_key)
             )
-            resp = client.models.generate_content(
-                model=settings.gemini_model,
-                contents=f'VERIFIED_INPUT_JSON:\n{json.dumps(context_packet, ensure_ascii=False)}',
-                config=types.GenerateContentConfig(
+            gen_cfg = (
+                active_types.GenerateContentConfig(
                     system_instruction=system_prompt,
                     response_mime_type='application/json',
                     response_schema=_GeminiNarrativePayload,
                     temperature=0.1,
-                ),
+                )
+                if active_types is not None
+                else None
+            )
+            resp = client.models.generate_content(
+                model=settings.gemini_model,
+                contents=f'VERIFIED_INPUT_JSON:\n{json.dumps(context_packet, ensure_ascii=False)}',
+                config=gen_cfg,
             )
             if resp.text:
                 narrative = _GeminiNarrativePayload.model_validate_json(resp.text)

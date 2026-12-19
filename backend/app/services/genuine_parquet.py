@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+import gc
 import math
 import re
 from statistics import mean, stdev
@@ -10,6 +11,8 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from app.config import settings
@@ -204,50 +207,66 @@ def get_parquet_store() -> dict[str, Any]:
                 'Min_Price',
                 'Max_Price',
                 'Modal_Price',
-                'Market_Name_Changed_Nov2025',
                 'Excluded_From_Clean',
             ]
-            tbl = pq.read_table(path, columns=cols)
-            df = tbl.to_pandas()
-            del tbl
+            pf = pq.ParquetFile(path, memory_map=True)
+            chunks: dict[str, list[pd.DataFrame]] = {slug: [] for slug in TARGET_COMMODITY_SPECS}
+            entity_pairs: set[tuple[str, str, str]] = set()
+            has_excluded = 'Excluded_From_Clean' in pf.schema_arrow.names
+            read_cols = [c for c in cols if c in pf.schema_arrow.names]
+
+            for batch in pf.iter_batches(batch_size=100_000, columns=read_cols, use_threads=False):
+                if has_excluded:
+                    keep_mask = pc.invert(pc.cast(batch['Excluded_From_Clean'], pa.bool_()))
+                    batch = batch.filter(keep_mask)
+                    if batch.num_rows == 0:
+                        continue
+                bdf = batch.to_pandas(use_threads=False)
+                del batch
+                if 'Excluded_From_Clean' in bdf.columns:
+                    bdf.drop(columns=['Excluded_From_Clean'], inplace=True)
+
+                bdf['commodity_slug'] = bdf['Commodity'].astype(str).str.lower().map(COMMODITY_ALIASES)
+                bdf = bdf[bdf['commodity_slug'].isin(TARGET_COMMODITY_SPECS.keys())].copy()
+                if bdf.empty:
+                    del bdf
+                    continue
+
+                bdf['Arrival_Date'] = pd.to_datetime(bdf['Arrival_Date']).dt.date
+                for col in ('State', 'District', 'Market', 'Commodity', 'Variety', 'Grade', 'commodity_slug'):
+                    bdf[col] = bdf[col].astype(str)
+
+                for st, dist, mkt in bdf[['State', 'District', 'Market']].drop_duplicates().itertuples(index=False, name=None):
+                    entity_pairs.add((st, dist, mkt))
+
+                for slug, sub_grp in bdf.groupby('commodity_slug', sort=False):
+                    chunks[str(slug)].append(sub_grp.reset_index(drop=True))
+                del bdf
+                pa.default_memory_pool().release_unused()
+            del pf
+            gc.collect()
         except Exception as exc:
             raise GenuineDatasetUnavailableError(
                 f'Failed to load genuine Parquet dataset from {path}: {exc}'
             ) from exc
 
-        if 'Excluded_From_Clean' in df.columns:
-            df = df[~df['Excluded_From_Clean'].astype(bool)].copy()
-
-        df['Commodity'] = df['Commodity'].astype(str)
-        df['commodity_slug'] = df['Commodity'].str.lower().map(COMMODITY_ALIASES)
-        df = df[df['commodity_slug'].isin(TARGET_COMMODITY_SPECS.keys())].copy()
-        df['District'] = df['District'].astype(str)
-        df['Market'] = df['Market'].astype(str)
-        df['State'] = df['State'].astype(str)
-        df['Variety'] = df['Variety'].astype(str)
-        df['Grade'] = df['Grade'].astype(str)
-        df['Arrival_Date'] = pd.to_datetime(df['Arrival_Date']).dt.date
-
         # Build deterministic APMC code mapping for all unique (District, Market) entities
-        entities_df = (
-            df[['State', 'District', 'Market']]
-            .drop_duplicates()
-            .sort_values(['District', 'Market'])
-            .reset_index(drop=True)
-        )
+        sorted_entities = sorted(entity_pairs, key=lambda item: (item[1], item[2], item[0]))
         used_codes: set[str] = set()
         apmc_map: dict[tuple[str, str], str] = {}
         apmc_meta: dict[str, dict[str, Any]] = {}
         name_to_apmc: dict[str, str] = {}
+        seen_dm: set[tuple[str, str]] = set()
+        entities_count = 0
 
-        for idx, row in entities_df.iterrows():
-            dist = str(row['District'])
-            mkt = str(row['Market'])
-            st = str(row['State'])
+        for st, dist, mkt in sorted_entities:
+            if (dist, mkt) in seen_dm:
+                continue
+            seen_dm.add((dist, mkt))
             code = _make_apmc_code(dist, mkt, used_codes)
             apmc_map[(dist, mkt)] = code
             apmc_meta[code] = {
-                'id': 10_000 + int(idx),
+                'id': 10_000 + entities_count,
                 'apmc_code': code,
                 'name': mkt,
                 'district': dist,
@@ -259,30 +278,148 @@ def get_parquet_store() -> dict[str, Any]:
                 'procurement_desk_open': False,
             }
             name_to_apmc.setdefault(mkt.lower(), code)
+            entities_count += 1
 
-        df['apmc_code'] = [
-            apmc_map[(d, m)] for d, m in zip(df['District'], df['Market'])
+        apmc_cats = sorted(apmc_meta.keys())
+        apmc_cat_idx = {c: i for i, c in enumerate(apmc_cats)}
+
+        by_commodity: dict[str, pd.DataFrame] = {}
+        total_records = 0
+        min_date: date | None = None
+        max_date: date | None = None
+        missing_min_price = 0
+        missing_max_price = 0
+        all_districts: set[str] = set()
+        mkt_stats: dict[tuple[str, str, str, str], list[Any]] = {}
+        vid_stats: dict[tuple[str, str, str], int] = {}
+
+        for slug in TARGET_COMMODITY_SPECS:
+            slug_chunks = chunks.pop(slug)
+            if not slug_chunks:
+                empty_df = pd.DataFrame(
+                    columns=[
+                        'State', 'District', 'Market', 'Commodity', 'Variety', 'Grade',
+                        'Arrival_Date', 'Min_Price', 'Max_Price', 'Modal_Price', 'commodity_slug', 'apmc_code',
+                    ]
+                )
+                by_commodity[slug] = empty_df
+                continue
+
+            sub = pd.concat(slug_chunks, ignore_index=True)
+            del slug_chunks
+
+            for col in ('State', 'District', 'Market', 'Commodity', 'Variety', 'Grade', 'commodity_slug'):
+                sub[col] = sub[col].astype('category')
+
+            # Assign categorical apmc_code via vectorized category codes
+            d_cats = sub['District'].cat.categories
+            m_cats = sub['Market'].cat.categories
+            n_mkts = len(m_cats) + 1
+            d_to_idx = {str(v): i for i, v in enumerate(d_cats)}
+            m_to_idx = {str(v): i for i, v in enumerate(m_cats)}
+            pair_lookup = np.full(len(d_cats) * n_mkts, -1, dtype=np.int32)
+            for (dist, mkt), code in apmc_map.items():
+                di = d_to_idx.get(dist)
+                mi = m_to_idx.get(mkt)
+                if di is not None and mi is not None:
+                    pair_lookup[di * n_mkts + mi] = apmc_cat_idx[code]
+            pair_ids = (
+                sub['District'].cat.codes.to_numpy(dtype=np.int32) * n_mkts
+                + sub['Market'].cat.codes.to_numpy(dtype=np.int32)
+            )
+            sub['apmc_code'] = pd.Categorical.from_codes(
+                pair_lookup[pair_ids], categories=apmc_cats, ordered=False
+            )
+            sub['apmc_code'] = sub['apmc_code'].cat.remove_unused_categories()
+            del pair_lookup, pair_ids
+
+            sub = sub.sort_values('Arrival_Date').reset_index(drop=True)
+
+            total_records += int(len(sub))
+            s_min = sub['Arrival_Date'].min()
+            s_max = sub['Arrival_Date'].max()
+            if s_min is not None and (min_date is None or s_min < min_date):
+                min_date = s_min
+            if s_max is not None and (max_date is None or s_max > max_date):
+                max_date = s_max
+            missing_min_price += int(sub['Min_Price'].isna().sum())
+            missing_max_price += int(sub['Max_Price'].isna().sum())
+            all_districts.update(str(d) for d in sub['District'].cat.categories)
+
+            mkt_grp = sub.groupby(['apmc_code', 'Market', 'District', 'State'], sort=False, observed=True).agg(
+                cnt=('Modal_Price', 'size'),
+                min_d=('Arrival_Date', 'min'),
+                max_d=('Arrival_Date', 'max'),
+            )
+            for k, r in mkt_grp.iterrows():
+                mk = (str(k[0]), str(k[1]), str(k[2]), str(k[3]))
+                cur = mkt_stats.get(mk)
+                cnt = int(r['cnt'])
+                rmin = r['min_d']
+                rmax = r['max_d']
+                if cur is None:
+                    mkt_stats[mk] = [cnt, rmin, rmax]
+                else:
+                    cur[0] += cnt
+                    if rmin < cur[1]:
+                        cur[1] = rmin
+                    if rmax > cur[2]:
+                        cur[2] = rmax
+
+            vid_sub = sub[sub['District'].isin(VIDARBHA_TARGET_DISTRICTS)]
+            if not vid_sub.empty:
+                vid_grp = vid_sub.groupby(['Commodity', 'District', 'State'], sort=False, observed=True).size()
+                for k, cnt in vid_grp.items():
+                    vk = (str(k[0]), str(k[1]), str(k[2]))
+                    vid_stats[vk] = vid_stats.get(vk, 0) + int(cnt)
+
+            by_commodity[slug] = sub
+            gc.collect()
+            pa.default_memory_pool().release_unused()
+
+        quality_mkt_rows = [
+            MandiCoverageOut(
+                apmc_code=k[0],
+                mandi_name=k[1],
+                district=k[2],
+                state=k[3],
+                genuine_records=v[0],
+                synthetic_demo_records=0,
+                earliest_date=v[1],
+                latest_date=v[2],
+            )
+            for k, v in sorted(mkt_stats.items(), key=lambda kv: kv[1][0], reverse=True)[:30]
         ]
-
-        # Pre-index by commodity_slug for fast <20ms filtering
-        by_commodity: dict[str, pd.DataFrame] = {
-            slug: df[df['commodity_slug'] == slug].sort_values('Arrival_Date').reset_index(drop=True)
-            for slug in TARGET_COMMODITY_SPECS
-        }
+        quality_vid_rows = [
+            TargetDistrictCoverageOut(
+                commodity=k[0],
+                district=k[1],
+                state=k[2],
+                genuine_records=cnt,
+                synthetic_demo_records=0,
+            )
+            for k, cnt in vid_stats.items()
+        ]
+        unique_markets = entities_count
+        unique_districts = len(all_districts)
+        del mkt_stats, vid_stats, entity_pairs
+        gc.collect()
+        pa.default_memory_pool().release_unused()
 
         store = {
             'path': path,
-            'df': df,
             'by_commodity': by_commodity,
             'apmc_meta': apmc_meta,
             'name_to_apmc': name_to_apmc,
-            'total_records': int(len(df)),
-            'min_date': df['Arrival_Date'].min(),
-            'max_date': df['Arrival_Date'].max(),
-            'missing_min_price': int(df['Min_Price'].isna().sum()),
-            'missing_max_price': int(df['Max_Price'].isna().sum()),
-            'unique_markets': int(len(entities_df)),
-            'unique_districts': int(df['District'].nunique()),
+            'total_records': total_records,
+            'min_date': min_date,
+            'max_date': max_date,
+            'missing_min_price': missing_min_price,
+            'missing_max_price': missing_max_price,
+            'unique_markets': unique_markets,
+            'unique_districts': unique_districts,
+            'quality_mkt_rows': quality_mkt_rows,
+            'quality_vid_rows': quality_vid_rows,
         }
         _CACHED_STORE = store
         _CACHED_PATH_KEY = path_key
@@ -517,7 +654,7 @@ def query_parquet_prices(
             return 0, []
         sub = store['by_commodity'][slug]
     else:
-        sub = store['df']
+        sub = pd.concat(store['by_commodity'].values(), ignore_index=True)
 
     if mandi:
         resolved = resolve_apmc_code(mandi)
@@ -874,7 +1011,6 @@ def compute_parquet_price_intelligence(
 def get_parquet_quality_contributions() -> dict[str, Any]:
     """Provide summary statistics from the processed genuine Parquet dataset for DataQualityReport."""
     store = get_parquet_store()
-    df = store['df']
 
     com_rows: list[CommodityCoverageOut] = []
     for slug, spec in TARGET_COMMODITY_SPECS.items():
@@ -891,38 +1027,6 @@ def get_parquet_quality_contributions() -> dict[str, Any]:
             )
         )
 
-    mkt_grp = df.groupby(['apmc_code', 'Market', 'District', 'State'], sort=False).agg(
-        cnt=('Modal_Price', 'size'),
-        min_d=('Arrival_Date', 'min'),
-        max_d=('Arrival_Date', 'max'),
-    )
-    mkt_rows = [
-        MandiCoverageOut(
-            apmc_code=str(k[0]),
-            mandi_name=str(k[1]),
-            district=str(k[2]),
-            state=str(k[3]),
-            genuine_records=int(r['cnt']),
-            synthetic_demo_records=0,
-            earliest_date=r['min_d'],
-            latest_date=r['max_d'],
-        )
-        for k, r in mkt_grp.sort_values('cnt', ascending=False).head(30).iterrows()
-    ]
-
-    vid_df = df[df['District'].isin(VIDARBHA_TARGET_DISTRICTS)]
-    vid_grp = vid_df.groupby(['Commodity', 'District', 'State'], sort=False).size()
-    vid_rows = [
-        TargetDistrictCoverageOut(
-            commodity=str(k[0]),
-            district=str(k[1]),
-            state=str(k[2]),
-            genuine_records=int(cnt),
-            synthetic_demo_records=0,
-        )
-        for k, cnt in vid_grp.items()
-    ]
-
     return {
         'total_records': store['total_records'],
         'earliest_date': store['min_date'],
@@ -930,7 +1034,7 @@ def get_parquet_quality_contributions() -> dict[str, Any]:
         'missing_min_price': store['missing_min_price'],
         'missing_max_price': store['missing_max_price'],
         'commodity_coverage': com_rows,
-        'mandi_coverage': mkt_rows,
-        'vidarbha_coverage': vid_rows,
+        'mandi_coverage': store['quality_mkt_rows'],
+        'vidarbha_coverage': store['quality_vid_rows'],
         'source_name': PARQUET_SOURCE_NAME,
     }

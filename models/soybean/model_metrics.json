@@ -1,0 +1,891 @@
+{
+  "dataset": {
+    "source_parquet": "D:\\sipna hackthon\\dataset\\processed\\maharashtra_target_commodities.parquet",
+    "commodity": "Soybean",
+    "granularity": "District + Market + Variety + Grade",
+    "eligible_markets_count": 134,
+    "eligible_series_count": 144,
+    "excluded_sparse_series": 208,
+    "dropped_boundary_pairs": 212,
+    "max_horizon_days": 7
+  },
+  "tuning_on_validation_2023": [
+    {
+      "config_id": 1,
+      "params": {
+        "max_depth": 3,
+        "min_child_weight": 30,
+        "learning_rate": 0.03,
+        "reg_lambda": 5.0,
+        "reg_alpha": 1.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "best_iteration": 211,
+      "val_mae": 87.69,
+      "val_rmse": 180.49
+    },
+    {
+      "config_id": 2,
+      "params": {
+        "max_depth": 3,
+        "min_child_weight": 80,
+        "learning_rate": 0.03,
+        "reg_lambda": 10.0,
+        "reg_alpha": 2.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "best_iteration": 242,
+      "val_mae": 87.89,
+      "val_rmse": 181.23
+    },
+    {
+      "config_id": 3,
+      "params": {
+        "max_depth": 4,
+        "min_child_weight": 50,
+        "learning_rate": 0.03,
+        "reg_lambda": 10.0,
+        "reg_alpha": 2.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "best_iteration": 178,
+      "val_mae": 87.55,
+      "val_rmse": 181.94
+    },
+    {
+      "config_id": 4,
+      "params": {
+        "max_depth": 4,
+        "min_child_weight": 120,
+        "learning_rate": 0.02,
+        "reg_lambda": 15.0,
+        "reg_alpha": 3.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7
+      },
+      "best_iteration": 220,
+      "val_mae": 87.67,
+      "val_rmse": 182.06
+    },
+    {
+      "config_id": 5,
+      "params": {
+        "max_depth": 5,
+        "min_child_weight": 100,
+        "learning_rate": 0.02,
+        "reg_lambda": 15.0,
+        "reg_alpha": 3.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7
+      },
+      "best_iteration": 222,
+      "val_mae": 87.32,
+      "val_rmse": 181.39
+    },
+    {
+      "config_id": 6,
+      "params": {
+        "max_depth": 2,
+        "min_child_weight": 50,
+        "learning_rate": 0.03,
+        "reg_lambda": 10.0,
+        "reg_alpha": 2.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "best_iteration": 406,
+      "val_mae": 88.18,
+      "val_rmse": 180.82
+    }
+  ],
+  "selected_hyperparameters": {
+    "max_depth": 5,
+    "min_child_weight": 100,
+    "learning_rate": 0.02,
+    "reg_lambda": 15.0,
+    "reg_alpha": 3.0,
+    "subsample": 0.8,
+    "colsample_bytree": 0.7,
+    "best_iteration": 222
+  },
+  "splits": {
+    "train_through_2022": {
+      "last_observed": {
+        "n_obs": 120965,
+        "mae": 107.86,
+        "rmse": 234.61,
+        "mape_pct": 2.6398,
+        "r2": 0.96931,
+        "r2_delta": -0.0001
+      },
+      "rolling_7": {
+        "n_obs": 120965,
+        "mae": 139.16,
+        "rmse": 266.1,
+        "mape_pct": 3.305,
+        "r2": 0.96052,
+        "r2_delta": -0.28661
+      },
+      "xgboost": {
+        "n_obs": 120965,
+        "mae": 97.5,
+        "rmse": 194.42,
+        "mape_pct": 2.399,
+        "r2": 0.97893,
+        "r2_delta": 0.31319
+      }
+    },
+    "validation_2023": {
+      "last_observed": {
+        "n_obs": 19996,
+        "mae": 95.81,
+        "rmse": 213.96,
+        "mape_pct": 2.104,
+        "r2": 0.47351,
+        "r2_delta": -0.00025
+      },
+      "rolling_7": {
+        "n_obs": 19996,
+        "mae": 108.63,
+        "rmse": 187.32,
+        "mape_pct": 2.3764,
+        "r2": 0.59646,
+        "r2_delta": 0.23332
+      },
+      "xgboost": {
+        "n_obs": 19996,
+        "mae": 87.32,
+        "rmse": 181.39,
+        "mape_pct": 1.9263,
+        "r2": 0.62157,
+        "r2_delta": 0.28104
+      }
+    },
+    "test_2024_2025": {
+      "last_observed": {
+        "n_obs": 19804,
+        "mae": 79.01,
+        "rmse": 185.26,
+        "mape_pct": 1.9192,
+        "r2": 0.5197,
+        "r2_delta": -0.00048
+      },
+      "rolling_7": {
+        "n_obs": 19804,
+        "mae": 86.35,
+        "rmse": 160.28,
+        "mape_pct": 2.0895,
+        "r2": 0.64049,
+        "r2_delta": 0.25114
+      },
+      "xgboost": {
+        "n_obs": 19804,
+        "mae": 73.89,
+        "rmse": 158.43,
+        "mape_pct": 1.797,
+        "r2": 0.64874,
+        "r2_delta": 0.26833
+      }
+    }
+  },
+  "test_outperformance": {
+    "beats_last_observed_mae": true,
+    "beats_last_observed_rmse": true,
+    "beats_rolling_7_mae": true,
+    "beats_rolling_7_rmse": true,
+    "genuinely_outperforms_both_baselines": true,
+    "mae_improvement_vs_last_obs_pct": 6.48,
+    "rmse_improvement_vs_last_obs_pct": 14.48,
+    "mae_improvement_vs_roll7_pct": 14.43,
+    "rmse_improvement_vs_roll7_pct": 1.15,
+    "markets_where_xgb_beats_last_obs": "98 / 134",
+    "markets_where_xgb_beats_roll7": "127 / 134"
+  },
+  "test_slices": {
+    "soft_anomaly_comparison": {
+      "clean_only": {
+        "n_obs": 19775,
+        "xgb_mae": 73.71,
+        "xgb_rmse": 157.57,
+        "last_obs_mae": 78.79,
+        "last_obs_rmse": 184.2,
+        "roll7_mae": 86.25,
+        "roll7_rmse": 159.7
+      },
+      "soft_flagged_only": {
+        "n_obs": 29,
+        "xgb_mae": 197.55,
+        "xgb_rmse": 457.62,
+        "last_obs_mae": 228.62,
+        "last_obs_rmse": 548.11,
+        "roll7_mae": 156.35,
+        "roll7_rmse": 388.95
+      }
+    },
+    "by_horizon": {
+      "1d": {
+        "n_obs": 11692,
+        "xgb_mae": 68.11,
+        "xgb_rmse": 141.99,
+        "last_obs_mae": 72.41,
+        "last_obs_rmse": 165.0,
+        "roll7_mae": 81.64,
+        "roll7_rmse": 148.3
+      },
+      "2d": {
+        "n_obs": 3750,
+        "xgb_mae": 74.54,
+        "xgb_rmse": 175.53,
+        "last_obs_mae": 79.56,
+        "last_obs_rmse": 200.28,
+        "roll7_mae": 85.11,
+        "roll7_rmse": 174.68
+      },
+      "3d": {
+        "n_obs": 1913,
+        "xgb_mae": 89.81,
+        "xgb_rmse": 206.85,
+        "last_obs_mae": 97.22,
+        "last_obs_rmse": 248.54,
+        "roll7_mae": 95.93,
+        "roll7_rmse": 190.49
+      },
+      "4_to_7d": {
+        "n_obs": 2449,
+        "xgb_mae": 88.09,
+        "xgb_rmse": 161.62,
+        "last_obs_mae": 95.43,
+        "last_obs_rmse": 194.64,
+        "roll7_mae": 103.27,
+        "roll7_rmse": 166.35
+      }
+    },
+    "by_volatility_regime": {
+      "Low_Volatility": {
+        "n_obs": 6602,
+        "xgb_mae": 42.04,
+        "xgb_rmse": 104.37,
+        "last_obs_mae": 40.78,
+        "last_obs_rmse": 104.99,
+        "roll7_mae": 46.44,
+        "roll7_rmse": 106.91
+      },
+      "Medium_Volatility": {
+        "n_obs": 6601,
+        "xgb_mae": 65.87,
+        "xgb_rmse": 139.56,
+        "last_obs_mae": 66.79,
+        "last_obs_rmse": 141.64,
+        "roll7_mae": 76.66,
+        "roll7_rmse": 146.11
+      },
+      "High_Volatility": {
+        "n_obs": 6601,
+        "xgb_mae": 113.78,
+        "xgb_rmse": 211.97,
+        "last_obs_mae": 129.47,
+        "last_obs_rmse": 268.11,
+        "roll7_mae": 135.95,
+        "roll7_rmse": 210.46
+      }
+    },
+    "around_nov_2025_gap": {
+      "pre_blackout_oct_nov4_2025": {
+        "n_obs": 2,
+        "xgb_mae": 149.68,
+        "xgb_rmse": 166.26,
+        "last_obs_mae": 175.0,
+        "last_obs_rmse": 176.78,
+        "roll7_mae": 100.0,
+        "roll7_rmse": 115.17
+      },
+      "post_blackout_dec3_31_2025_all": {
+        "n_obs": 5,
+        "xgb_mae": 167.16,
+        "xgb_rmse": 188.05,
+        "last_obs_mae": 179.0,
+        "last_obs_rmse": 199.06,
+        "roll7_mae": 282.71,
+        "roll7_rmse": 299.84
+      },
+      "post_blackout_first_obs_after_28d_gap": {
+        "n_obs": 2,
+        "xgb_mae": 80.74,
+        "xgb_rmse": 81.77,
+        "last_obs_mae": 107.5,
+        "last_obs_rmse": 115.6,
+        "roll7_mae": 324.14,
+        "roll7_rmse": 346.85
+      }
+    },
+    "by_district": [
+      {
+        "n_obs": 597,
+        "xgb_mae": 51.63,
+        "xgb_rmse": 75.41,
+        "last_obs_mae": 54.29,
+        "last_obs_rmse": 81.58,
+        "roll7_mae": 64.2,
+        "roll7_rmse": 89.03,
+        "district": "Akola",
+        "is_vidarbha_5": true,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1366,
+        "xgb_mae": 62.21,
+        "xgb_rmse": 145.41,
+        "last_obs_mae": 64.95,
+        "last_obs_rmse": 173.57,
+        "roll7_mae": 73.87,
+        "roll7_rmse": 146.29,
+        "district": "Yavatmal",
+        "is_vidarbha_5": true,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1053,
+        "xgb_mae": 74.01,
+        "xgb_rmse": 202.06,
+        "last_obs_mae": 76.09,
+        "last_obs_rmse": 225.77,
+        "roll7_mae": 89.02,
+        "roll7_rmse": 189.85,
+        "district": "Amravati",
+        "is_vidarbha_5": true,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1420,
+        "xgb_mae": 79.58,
+        "xgb_rmse": 191.32,
+        "last_obs_mae": 84.09,
+        "last_obs_rmse": 221.88,
+        "roll7_mae": 92.38,
+        "roll7_rmse": 189.96,
+        "district": "Washim",
+        "is_vidarbha_5": true,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 952,
+        "xgb_mae": 89.59,
+        "xgb_rmse": 166.49,
+        "last_obs_mae": 99.76,
+        "last_obs_rmse": 208.88,
+        "roll7_mae": 97.67,
+        "roll7_rmse": 170.31,
+        "district": "Nagpur",
+        "is_vidarbha_5": true,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 759,
+        "xgb_mae": 44.06,
+        "xgb_rmse": 68.72,
+        "last_obs_mae": 43.81,
+        "last_obs_rmse": 71.25,
+        "roll7_mae": 55.83,
+        "roll7_rmse": 82.55,
+        "district": "Hingoli",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": false
+      },
+      {
+        "n_obs": 619,
+        "xgb_mae": 51.87,
+        "xgb_rmse": 78.48,
+        "last_obs_mae": 52.73,
+        "last_obs_rmse": 85.15,
+        "roll7_mae": 67.55,
+        "roll7_rmse": 96.69,
+        "district": "Dharashiv (Usmanabad)",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 68,
+        "xgb_mae": 54.52,
+        "xgb_rmse": 68.96,
+        "last_obs_mae": 52.19,
+        "last_obs_rmse": 68.02,
+        "roll7_mae": 79.36,
+        "roll7_rmse": 101.11,
+        "district": "Pune",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": false
+      },
+      {
+        "n_obs": 1257,
+        "xgb_mae": 55.27,
+        "xgb_rmse": 109.67,
+        "last_obs_mae": 57.12,
+        "last_obs_rmse": 131.78,
+        "roll7_mae": 71.98,
+        "roll7_rmse": 119.65,
+        "district": "Nashik",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1418,
+        "xgb_mae": 57.42,
+        "xgb_rmse": 154.56,
+        "last_obs_mae": 58.56,
+        "last_obs_rmse": 173.51,
+        "roll7_mae": 74.96,
+        "roll7_rmse": 150.02,
+        "district": "Latur",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 629,
+        "xgb_mae": 61.44,
+        "xgb_rmse": 94.3,
+        "last_obs_mae": 67.36,
+        "last_obs_rmse": 108.89,
+        "roll7_mae": 70.5,
+        "roll7_rmse": 103.31,
+        "district": "Nanded",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1783,
+        "xgb_mae": 61.72,
+        "xgb_rmse": 118.9,
+        "last_obs_mae": 63.83,
+        "last_obs_rmse": 138.69,
+        "roll7_mae": 74.53,
+        "roll7_rmse": 131.13,
+        "district": "Buldhana",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 98,
+        "xgb_mae": 63.28,
+        "xgb_rmse": 95.64,
+        "last_obs_mae": 64.2,
+        "last_obs_rmse": 100.58,
+        "roll7_mae": 80.21,
+        "roll7_rmse": 104.04,
+        "district": "Sangli",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1023,
+        "xgb_mae": 64.25,
+        "xgb_rmse": 107.79,
+        "last_obs_mae": 66.72,
+        "last_obs_rmse": 124.16,
+        "roll7_mae": 71.23,
+        "roll7_rmse": 108.39,
+        "district": "Beed",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 397,
+        "xgb_mae": 66.11,
+        "xgb_rmse": 95.34,
+        "last_obs_mae": 68.89,
+        "last_obs_rmse": 107.01,
+        "roll7_mae": 69.93,
+        "roll7_rmse": 101.53,
+        "district": "Sholapur",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 796,
+        "xgb_mae": 70.87,
+        "xgb_rmse": 143.82,
+        "last_obs_mae": 76.42,
+        "last_obs_rmse": 174.47,
+        "roll7_mae": 88.68,
+        "roll7_rmse": 162.03,
+        "district": "Parbhani",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 676,
+        "xgb_mae": 71.01,
+        "xgb_rmse": 119.06,
+        "last_obs_mae": 75.05,
+        "last_obs_rmse": 134.44,
+        "roll7_mae": 86.06,
+        "roll7_rmse": 136.41,
+        "district": "Jalana",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1224,
+        "xgb_mae": 73.8,
+        "xgb_rmse": 149.36,
+        "last_obs_mae": 82.94,
+        "last_obs_rmse": 195.89,
+        "roll7_mae": 82.86,
+        "roll7_rmse": 144.71,
+        "district": "Ahmednagar",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 550,
+        "xgb_mae": 84.33,
+        "xgb_rmse": 125.76,
+        "last_obs_mae": 88.32,
+        "last_obs_rmse": 138.41,
+        "roll7_mae": 91.05,
+        "roll7_rmse": 127.34,
+        "district": "Chandrapur",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 1203,
+        "xgb_mae": 89.55,
+        "xgb_rmse": 215.43,
+        "last_obs_mae": 94.37,
+        "last_obs_rmse": 244.02,
+        "roll7_mae": 97.23,
+        "roll7_rmse": 202.47,
+        "district": "Wardha",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 796,
+        "xgb_mae": 115.29,
+        "xgb_rmse": 239.09,
+        "last_obs_mae": 129.52,
+        "last_obs_rmse": 275.52,
+        "roll7_mae": 125.02,
+        "roll7_rmse": 233.71,
+        "district": "Chattrapati Sambhajinagar",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 114,
+        "xgb_mae": 118.88,
+        "xgb_rmse": 191.5,
+        "last_obs_mae": 148.14,
+        "last_obs_rmse": 238.21,
+        "roll7_mae": 128.81,
+        "roll7_rmse": 197.38,
+        "district": "Murum",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 512,
+        "xgb_mae": 127.87,
+        "xgb_rmse": 236.75,
+        "last_obs_mae": 145.14,
+        "last_obs_rmse": 287.14,
+        "roll7_mae": 143.54,
+        "roll7_rmse": 243.88,
+        "district": "Jalgaon",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 254,
+        "xgb_mae": 170.77,
+        "xgb_rmse": 293.11,
+        "last_obs_mae": 201.14,
+        "last_obs_rmse": 348.29,
+        "roll7_mae": 194.33,
+        "roll7_rmse": 307.75,
+        "district": "Nandurbar",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      },
+      {
+        "n_obs": 240,
+        "xgb_mae": 172.15,
+        "xgb_rmse": 298.95,
+        "last_obs_mae": 192.28,
+        "last_obs_rmse": 339.74,
+        "roll7_mae": 194.27,
+        "roll7_rmse": 303.47,
+        "district": "Dhule",
+        "is_vidarbha_5": false,
+        "xgb_beats_last_obs_mae": true
+      }
+    ],
+    "best_10_markets_min50obs": [
+      {
+        "n_obs": 98,
+        "xgb_mae": 15.87,
+        "xgb_rmse": 26.46,
+        "last_obs_mae": 11.33,
+        "last_obs_rmse": 21.5,
+        "roll7_mae": 27.39,
+        "roll7_rmse": 81.53,
+        "district": "Buldhana",
+        "market": "Sindkhed Raja",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": -4.54
+      },
+      {
+        "n_obs": 182,
+        "xgb_mae": 20.93,
+        "xgb_rmse": 33.69,
+        "last_obs_mae": 16.32,
+        "last_obs_rmse": 32.57,
+        "roll7_mae": 32.92,
+        "roll7_rmse": 49.26,
+        "district": "Yavatmal",
+        "market": "Umarked (Danki)",
+        "is_vidarbha_5": true,
+        "mae_gain_vs_last": -4.61
+      },
+      {
+        "n_obs": 168,
+        "xgb_mae": 23.43,
+        "xgb_rmse": 37.49,
+        "last_obs_mae": 18.45,
+        "last_obs_rmse": 37.11,
+        "roll7_mae": 34.85,
+        "roll7_rmse": 51.03,
+        "district": "Yavatmal",
+        "market": "Umarkhed",
+        "is_vidarbha_5": true,
+        "mae_gain_vs_last": -4.98
+      },
+      {
+        "n_obs": 287,
+        "xgb_mae": 31.48,
+        "xgb_rmse": 44.97,
+        "last_obs_mae": 28.62,
+        "last_obs_rmse": 44.0,
+        "roll7_mae": 51.36,
+        "roll7_rmse": 66.21,
+        "district": "Dharashiv (Usmanabad)",
+        "market": "Tuljapur",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": -2.86
+      },
+      {
+        "n_obs": 265,
+        "xgb_mae": 32.71,
+        "xgb_rmse": 47.98,
+        "last_obs_mae": 27.91,
+        "last_obs_rmse": 44.49,
+        "roll7_mae": 52.93,
+        "roll7_rmse": 95.58,
+        "district": "Jalana",
+        "market": "Jalana",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": -4.8
+      },
+      {
+        "n_obs": 280,
+        "xgb_mae": 35.11,
+        "xgb_rmse": 49.41,
+        "last_obs_mae": 30.15,
+        "last_obs_rmse": 47.23,
+        "roll7_mae": 54.23,
+        "roll7_rmse": 73.52,
+        "district": "Nashik",
+        "market": "Lasalgaon (Vinchur)",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": -4.96
+      },
+      {
+        "n_obs": 275,
+        "xgb_mae": 36.32,
+        "xgb_rmse": 51.01,
+        "last_obs_mae": 33.16,
+        "last_obs_rmse": 47.36,
+        "roll7_mae": 56.54,
+        "roll7_rmse": 77.2,
+        "district": "Nashik",
+        "market": "Lasalgaon (Niphad)",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": -3.16
+      },
+      {
+        "n_obs": 280,
+        "xgb_mae": 36.46,
+        "xgb_rmse": 50.21,
+        "last_obs_mae": 36.5,
+        "last_obs_rmse": 51.22,
+        "roll7_mae": 47.99,
+        "roll7_rmse": 64.99,
+        "district": "Hingoli",
+        "market": "Hingoli (Kanegoan Naka)",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 0.04
+      },
+      {
+        "n_obs": 139,
+        "xgb_mae": 37.29,
+        "xgb_rmse": 52.74,
+        "last_obs_mae": 36.8,
+        "last_obs_rmse": 52.77,
+        "roll7_mae": 54.57,
+        "roll7_rmse": 73.2,
+        "district": "Nanded",
+        "market": "Nanded",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": -0.49
+      },
+      {
+        "n_obs": 89,
+        "xgb_mae": 39.26,
+        "xgb_rmse": 58.0,
+        "last_obs_mae": 42.02,
+        "last_obs_rmse": 63.56,
+        "roll7_mae": 50.31,
+        "roll7_rmse": 75.03,
+        "district": "Nanded",
+        "market": "Dharmabad",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 2.76
+      }
+    ],
+    "worst_10_markets_min50obs": [
+      {
+        "n_obs": 89,
+        "xgb_mae": 281.29,
+        "xgb_rmse": 525.16,
+        "last_obs_mae": 303.33,
+        "last_obs_rmse": 571.16,
+        "roll7_mae": 280.51,
+        "roll7_rmse": 469.47,
+        "district": "Chattrapati Sambhajinagar",
+        "market": "Kannad",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 22.04
+      },
+      {
+        "n_obs": 104,
+        "xgb_mae": 178.85,
+        "xgb_rmse": 237.88,
+        "last_obs_mae": 206.25,
+        "last_obs_rmse": 272.33,
+        "roll7_mae": 184.01,
+        "roll7_rmse": 234.67,
+        "district": "Nandurbar",
+        "market": "Nandurbar",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 27.4
+      },
+      {
+        "n_obs": 91,
+        "xgb_mae": 176.05,
+        "xgb_rmse": 314.16,
+        "last_obs_mae": 224.73,
+        "last_obs_rmse": 402.16,
+        "roll7_mae": 192.95,
+        "roll7_rmse": 321.26,
+        "district": "Dhule",
+        "market": "Shirpur",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 48.68
+      },
+      {
+        "n_obs": 149,
+        "xgb_mae": 169.78,
+        "xgb_rmse": 289.27,
+        "last_obs_mae": 172.46,
+        "last_obs_rmse": 295.19,
+        "roll7_mae": 195.08,
+        "roll7_rmse": 292.07,
+        "district": "Dhule",
+        "market": "Dhule",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 2.68
+      },
+      {
+        "n_obs": 91,
+        "xgb_mae": 165.33,
+        "xgb_rmse": 329.55,
+        "last_obs_mae": 191.56,
+        "last_obs_rmse": 405.15,
+        "roll7_mae": 193.68,
+        "roll7_rmse": 336.89,
+        "district": "Jalgaon",
+        "market": "Jalgaon",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 26.23
+      },
+      {
+        "n_obs": 66,
+        "xgb_mae": 163.63,
+        "xgb_rmse": 302.77,
+        "last_obs_mae": 196.18,
+        "last_obs_rmse": 356.93,
+        "roll7_mae": 187.07,
+        "roll7_rmse": 313.85,
+        "district": "Chattrapati Sambhajinagar",
+        "market": "Paithan",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 32.55
+      },
+      {
+        "n_obs": 105,
+        "xgb_mae": 161.76,
+        "xgb_rmse": 338.76,
+        "last_obs_mae": 200.61,
+        "last_obs_rmse": 415.28,
+        "roll7_mae": 187.62,
+        "roll7_rmse": 354.99,
+        "district": "Nandurbar",
+        "market": "Shahada",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 38.85
+      },
+      {
+        "n_obs": 61,
+        "xgb_mae": 156.69,
+        "xgb_rmse": 427.17,
+        "last_obs_mae": 172.95,
+        "last_obs_rmse": 557.85,
+        "roll7_mae": 207.0,
+        "roll7_rmse": 433.13,
+        "district": "Nagpur",
+        "market": "Kalmeshwar",
+        "is_vidarbha_5": true,
+        "mae_gain_vs_last": 16.26
+      },
+      {
+        "n_obs": 131,
+        "xgb_mae": 149.59,
+        "xgb_rmse": 213.59,
+        "last_obs_mae": 169.96,
+        "last_obs_rmse": 245.43,
+        "roll7_mae": 148.87,
+        "roll7_rmse": 211.9,
+        "district": "Jalana",
+        "market": "Ambad (Vadigodri)",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 20.37
+      },
+      {
+        "n_obs": 163,
+        "xgb_mae": 137.3,
+        "xgb_rmse": 189.4,
+        "last_obs_mae": 154.77,
+        "last_obs_rmse": 218.43,
+        "roll7_mae": 135.35,
+        "roll7_rmse": 191.2,
+        "district": "Chattrapati Sambhajinagar",
+        "market": "Chattrapati Sambhajinagar",
+        "is_vidarbha_5": false,
+        "mae_gain_vs_last": 17.47
+      }
+    ]
+  }
+}

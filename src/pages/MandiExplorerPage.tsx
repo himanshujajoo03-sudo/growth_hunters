@@ -333,7 +333,7 @@ export function MandiExplorerPage() {
 
           {/* Optional Expense Calculator Strip */}
           {showExpenses && (
-            <div className="grid grid-cols-1 gap-3 rounded-xl border border-border bg-canvas p-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-canvas p-4 sm:grid-cols-3">
               <div className="space-y-1">
                 <label className="text-[11px] font-medium text-ink-secondary">
                   Your Quantity (Quintals)
@@ -482,7 +482,7 @@ export function MandiExplorerPage() {
               </CardDescription>
             </div>
             {commodityId === 'soybean' && (
-              <Badge variant="brand" className="text-[11px]">
+              <Badge variant="info" className="text-[11px]">
                 <Sparkles className="mr-1 h-3 w-3" />
                 Forecasting supported for Tier-1/2 Soybean mandis
               </Badge>
@@ -636,7 +636,7 @@ export function MandiExplorerPage() {
                 {enrichedMandis.slice(0, 25).map((m) => (
                   <div
                     key={m.id}
-                    className="rounded-xl border border-border bg-canvas/70 p-4 space-y-3 text-xs"
+                    className="rounded-lg border border-border bg-canvas/70 p-4 space-y-3 text-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>

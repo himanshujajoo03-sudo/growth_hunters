@@ -1,8 +1,8 @@
 from datetime import date, timedelta
+import importlib.util
 import math
 import numpy as np
 import pandas as pd
-from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from app.models import Commodity, Mandi, MarketPrice
@@ -13,11 +13,15 @@ from app.schemas import (
     ForecastReportOut,
 )
 
-try:
-    from xgboost import XGBRegressor
-    XGBOOST_AVAILABLE = True
-except ImportError:
-    XGBOOST_AVAILABLE = False
+XGBOOST_AVAILABLE = importlib.util.find_spec('xgboost') is not None
+
+
+def _mae(y_true: list[float] | np.ndarray, y_pred: list[float] | np.ndarray) -> float:
+    return float(np.mean(np.abs(np.asarray(y_true, dtype=float) - np.asarray(y_pred, dtype=float))))
+
+
+def _rmse(y_true: list[float] | np.ndarray, y_pred: list[float] | np.ndarray) -> float:
+    return float(np.sqrt(np.mean((np.asarray(y_true, dtype=float) - np.asarray(y_pred, dtype=float)) ** 2)))
 
 MIN_RAW_OBSERVATIONS = 75
 MIN_FEATURE_TRAIN_ROWS = 45
@@ -80,8 +84,8 @@ def _evaluate_persistence_baseline(dates: list[date], values: list[float]) -> tu
 
     y_true = values[1:]
     y_base = values[:-1]
-    mae = round(float(mean_absolute_error(y_true, y_base)), 2)
-    rmse = round(float(root_mean_squared_error(y_true, y_base)), 2)
+    mae = round(_mae(y_true, y_base), 2)
+    rmse = round(_rmse(y_true, y_base), 2)
 
     points = [
         BacktestPointOut(
@@ -303,6 +307,7 @@ def generate_commodity_forecast(
     oos_base_preds: list[float] = []
     backtest_points: list[BacktestPointOut] = []
     folds_evaluated = 0
+    from xgboost import XGBRegressor
 
     for origin_idx in range(start_eval_idx, total_feat_rows, fold_step):
         fold_end = min(origin_idx + fold_step, total_feat_rows)
@@ -342,10 +347,10 @@ def generate_commodity_forecast(
                 )
             )
 
-    model_mae = round(float(mean_absolute_error(oos_actuals, oos_xgb_preds)), 2)
-    model_rmse = round(float(root_mean_squared_error(oos_actuals, oos_xgb_preds)), 2)
-    base_mae = round(float(mean_absolute_error(oos_actuals, oos_base_preds)), 2)
-    base_rmse = round(float(root_mean_squared_error(oos_actuals, oos_base_preds)), 2)
+    model_mae = round(_mae(oos_actuals, oos_xgb_preds), 2)
+    model_rmse = round(_rmse(oos_actuals, oos_xgb_preds), 2)
+    base_mae = round(_mae(oos_actuals, oos_base_preds), 2)
+    base_rmse = round(_rmse(oos_actuals, oos_base_preds), 2)
 
     mae_imp = (
         round(((base_mae - model_mae) / base_mae) * 100, 2) if base_mae > 0 else 0.0

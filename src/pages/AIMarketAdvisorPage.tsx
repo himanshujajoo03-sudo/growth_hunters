@@ -66,18 +66,18 @@ const EXAMPLE_QUESTIONS: Record<AdvisorLanguageApi, { id: string; label: string 
 
 const DECISION_META: Record<
   AdvisorDecisionApi,
-  { labelEn: string; labelHi: string; variant: 'brand' | 'amber' | 'danger' | 'default' }
+  { labelEn: string; labelHi: string; variant: 'info' | 'default' }
 > = {
-  sell: { labelEn: 'Sell at Spot', labelHi: 'तुरंत बेचें (Sell)', variant: 'danger' },
+  sell: { labelEn: 'Sell at Spot', labelHi: 'तुरंत बेचें (Sell)', variant: 'info' },
   consider_storing: {
     labelEn: 'Consider Storing',
     labelHi: 'भंडारण पर विचार करें',
-    variant: 'brand',
+    variant: 'info',
   },
   partial_selling: {
     labelEn: 'Partial Selling',
     labelHi: 'आंशिक बिक्री (Partial Sell)',
-    variant: 'amber',
+    variant: 'info',
   },
   wait_for_more_information: {
     labelEn: 'Wait for More Information',
@@ -537,7 +537,7 @@ export function AIMarketAdvisorPage() {
                             type="button"
                             disabled={submitting}
                             onClick={() => void askAdvisor(item.label)}
-                            className="group flex items-start justify-between gap-2.5 rounded-xl border border-border bg-canvas/70 p-3.5 text-left text-xs font-medium text-ink-secondary transition-colors hover:border-brand-border hover:bg-brand-soft/60 hover:text-ink disabled:opacity-50 cursor-pointer"
+                            className="group flex items-start justify-between gap-2.5 rounded-lg border border-border bg-canvas/70 p-3.5 text-left text-xs font-medium text-ink-secondary transition-colors hover:border-brand-border hover:bg-brand-soft/60 hover:text-ink disabled:opacity-50 cursor-pointer"
                           >
                             <span className="leading-relaxed">{item.label}</span>
                             <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand opacity-75 group-hover:opacity-100" />
@@ -590,7 +590,7 @@ export function AIMarketAdvisorPage() {
                       <Bot className="h-3.5 w-3.5" />
                     </div>
 
-                    <div className="flex-1 rounded-xl border border-border bg-canvas/80 p-4 space-y-3.5 text-xs">
+                      <div className="flex-1 rounded-lg border border-border bg-canvas/80 p-4 space-y-3.5 text-xs">
                       {/* Header Badges */}
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
                         <div className="flex flex-wrap items-center gap-2">

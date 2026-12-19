@@ -157,7 +157,7 @@ export function PriceTrendsPage() {
 
             <div className="flex flex-wrap items-center gap-2.5">
               <Select value={commodityId} onValueChange={(v) => setCommodityId(v as CommodityId)}>
-                <SelectTrigger className="w-[155px]">
+                <SelectTrigger className="w-full sm:w-[155px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -170,7 +170,7 @@ export function PriceTrendsPage() {
               </Select>
 
               <Select value={selectedMandiCode} onValueChange={setSelectedMandiCode}>
-                <SelectTrigger className="w-[215px]">
+                <SelectTrigger className="w-full sm:w-[215px]">
                   <SelectValue placeholder={t.overview.allMandis} />
                 </SelectTrigger>
                 <SelectContent>
@@ -392,7 +392,7 @@ export function PriceTrendsPage() {
             {commodity.msp !== null && (
               <ReferenceLine
                 y={commodity.msp}
-                stroke="#92400E"
+                stroke="#D97706"
                 strokeDasharray="5 4"
                 strokeWidth={1.5}
               />

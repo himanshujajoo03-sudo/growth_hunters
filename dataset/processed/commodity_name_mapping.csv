@@ -1,0 +1,7 @@
+original_commodity,commodity_code,standardized_commodity,raw_maharashtra_records,retained_clean_records,excluded_records,flagged_anomalies_total,min_date,max_date,unique_markets_clean,vidarbha_clean_records
+Soyabean,13,Soybean,210235,210219,16,552,2015-01-01,2025-12-31,280,57624
+Wheat,1,Wheat,229879,229862,17,547,2015-01-01,2025-12-31,270,40221
+Cotton,15,Cotton,58402,58391,11,176,2015-01-01,2025-12-31,151,20857
+Maize,4,Maize,113067,113062,5,271,2015-01-01,2025-12-31,192,7013
+Arhar (Tur/Red Gram)(Whole),49,Tur,178395,178389,6,506,2015-01-01,2025-12-31,280,52665
+Bengal Gram (Gram)(Whole),6,Chana,221581,221570,11,589,2015-01-01,2025-12-31,290,48137
