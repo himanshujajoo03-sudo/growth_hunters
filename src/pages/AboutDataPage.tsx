@@ -145,9 +145,9 @@ export function AboutDataPage() {
                 </thead>
                 <tbody className="divide-y divide-border/70 tabular-nums">
                   {supportedCoverage.map((c) => {
-                    const compMatch = commodityComparisons.find(
-                      (item) => item.commodity_slug === c.commodity_slug
-                    )
+                    const compMatch = (
+                      Array.isArray(commodityComparisons) ? commodityComparisons : []
+                    ).find((item) => item.commodity_slug === c.commodity_slug)
                     const genuineLatest = compMatch?.latest_date ?? dataQualityReport.genuine_latest_date ?? c.latest_date
                     return (
                     <tr key={c.commodity_slug}>

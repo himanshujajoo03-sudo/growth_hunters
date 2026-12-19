@@ -106,8 +106,8 @@ export function PriceTrendsPage() {
           : 'ready'
 
   const chartData = useMemo(() => {
-    if (!priceIntel) return []
-    return priceIntel.observations.map((pt) => {
+    const obs = Array.isArray(priceIntel?.observations) ? priceIntel.observations : []
+    return obs.map((pt) => {
       const d = new Date(`${pt.observation_date}T00:00:00`)
       return {
         date: pt.observation_date,
@@ -130,11 +130,12 @@ export function PriceTrendsPage() {
       : m?.change_30d_pct ?? m?.change_7d_pct
 
   const handleExportCsv = () => {
-    if (!priceIntel) return
+    const obs = Array.isArray(priceIntel?.observations) ? priceIntel.observations : []
+    if (obs.length === 0) return
     downloadCsv(
       `krishinirnay-trends-${commodityId}-${dateRange}.csv`,
       ['Date', 'Modal Price (INR/Qtl)', 'Min Price (INR/Qtl)', 'Max Price (INR/Qtl)', 'Source'],
-      priceIntel.observations.map((o) => [
+      obs.map((o) => [
         o.observation_date,
         o.modal_price,
         o.min_price ?? '',

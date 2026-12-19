@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test src/lib/marketCalculations.test.ts",
+    "test": "node --test src/lib/marketCalculations.test.ts src/lib/responseGuards.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -107,7 +107,7 @@ export function MandiExplorerPage() {
         limit: 250,
       })
       .then((res) => {
-        if (!cancelled) setLotsState({ key: lotsRequestKey, rows: res.items })
+        if (!cancelled) setLotsState({ key: lotsRequestKey, rows: Array.isArray(res?.items) ? res.items : [] })
       })
       .catch(() => {
         if (!cancelled) setLotsState({ key: lotsRequestKey, rows: [] })

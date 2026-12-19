@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AppErrorBoundary } from '@/components/shared/AppErrorBoundary'
 import { MarketProvider } from '@/context/MarketContext'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { LoadingPanel } from '@/components/shared/StateFeedback'
@@ -36,24 +37,26 @@ function RouteFallback() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <MarketProvider>
-        <AppLayout>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<OverviewPage />} />
-              <Route path="/mandis" element={<MandiExplorerPage />} />
-              <Route path="/trends" element={<PriceTrendsPage />} />
-              <Route path="/intelligence" element={<Navigate to="/trends" replace />} />
-              <Route path="/forecast" element={<AIForecastPage />} />
-              <Route path="/advisor" element={<AIMarketAdvisorPage />} />
-              <Route path="/trust" element={<AboutDataPage />} />
-              <Route path="/simulator" element={<DecisionSimulatorPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </AppLayout>
-      </MarketProvider>
-    </BrowserRouter>
+    <AppErrorBoundary>
+      <BrowserRouter>
+        <MarketProvider>
+          <AppLayout>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<OverviewPage />} />
+                <Route path="/mandis" element={<MandiExplorerPage />} />
+                <Route path="/trends" element={<PriceTrendsPage />} />
+                <Route path="/intelligence" element={<Navigate to="/trends" replace />} />
+                <Route path="/forecast" element={<AIForecastPage />} />
+                <Route path="/advisor" element={<AIMarketAdvisorPage />} />
+                <Route path="/trust" element={<AboutDataPage />} />
+                <Route path="/simulator" element={<DecisionSimulatorPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </AppLayout>
+        </MarketProvider>
+      </BrowserRouter>
+    </AppErrorBoundary>
   )
 }

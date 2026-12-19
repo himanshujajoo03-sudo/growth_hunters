@@ -38,7 +38,8 @@ export function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
   }
 
   const pageTitle = titles[pathname] ?? t.nav.overview
-  const activeComp = commodityComparisons.find((c) => c.commodity_slug === commodityId)
+  const comparisonsList = Array.isArray(commodityComparisons) ? commodityComparisons : []
+  const activeComp = comparisonsList.find((c) => c.commodity_slug === commodityId)
   const latestObsDate = activeComp?.latest_date
 
   return (

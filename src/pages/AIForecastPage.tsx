@@ -102,17 +102,19 @@ export function AIForecastPage() {
 
   const chartData = useMemo(() => {
     if (!report) return []
-    const pts = report.backtest.slice(-30).map((b) => ({
+    const backtestRows = Array.isArray(report.backtest) ? report.backtest : []
+    const horizonRows = Array.isArray(report.forecast_horizon) ? report.forecast_horizon : []
+    const pts = backtestRows.slice(-30).map((b) => ({
       label: b.observation_date.slice(5),
       actual: b.actual_modal_price,
       xgbOos: b.model_predicted_price,
       baseline: b.baseline_predicted_price,
       forecast: null as number | null,
     }))
-    if (report.forecast_horizon.length > 0 && pts.length > 0) {
+    if (horizonRows.length > 0 && pts.length > 0) {
       const last = pts[pts.length - 1]
       pts[pts.length - 1] = { ...last, forecast: last.actual }
-      const nextPt = report.forecast_horizon[0]
+      const nextPt = horizonRows[0]
       pts.push({
         label: `Next (${nextPt.forecast_date.slice(5)})`,
         actual: null as unknown as number,

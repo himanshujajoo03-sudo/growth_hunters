@@ -2,6 +2,8 @@
  * Typed FastAPI client for KrishiNirnay AI backend (/api/v1/*).
  */
 
+import { asArray, ensureApiArray, parseApiJsonBody } from './responseGuards'
+
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 
 export type DataClassification = 'genuine' | 'synthetic_demo'
@@ -36,13 +38,29 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     },
   })
 
-  const data = (await res.json().catch(() => ({}))) as ApiErrorBody & T
-  if (!res.ok) {
-    const code = data?.error?.code ?? `HTTP_${res.status}`
-    const msg = data?.error?.message ?? data?.detail ?? `Request failed (${res.status})`
-    throw new ApiRequestError(res.status, code, msg)
+  const rawText = await res.text()
+  try {
+    return parseApiJsonBody<T>(rawText, res.status, res.ok, res.headers.get('content-type'))
+  } catch (err) {
+    if (err instanceof Error && 'status' in err && 'code' in err) {
+      const typed = err as { status: number; code: string; message: string }
+      throw new ApiRequestError(typed.status, typed.code, typed.message)
+    }
+    throw err
   }
-  return data
+}
+
+async function requestArray<T>(path: string, init?: RequestInit): Promise<T[]> {
+  const data = await requestJson<unknown>(path, init)
+  try {
+    return ensureApiArray<T>(data, path)
+  } catch (err) {
+    if (err instanceof Error && 'status' in err && 'code' in err) {
+      const typed = err as { status: number; code: string; message: string }
+      throw new ApiRequestError(typed.status, typed.code, typed.message)
+    }
+    throw err
+  }
 }
 
 export interface HealthResponse {
@@ -498,10 +516,18 @@ export interface ApiForecastReport {
 export const apiClient = {
   getHealth: () => requestJson<HealthResponse>('/api/v1/health'),
   getCedaStatus: () => requestJson<ApiCedaStatus>('/api/v1/ingestion/ceda/status'),
-  getDataQualityReport: () => requestJson<ApiDataQualityReport>('/api/v1/ingestion/quality-report'),
+  getDataQualityReport: async (): Promise<ApiDataQualityReport> => {
+    const res = await requestJson<ApiDataQualityReport>('/api/v1/ingestion/quality-report')
+    return {
+      ...res,
+      commodity_coverage: asArray(res.commodity_coverage),
+      mandi_coverage: asArray(res.mandi_coverage),
+      target_vidarbha_coverage: asArray(res.target_vidarbha_coverage),
+    }
+  },
   getCommodities: (dataClassification: DataClassificationFilter = 'genuine') =>
-    requestJson<ApiCommodity[]>(`/api/v1/commodities?data_classification=${dataClassification}`),
-  getPrices: (params: {
+    requestArray<ApiCommodity>(`/api/v1/commodities?data_classification=${dataClassification}`),
+  getPrices: async (params: {
     commodity?: string
     variety?: string
     mandi?: string
@@ -511,7 +537,7 @@ export const apiClient = {
     date_to?: string
     data_classification?: DataClassificationFilter
     limit?: number
-  }) => {
+  }): Promise<PaginatedPricesResponse> => {
     const qs = new URLSearchParams()
     if (params.commodity) qs.set('commodity', params.commodity)
     if (params.variety) qs.set('variety', params.variety)
@@ -522,7 +548,11 @@ export const apiClient = {
     if (params.date_to) qs.set('date_to', params.date_to)
     qs.set('data_classification', params.data_classification ?? 'genuine')
     qs.set('limit', String(params.limit ?? 300))
-    return requestJson<PaginatedPricesResponse>(`/api/v1/prices?${qs.toString()}`)
+    const res = await requestJson<PaginatedPricesResponse>(`/api/v1/prices?${qs.toString()}`)
+    return {
+      ...res,
+      items: asArray(res.items),
+    }
   },
   getMandiComparisons: (
     commodity: string,
@@ -531,7 +561,7 @@ export const apiClient = {
   ) => {
     const qs = new URLSearchParams({ commodity, data_classification: dataClassification })
     if (state && state !== 'ALL') qs.set('state', state)
-    return requestJson<ApiMandiComparison[]>(`/api/v1/comparisons/mandis?${qs.toString()}`)
+    return requestArray<ApiMandiComparison>(`/api/v1/comparisons/mandis?${qs.toString()}`)
   },
   getCommodityComparisons: (
     state?: string,
@@ -539,11 +569,11 @@ export const apiClient = {
   ) => {
     const qs = new URLSearchParams({ data_classification: dataClassification })
     if (state && state !== 'ALL') qs.set('state', state)
-    return requestJson<ApiCommodityComparison[]>(`/api/v1/comparisons/commodities?${qs.toString()}`)
+    return requestArray<ApiCommodityComparison>(`/api/v1/comparisons/commodities?${qs.toString()}`)
   },
   getForecasts: (commodity: string) => {
     const qs = new URLSearchParams({ commodity })
-    return requestJson<ApiForecast[]>(`/api/v1/forecasts?${qs.toString()}`)
+    return requestArray<ApiForecast>(`/api/v1/forecasts?${qs.toString()}`)
   },
   uploadCsv: (
     file: File,
@@ -568,13 +598,13 @@ export const apiClient = {
       method: 'POST',
     })
   },
-  getPriceIntelligence: (params: {
+  getPriceIntelligence: async (params: {
     commodity: string
     window_days: number
     mandi?: string
     state?: string
     data_classification?: DataClassificationFilter
-  }) => {
+  }): Promise<ApiPriceIntelligence> => {
     const qs = new URLSearchParams({
       commodity: params.commodity,
       window_days: String(params.window_days),
@@ -582,25 +612,46 @@ export const apiClient = {
     })
     if (params.mandi && params.mandi !== 'ALL') qs.set('mandi', params.mandi)
     if (params.state && params.state !== 'ALL') qs.set('state', params.state)
-    return requestJson<ApiPriceIntelligence>(`/api/v1/intelligence/prices?${qs.toString()}`)
+    const res = await requestJson<ApiPriceIntelligence>(`/api/v1/intelligence/prices?${qs.toString()}`)
+    return {
+      ...res,
+      observations: asArray(res.observations),
+      mandi_comparisons: asArray(res.mandi_comparisons),
+      district_benchmarks: asArray(res.district_benchmarks),
+      monthly_price_seasonality: asArray(res.monthly_price_seasonality),
+    }
   },
-  getPriceForecast: (params: {
+  getPriceForecast: async (params: {
     commodity: string
     mandi?: string
     state?: string
     variety?: string
     grade?: string
-  }) => {
+  }): Promise<ApiForecastReport> => {
     const qs = new URLSearchParams({ commodity: params.commodity })
     if (params.mandi && params.mandi !== 'ALL') qs.set('mandi', params.mandi)
     if (params.state && params.state !== 'ALL') qs.set('state', params.state)
     if (params.variety) qs.set('variety', params.variety)
     if (params.grade) qs.set('grade', params.grade)
-    return requestJson<ApiForecastReport>(`/api/v1/intelligence/forecast?${qs.toString()}`)
+    const res = await requestJson<ApiForecastReport>(`/api/v1/intelligence/forecast?${qs.toString()}`)
+    return {
+      ...res,
+      backtest: asArray(res.backtest),
+      forecast_horizon: asArray(res.forecast_horizon),
+      eligible_mandis_sample: res.eligible_mandis_sample ? asArray(res.eligible_mandis_sample) : undefined,
+    }
   },
-  getAdvisorRecommendation: (payload: ApiAdvisorRequest) =>
-    requestJson<ApiAdvisorResponse>('/api/v1/advisor/recommend', {
+  getAdvisorRecommendation: async (payload: ApiAdvisorRequest): Promise<ApiAdvisorResponse> => {
+    const res = await requestJson<ApiAdvisorResponse>('/api/v1/advisor/recommend', {
       method: 'POST',
       body: JSON.stringify(payload),
-    }),
+    })
+    return {
+      ...res,
+      reasons: asArray(res.reasons),
+      potential_risks: asArray(res.potential_risks),
+      important_assumptions: asArray(res.important_assumptions),
+      missing_inputs: asArray(res.missing_inputs),
+    }
+  },
 }

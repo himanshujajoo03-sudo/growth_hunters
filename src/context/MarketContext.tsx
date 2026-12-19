@@ -61,7 +61,8 @@ export function MarketProvider({ children }: { children: ReactNode }) {
 
   const commodity = useMemo(() => {
     const base = DEMO_COMMODITIES[commodityId]
-    const comp = commodityComparisons.find((c) => c.commodity_slug === commodityId)
+    const list = Array.isArray(commodityComparisons) ? commodityComparisons : []
+    const comp = list.find((c) => c.commodity_slug === commodityId)
     if (!backendConnected) {
       return dataScope === 'genuine'
         ? {
@@ -138,6 +139,8 @@ export function MarketProvider({ children }: { children: ReactNode }) {
         ])
 
         if (cancelled) return
+        const safeMandiComparisons = Array.isArray(mandiCompResp) ? mandiCompResp : []
+        const safeCommodityComparisons = Array.isArray(commCompResp) ? commCompResp : []
         setBackendConnected(true)
         setBackendHealth(health)
         setCedaStatus(cedaResp)
@@ -145,12 +148,14 @@ export function MarketProvider({ children }: { children: ReactNode }) {
         setBackendError(null)
         setOverviewIntel(priceIntelResp)
         setOverviewForecast(forecastResp)
-        setApiMandiComparisons(mandiCompResp)
-        setCommodityComparisons(commCompResp)
+        setApiMandiComparisons(safeMandiComparisons)
+        setCommodityComparisons(safeCommodityComparisons)
 
-        if (mandiCompResp.length > 0) {
+        if (safeMandiComparisons.length > 0) {
           setSelectedSimulatorMandiId((prev) =>
-            mandiCompResp.some((m) => m.apmc_code === prev) ? prev : mandiCompResp[0].apmc_code
+            safeMandiComparisons.some((m) => m.apmc_code === prev)
+              ? prev
+              : safeMandiComparisons[0].apmc_code
           )
         }
       } catch (err) {
@@ -234,12 +239,13 @@ export function MarketProvider({ children }: { children: ReactNode }) {
 
   const filteredHistory = useMemo<PricePoint[]>(() => {
     if (backendConnected) {
-      if (!overviewIntel || overviewIntel.observations.length === 0) {
+      const obsList = Array.isArray(overviewIntel?.observations) ? overviewIntel.observations : []
+      if (obsList.length === 0) {
         // Strict data separation: never substitute synthetic data when genuine observations are missing
         return []
       }
 
-      const historicalPoints: PricePoint[] = overviewIntel.observations.map((pt) => {
+      const historicalPoints: PricePoint[] = obsList.map((pt) => {
         const d = new Date(`${pt.observation_date}T00:00:00`)
         return {
           date: pt.observation_date,
@@ -255,7 +261,9 @@ export function MarketProvider({ children }: { children: ReactNode }) {
 
       // Only overlay forecast horizon onto genuine history
       const horizonPts =
-        dataScope === 'genuine' ? (overviewForecast?.forecast_horizon ?? []) : []
+        dataScope === 'genuine' && Array.isArray(overviewForecast?.forecast_horizon)
+          ? overviewForecast.forecast_horizon
+          : []
       if (horizonPts.length > 0 && historicalPoints.length > 0) {
         const lastHist = historicalPoints[historicalPoints.length - 1]
         historicalPoints[historicalPoints.length - 1] = {
@@ -314,8 +322,9 @@ export function MarketProvider({ children }: { children: ReactNode }) {
 
   const activeMandis = useMemo<ComputedMandi[]>(() => {
     if (backendConnected) {
-      if (apiMandiComparisons.length === 0) return []
-      return apiMandiComparisons.map((m) => {
+      const mandiRows = Array.isArray(apiMandiComparisons) ? apiMandiComparisons : []
+      if (mandiRows.length === 0) return []
+      return mandiRows.map((m) => {
         const modalPrice = Math.round(m.latest_modal_price ?? 0)
         const minPrice = m.min_price !== null ? Math.round(m.min_price) : null
         const maxPrice = m.max_price !== null ? Math.round(m.max_price) : null
@@ -412,8 +421,11 @@ export function MarketProvider({ children }: { children: ReactNode }) {
     return Array.from(set).sort((a, b) => a.localeCompare(b))
   }, [activeMandis])
 
+  const overviewObservations = Array.isArray(overviewIntel?.observations)
+    ? overviewIntel.observations
+    : []
   const overviewSourceName =
-    overviewIntel?.observations[overviewIntel.observations.length - 1]?.source ?? null
+    overviewObservations[overviewObservations.length - 1]?.source ?? null
 
   const value: MarketContextValue = {
     commodityId,
