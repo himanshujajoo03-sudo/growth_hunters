@@ -8,6 +8,7 @@ public
 design-review
 dataset/raw
 dataset/reports
+dataset/processed/maharashtra_target_commodities.parquet
 dataset/processed/price_anomalies.parquet
 dataset/processed/*.csv
 dataset/processed/*.md

@@ -12,7 +12,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/app ./app
 COPY backend/data/historical_market_sample.csv ./data/historical_market_sample.csv
-COPY dataset/processed/maharashtra_target_commodities.parquet ./data/maharashtra_target_commodities.parquet
+COPY backend/data/maharashtra_runtime_2022_2025.parquet ./data/maharashtra_runtime_2022_2025.parquet
+COPY backend/artifacts/soybean/runtime_metadata.json ./artifacts/soybean/runtime_metadata.json
 COPY models/soybean/xgboost_model.json ./artifacts/soybean/xgboost_model.json
 COPY models/soybean/model_metrics.json ./artifacts/soybean/model_metrics.json
 

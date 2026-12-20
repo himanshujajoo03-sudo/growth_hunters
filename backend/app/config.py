@@ -31,6 +31,9 @@ class Settings(BaseSettings):
         if raw:
             p = Path(raw)
             return p if p.is_absolute() else (BACKEND_ROOT / p).resolve()
+        runtime_in_backend = BACKEND_ROOT / 'data' / 'maharashtra_runtime_2022_2025.parquet'
+        if runtime_in_backend.exists():
+            return runtime_in_backend
         in_backend = BACKEND_ROOT / 'data' / 'maharashtra_target_commodities.parquet'
         if in_backend.exists():
             return in_backend
@@ -43,7 +46,7 @@ class Settings(BaseSettings):
             p = Path(raw)
             return p if p.is_absolute() else (BACKEND_ROOT / p).resolve()
         in_backend = BACKEND_ROOT / 'artifacts' / 'soybean'
-        if in_backend.exists():
+        if (in_backend / 'xgboost_model.json').exists():
             return in_backend
         return (BACKEND_ROOT.parent / 'models' / 'soybean').resolve()
 

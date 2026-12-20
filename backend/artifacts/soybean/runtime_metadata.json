@@ -1,0 +1,1331 @@
+{
+  "source_full_parquet": "dataset/processed/maharashtra_target_commodities.parquet",
+  "eligible_markets_count": 134,
+  "eligible_series_count": 144,
+  "cat_categories": {
+    "District": [
+      "Ahmednagar",
+      "Akola",
+      "Amravati",
+      "Beed",
+      "Buldhana",
+      "Chandrapur",
+      "Chattrapati Sambhajinagar",
+      "Dharashiv (Usmanabad)",
+      "Dhule",
+      "Hingoli",
+      "Jalana",
+      "Jalgaon",
+      "Latur",
+      "Murum",
+      "Nagpur",
+      "Nanded",
+      "Nandurbar",
+      "Nashik",
+      "Parbhani",
+      "Pune",
+      "Sangli",
+      "Sholapur",
+      "Wardha",
+      "Washim",
+      "Yavatmal"
+    ],
+    "Market": [
+      "Aarni",
+      "Achalpur",
+      "Ahmednagar",
+      "Ahmedpur",
+      "Akola",
+      "Amalner",
+      "Ambad (Vadigodri)",
+      "Ambejaogai",
+      "Amravati",
+      "Anajngaon",
+      "Arvi",
+      "Ashti (Karanja)",
+      "Aurad Shahajani",
+      "Ausa",
+      "Babhulgaon",
+      "Baramati",
+      "Barshi",
+      "Beed",
+      "Bhiwapur",
+      "Bhokar",
+      "Bhokardan",
+      "Bhokardan (Pimpalgaon Renu)",
+      "Buldhana",
+      "Buldhana (Dhad)",
+      "Chakur",
+      "Chalisgaon",
+      "Chandrapur",
+      "Chandur Bazar",
+      "Chandur Railway",
+      "Chattrapati Sambhajinagar",
+      "Chikali",
+      "Chopada",
+      "Daryapur",
+      "Deoulgaon Raja",
+      "Devani",
+      "Dhamngaon-Railway",
+      "Dharashiv",
+      "Dharmabad",
+      "Dhule",
+      "Digras",
+      "Gangakhed",
+      "Gangapur",
+      "Gevrai",
+      "Hinganghat",
+      "Hingoli",
+      "Hingoli (Kanegoan Naka)",
+      "Jalana",
+      "Jalgaon",
+      "Jalkot",
+      "Jamkhed",
+      "Jintur",
+      "Kalamb",
+      "Kalamb (Dharashiv)",
+      "Kalmeshwar",
+      "Kannad",
+      "Karanja",
+      "Katol",
+      "Khamgaon",
+      "Kille Dharur",
+      "Kopargaon",
+      "Lasalgaon",
+      "Lasalgaon (Niphad)",
+      "Lasalgaon (Vinchur)",
+      "Lasur Station",
+      "Latur",
+      "Latur (Murud)",
+      "Loha",
+      "Lonar",
+      "Majalgaon",
+      "Malegaon",
+      "Malegaon (Washim)",
+      "Malkapur",
+      "Mangrulpeer",
+      "Manora",
+      "Manwat",
+      "Mehekar",
+      "Morshi",
+      "Mukhed",
+      "Murtizapur",
+      "Nagpur",
+      "Nanded",
+      "Nandgaon",
+      "Nandgaon Khandeshwar",
+      "Nandura",
+      "Nandurbar",
+      "Ner Parasopant",
+      "Nilanga",
+      "Pachora",
+      "Paithan",
+      "Palam",
+      "Parali Vaijyanath",
+      "Parbhani",
+      "Partur",
+      "Pathari",
+      "Patur",
+      "Pulgaon",
+      "Purna",
+      "Rahata",
+      "Rahuri (Vambori)",
+      "Rajura",
+      "Risod",
+      "Sangli",
+      "Savner",
+      "Sengoan",
+      "Shahada",
+      "Shegaon",
+      "Shevgaon",
+      "Shirpur",
+      "Shirur",
+      "Shrirampur",
+      "Sillod",
+      "Sindi",
+      "Sindi (Selu)",
+      "Sindkhed Raja",
+      "Sinner",
+      "Solapur",
+      "Sonpeth",
+      "Tadkalas",
+      "Taloda",
+      "Tasgaon",
+      "Telhara",
+      "Tuljapur",
+      "Udgir",
+      "Umared",
+      "Umarga",
+      "Umarked (Danki)",
+      "Umarkhed",
+      "Vani",
+      "Varora",
+      "Wardha",
+      "Washim",
+      "Washim (Ansing)",
+      "Yavatmal",
+      "Yeola"
+    ],
+    "Variety": [
+      "Other",
+      "Yellow"
+    ],
+    "Grade": [
+      "FAQ"
+    ]
+  },
+  "eligible_series": [
+    {
+      "district": "Ahmednagar",
+      "market": "Ahmednagar",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 978,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Ahmednagar",
+      "market": "Jamkhed",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1428,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Ahmednagar",
+      "market": "Kopargaon",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 2151,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Ahmednagar",
+      "market": "Kopargaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 103,
+      "full_latest_date": "2022-11-19"
+    },
+    {
+      "district": "Ahmednagar",
+      "market": "Rahata",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1939,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Ahmednagar",
+      "market": "Rahuri (Vambori)",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1383,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Ahmednagar",
+      "market": "Shevgaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 332,
+      "full_latest_date": "2025-01-01"
+    },
+    {
+      "district": "Ahmednagar",
+      "market": "Shrirampur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1567,
+      "full_latest_date": "2025-01-20"
+    },
+    {
+      "district": "Akola",
+      "market": "Akola",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2419,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Akola",
+      "market": "Murtizapur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1417,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Akola",
+      "market": "Patur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 673,
+      "full_latest_date": "2025-01-18"
+    },
+    {
+      "district": "Akola",
+      "market": "Telhara",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1054,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Amravati",
+      "market": "Achalpur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 752,
+      "full_latest_date": "2025-01-18"
+    },
+    {
+      "district": "Amravati",
+      "market": "Amravati",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 2141,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Amravati",
+      "market": "Anajngaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1010,
+      "full_latest_date": "2025-01-10"
+    },
+    {
+      "district": "Amravati",
+      "market": "Chandur Bazar",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1198,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Amravati",
+      "market": "Chandur Railway",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1036,
+      "full_latest_date": "2025-01-20"
+    },
+    {
+      "district": "Amravati",
+      "market": "Daryapur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1291,
+      "full_latest_date": "2025-02-18"
+    },
+    {
+      "district": "Amravati",
+      "market": "Dhamngaon-Railway",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1181,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Amravati",
+      "market": "Morshi",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1179,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Amravati",
+      "market": "Nandgaon Khandeshwar",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1107,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Beed",
+      "market": "Ambejaogai",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1774,
+      "full_latest_date": "2025-10-16"
+    },
+    {
+      "district": "Beed",
+      "market": "Beed",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1034,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Beed",
+      "market": "Gevrai",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1805,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Beed",
+      "market": "Kille Dharur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 978,
+      "full_latest_date": "2025-01-18"
+    },
+    {
+      "district": "Beed",
+      "market": "Majalgaon",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 2036,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Beed",
+      "market": "Parali Vaijyanath",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 2048,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Buldhana",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 937,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Buldhana (Dhad)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 606,
+      "full_latest_date": "2025-01-19"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Chikali",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2050,
+      "full_latest_date": "2025-05-27"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Deoulgaon Raja",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 69,
+      "full_latest_date": "2021-09-16"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Deoulgaon Raja",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2188,
+      "full_latest_date": "2025-01-13"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Khamgaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1978,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Lonar",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1728,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Malkapur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2232,
+      "full_latest_date": "2025-12-31"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Mehekar",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1741,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Nandura",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1719,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Shegaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1780,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Buldhana",
+      "market": "Sindkhed Raja",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 446,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Chandrapur",
+      "market": "Chandrapur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1433,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Chandrapur",
+      "market": "Rajura",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1461,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Chandrapur",
+      "market": "Varora",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1764,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Chattrapati Sambhajinagar",
+      "market": "Chattrapati Sambhajinagar",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1044,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Chattrapati Sambhajinagar",
+      "market": "Gangapur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 101,
+      "full_latest_date": "2024-08-05"
+    },
+    {
+      "district": "Chattrapati Sambhajinagar",
+      "market": "Gangapur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 510,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Chattrapati Sambhajinagar",
+      "market": "Kannad",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 508,
+      "full_latest_date": "2025-01-17"
+    },
+    {
+      "district": "Chattrapati Sambhajinagar",
+      "market": "Lasur Station",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1219,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Chattrapati Sambhajinagar",
+      "market": "Paithan",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 681,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Chattrapati Sambhajinagar",
+      "market": "Sillod",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1303,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Dharashiv (Usmanabad)",
+      "market": "Kalamb (Dharashiv)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2051,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Dharashiv (Usmanabad)",
+      "market": "Tuljapur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1740,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Dharashiv (Usmanabad)",
+      "market": "Umarga",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1226,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Dhule",
+      "market": "Dhule",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1111,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Dhule",
+      "market": "Shirpur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 991,
+      "full_latest_date": "2025-02-17"
+    },
+    {
+      "district": "Hingoli",
+      "market": "Hingoli",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1865,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Hingoli",
+      "market": "Hingoli (Kanegoan Naka)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1929,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Hingoli",
+      "market": "Sengoan",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2183,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Jalana",
+      "market": "Ambad (Vadigodri)",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 584,
+      "full_latest_date": "2025-01-10"
+    },
+    {
+      "district": "Jalana",
+      "market": "Bhokardan",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 627,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Jalana",
+      "market": "Bhokardan (Pimpalgaon Renu)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 281,
+      "full_latest_date": "2025-01-21"
+    },
+    {
+      "district": "Jalana",
+      "market": "Jalana",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2422,
+      "full_latest_date": "2025-05-30"
+    },
+    {
+      "district": "Jalana",
+      "market": "Partur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1422,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Jalgaon",
+      "market": "Amalner",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1038,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Jalgaon",
+      "market": "Chalisgaon",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 276,
+      "full_latest_date": "2022-06-15"
+    },
+    {
+      "district": "Jalgaon",
+      "market": "Chalisgaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 139,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Jalgaon",
+      "market": "Chopada",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 909,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Jalgaon",
+      "market": "Jalgaon",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 746,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Jalgaon",
+      "market": "Pachora",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 949,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Latur",
+      "market": "Ahmedpur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1263,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Latur",
+      "market": "Aurad Shahajani",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1345,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Latur",
+      "market": "Ausa",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1364,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Latur",
+      "market": "Chakur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 150,
+      "full_latest_date": "2024-06-27"
+    },
+    {
+      "district": "Latur",
+      "market": "Chakur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1258,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Latur",
+      "market": "Devani",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 779,
+      "full_latest_date": "2025-01-18"
+    },
+    {
+      "district": "Latur",
+      "market": "Jalkot",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 662,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Latur",
+      "market": "Latur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2036,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Latur",
+      "market": "Latur (Murud)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1310,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Latur",
+      "market": "Nilanga",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 654,
+      "full_latest_date": "2025-03-11"
+    },
+    {
+      "district": "Latur",
+      "market": "Udgir",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1906,
+      "full_latest_date": "2025-01-10"
+    },
+    {
+      "district": "Murum",
+      "market": "Dharashiv",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1369,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Nagpur",
+      "market": "Bhiwapur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 434,
+      "full_latest_date": "2025-04-06"
+    },
+    {
+      "district": "Nagpur",
+      "market": "Kalmeshwar",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 661,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Nagpur",
+      "market": "Katol",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2440,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nagpur",
+      "market": "Nagpur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1917,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Nagpur",
+      "market": "Savner",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 70,
+      "full_latest_date": "2015-06-16"
+    },
+    {
+      "district": "Nagpur",
+      "market": "Savner",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1555,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nagpur",
+      "market": "Umared",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 881,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Nanded",
+      "market": "Bhokar",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 546,
+      "full_latest_date": "2024-12-30"
+    },
+    {
+      "district": "Nanded",
+      "market": "Bhokar",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1452,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Nanded",
+      "market": "Dharmabad",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 862,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Nanded",
+      "market": "Loha",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 524,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nanded",
+      "market": "Mukhed",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 713,
+      "full_latest_date": "2025-03-18"
+    },
+    {
+      "district": "Nanded",
+      "market": "Nanded",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1279,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nandurbar",
+      "market": "Nandurbar",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1227,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Nandurbar",
+      "market": "Shahada",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 962,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nandurbar",
+      "market": "Taloda",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 384,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Nashik",
+      "market": "Lasalgaon",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1743,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nashik",
+      "market": "Lasalgaon (Niphad)",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 2063,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Nashik",
+      "market": "Lasalgaon (Vinchur)",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1190,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nashik",
+      "market": "Malegaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 671,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Nashik",
+      "market": "Nandgaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 691,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Nashik",
+      "market": "Sinner",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1148,
+      "full_latest_date": "2025-01-16"
+    },
+    {
+      "district": "Nashik",
+      "market": "Yeola",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1242,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Gangakhed",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1335,
+      "full_latest_date": "2025-10-06"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Jintur",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1730,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Manwat",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 619,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Palam",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 349,
+      "full_latest_date": "2025-01-22"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Parbhani",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 504,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Parbhani",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1342,
+      "full_latest_date": "2025-01-05"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Pathari",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 280,
+      "full_latest_date": "2024-06-08"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Pathari",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 705,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Purna",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 512,
+      "full_latest_date": "2025-01-17"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Sonpeth",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 534,
+      "full_latest_date": "2025-01-20"
+    },
+    {
+      "district": "Parbhani",
+      "market": "Tadkalas",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 391,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Pune",
+      "market": "Baramati",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 496,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Pune",
+      "market": "Shirur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 559,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Sangli",
+      "market": "Sangli",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 747,
+      "full_latest_date": "2024-11-18"
+    },
+    {
+      "district": "Sangli",
+      "market": "Tasgaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 506,
+      "full_latest_date": "2025-01-21"
+    },
+    {
+      "district": "Sholapur",
+      "market": "Barshi",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 980,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Sholapur",
+      "market": "Solapur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 802,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Wardha",
+      "market": "Arvi",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1467,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Wardha",
+      "market": "Ashti (Karanja)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1223,
+      "full_latest_date": "2025-01-23"
+    },
+    {
+      "district": "Wardha",
+      "market": "Hinganghat",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 2284,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Wardha",
+      "market": "Pulgaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1161,
+      "full_latest_date": "2025-01-16"
+    },
+    {
+      "district": "Wardha",
+      "market": "Sindi",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1076,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Wardha",
+      "market": "Sindi (Selu)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1601,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Wardha",
+      "market": "Wardha",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1598,
+      "full_latest_date": "2025-02-01"
+    },
+    {
+      "district": "Washim",
+      "market": "Karanja",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 2046,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Washim",
+      "market": "Malegaon (Washim)",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1453,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Washim",
+      "market": "Mangrulpeer",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1682,
+      "full_latest_date": "2025-12-24"
+    },
+    {
+      "district": "Washim",
+      "market": "Manora",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1594,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Washim",
+      "market": "Risod",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 1399,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Washim",
+      "market": "Washim",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1966,
+      "full_latest_date": "2025-12-31"
+    },
+    {
+      "district": "Washim",
+      "market": "Washim (Ansing)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1391,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Aarni",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 399,
+      "full_latest_date": "2025-01-21"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Babhulgaon",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1141,
+      "full_latest_date": "2025-01-07"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Digras",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1273,
+      "full_latest_date": "2025-04-29"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Kalamb",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 513,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Ner Parasopant",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1557,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Umarked (Danki)",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1504,
+      "full_latest_date": "2025-04-25"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Umarkhed",
+      "variety": "Other",
+      "grade": "FAQ",
+      "full_history_count": 208,
+      "full_latest_date": "2016-10-17"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Umarkhed",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1462,
+      "full_latest_date": "2025-01-25"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Vani",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1741,
+      "full_latest_date": "2025-01-24"
+    },
+    {
+      "district": "Yavatmal",
+      "market": "Yavatmal",
+      "variety": "Yellow",
+      "grade": "FAQ",
+      "full_history_count": 1738,
+      "full_latest_date": "2025-01-24"
+    }
+  ]
+}

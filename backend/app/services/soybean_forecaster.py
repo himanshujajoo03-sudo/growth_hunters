@@ -4,6 +4,7 @@ from datetime import date, timedelta
 import importlib.util
 import json
 import math
+from pathlib import Path
 from threading import Lock
 from typing import Any
 
@@ -213,45 +214,100 @@ def get_soybean_model_bundle() -> dict[str, Any]:
                 'Feature schema mismatch between loaded xgboost_model.json and inference pipeline.'
             )
 
-        # Build exact training-time categorical vocabularies & eligible series from Parquet (<= 2022-12-31)
+        # Load training-time categorical vocabularies & eligible series from static runtime_metadata.json when available
         store = get_parquet_store()
         soy_df = store['by_commodity']['soybean']
-        tier_markets = _compute_tier_markets(soy_df)
+        dm_to_apmc = store.get('dm_to_apmc', {})
+        backend_root = Path(__file__).resolve().parent.parent.parent
+        meta_candidates = [
+            model_dir / 'runtime_metadata.json',
+            backend_root / 'artifacts' / 'soybean' / 'runtime_metadata.json',
+        ]
+        meta_file = next((p for p in meta_candidates if p.exists()), None)
 
         eligible_series: dict[tuple[str, str], list[dict[str, Any]]] = {}
-        train_cats: dict[str, set[str]] = {c: set() for c in CAT_COLS}
-
-        for (dist, mkt, var, grd), grp in soy_df.groupby(['District', 'Market', 'Variety', 'Grade'], observed=True):
-            if (str(dist), str(mkt)) not in tier_markets:
-                continue
-            tr_cnt = int((grp['Arrival_Date'] <= TRAIN_CUTOFF).sum())
-            if tr_cnt < MIN_SERIES_TRAIN_ROWS:
-                continue
-            train_cats['District'].add(str(dist))
-            train_cats['Market'].add(str(mkt))
-            train_cats['Variety'].add(str(var))
-            train_cats['Grade'].add(str(grd))
-            key = (str(dist), str(mkt))
-            apmc = str(grp['apmc_code'].iloc[0])
-            eligible_series.setdefault(key, []).append(
-                {
-                    'apmc_code': apmc,
-                    'district': str(dist),
-                    'market': str(mkt),
-                    'variety': str(var),
-                    'grade': str(grd),
-                    'count': int(len(grp)),
-                    'latest_date': grp['Arrival_Date'].max(),
+        if meta_file is not None:
+            rt_meta = json.loads(meta_file.read_text(encoding='utf-8'))
+            raw_cats = rt_meta.get('cat_categories', {})
+            cat_dtypes = {
+                c: pd.CategoricalDtype(categories=list(raw_cats.get(c, [])), ordered=False)
+                for c in CAT_COLS
+            }
+            if not soy_df.empty:
+                series_agg = soy_df.groupby(['District', 'Market', 'Variety', 'Grade'], sort=False, observed=True).agg(
+                    cnt=('Modal_Price', 'size'),
+                    max_d=('Arrival_Date', 'max'),
+                )
+                series_stats = {
+                    (str(k[0]), str(k[1]), str(k[2]), str(k[3])): (int(cnt_v), max_v)
+                    for k, cnt_v, max_v in zip(
+                        series_agg.index.tolist(),
+                        series_agg['cnt'].tolist(),
+                        series_agg['max_d'].tolist(),
+                    )
                 }
-            )
+            else:
+                series_stats = {}
+
+            for item in rt_meta.get('eligible_series', []):
+                dist = str(item['district'])
+                mkt = str(item['market'])
+                var = str(item['variety'])
+                grd = str(item['grade'])
+                key = (dist, mkt)
+                apmc = dm_to_apmc.get(key)
+                if not apmc:
+                    continue
+                cnt_val, max_dt = series_stats.get((dist, mkt, var, grd), (0, date.min))
+                if cnt_val <= 0:
+                    continue
+                eligible_series.setdefault(key, []).append(
+                    {
+                        'apmc_code': str(apmc),
+                        'district': dist,
+                        'market': mkt,
+                        'variety': var,
+                        'grade': grd,
+                        'count': cnt_val,
+                        'latest_date': max_dt,
+                    }
+                )
+            tier_markets = set(eligible_series.keys())
+        else:
+            tier_markets = _compute_tier_markets(soy_df)
+            train_cats: dict[str, set[str]] = {c: set() for c in CAT_COLS}
+
+            for (dist, mkt, var, grd), grp in soy_df.groupby(['District', 'Market', 'Variety', 'Grade'], observed=True):
+                if (str(dist), str(mkt)) not in tier_markets:
+                    continue
+                tr_cnt = int((grp['Arrival_Date'] <= TRAIN_CUTOFF).sum())
+                if tr_cnt < MIN_SERIES_TRAIN_ROWS:
+                    continue
+                train_cats['District'].add(str(dist))
+                train_cats['Market'].add(str(mkt))
+                train_cats['Variety'].add(str(var))
+                train_cats['Grade'].add(str(grd))
+                key = (str(dist), str(mkt))
+                apmc = str(grp['apmc_code'].iloc[0])
+                eligible_series.setdefault(key, []).append(
+                    {
+                        'apmc_code': apmc,
+                        'district': str(dist),
+                        'market': str(mkt),
+                        'variety': str(var),
+                        'grade': str(grd),
+                        'count': int(len(grp)),
+                        'latest_date': grp['Arrival_Date'].max(),
+                    }
+                )
+
+            cat_dtypes = {
+                c: pd.CategoricalDtype(categories=sorted(train_cats[c]), ordered=False)
+                for c in CAT_COLS
+            }
 
         for key in eligible_series:
             eligible_series[key].sort(key=lambda s: (s['latest_date'], s['count']), reverse=True)
-
-        cat_dtypes = {
-            c: pd.CategoricalDtype(categories=sorted(train_cats[c]), ordered=False)
-            for c in CAT_COLS
-        }
 
         sample_codes = [
             f"{v[0]['market']} ({v[0]['apmc_code']})"
@@ -266,6 +322,7 @@ def get_soybean_model_bundle() -> dict[str, Any]:
             'tier_markets': tier_markets,
             'eligible_series': eligible_series,
             'sample_codes': sample_codes,
+            'prediction_cache': {},
         }
         _MODEL_DIR_KEY = dir_key
         return _MODEL_BUNDLE
@@ -364,6 +421,12 @@ def predict_soybean_series(
     else:
         chosen = series_options[0]
 
+    pred_cache = bundle.setdefault('prediction_cache', {})
+    cache_key = (chosen['apmc_code'], chosen['variety'], chosen['grade'])
+    cached_report = pred_cache.get(cache_key)
+    if cached_report is not None:
+        return cached_report.model_copy(update={'synthetic_records_excluded': synthetic_excluded})
+
     store = get_parquet_store()
     soy_df = store['by_commodity']['soybean']
     raw_series = soy_df[
@@ -437,14 +500,20 @@ def predict_soybean_series(
             q10 = q90 = 0.0
             unc_note = f'Only {len(resids)} test pairs in 2024–2025; uncertainty interval omitted (<15 residuals).'
 
+        tail20 = test_pairs.tail(20)
         bt_points = [
             BacktestPointOut(
-                observation_date=r['next_date'],
-                actual_modal_price=round(float(r['next_modal']), 2),
-                model_predicted_price=round(float(r['pred_modal']), 2),
-                baseline_predicted_price=round(float(r['modal_origin']), 2),
+                observation_date=n_dt,
+                actual_modal_price=round(float(n_mod), 2),
+                model_predicted_price=round(float(p_mod), 2),
+                baseline_predicted_price=round(float(b_mod), 2),
             )
-            for _, r in test_pairs.tail(20).iterrows()
+            for n_dt, n_mod, p_mod, b_mod in zip(
+                tail20['next_date'].tolist(),
+                tail20['next_modal'].tolist(),
+                tail20['pred_modal'].tolist(),
+                tail20['modal_origin'].tolist(),
+            )
         ]
     else:
         series_mae = pooled_xgb['mae']
@@ -502,7 +571,7 @@ def predict_soybean_series(
         + stale_note
     )
 
-    return ForecastReportOut(
+    report = ForecastReportOut(
         commodity_slug='soybean',
         commodity_name='Soybean',
         mandi_code=chosen['apmc_code'],
@@ -539,3 +608,8 @@ def predict_soybean_series(
         forecast_horizon=horizon_pts,
         eligible_mandis_sample=bundle['sample_codes'],
     )
+    with _MODEL_LOCK:
+        if len(pred_cache) >= 64:
+            pred_cache.pop(next(iter(pred_cache)))
+        pred_cache[cache_key] = report
+    return report

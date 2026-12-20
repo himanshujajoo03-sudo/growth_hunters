@@ -144,8 +144,10 @@ VIDARBHA_TARGET_DISTRICTS = ['Akola', 'Amravati', 'Nagpur', 'Washim', 'Yavatmal'
 PARQUET_SOURCE_NAME = 'agmarknet_maharashtra_parquet_2015_2025'
 
 _STORE_LOCK = Lock()
+_RESULT_CACHE_LOCK = Lock()
 _CACHED_STORE: dict[str, Any] | None = None
 _CACHED_PATH_KEY: str | None = None
+_INTEL_CACHE_MAX = 48
 
 
 def resolve_target_commodity_slug(raw: str | None) -> str | None:
@@ -232,9 +234,12 @@ def get_parquet_store() -> dict[str, Any]:
                     del bdf
                     continue
 
-                bdf['Arrival_Date'] = pd.to_datetime(bdf['Arrival_Date']).dt.date
+                first_dt = bdf['Arrival_Date'].iloc[0]
+                if type(first_dt) is not date:
+                    bdf['Arrival_Date'] = pd.to_datetime(bdf['Arrival_Date']).dt.date
                 for col in ('State', 'District', 'Market', 'Commodity', 'Variety', 'Grade', 'commodity_slug'):
-                    bdf[col] = bdf[col].astype(str)
+                    if bdf[col].isna().any():
+                        bdf[col] = bdf[col].fillna('').astype(str)
 
                 for st, dist, mkt in bdf[['State', 'District', 'Market']].drop_duplicates().itertuples(index=False, name=None):
                     entity_pairs.add((st, dist, mkt))
@@ -333,7 +338,8 @@ def get_parquet_store() -> dict[str, Any]:
             sub['apmc_code'] = sub['apmc_code'].cat.remove_unused_categories()
             del pair_lookup, pair_ids
 
-            sub = sub.sort_values('Arrival_Date').reset_index(drop=True)
+            if not sub['Arrival_Date'].is_monotonic_increasing:
+                sub = sub.sort_values('Arrival_Date').reset_index(drop=True)
 
             total_records += int(len(sub))
             s_min = sub['Arrival_Date'].min()
@@ -406,10 +412,18 @@ def get_parquet_store() -> dict[str, Any]:
         gc.collect()
         pa.default_memory_pool().release_unused()
 
+        source_label = (
+            f'agmarknet_maharashtra_parquet_{min_date.year}_{max_date.year}'
+            if min_date is not None and max_date is not None
+            else PARQUET_SOURCE_NAME
+        )
+
         store = {
             'path': path,
+            'source_name': source_label,
             'by_commodity': by_commodity,
             'apmc_meta': apmc_meta,
+            'dm_to_apmc': apmc_map,
             'name_to_apmc': name_to_apmc,
             'total_records': total_records,
             'min_date': min_date,
@@ -420,6 +434,9 @@ def get_parquet_store() -> dict[str, Any]:
             'unique_districts': unique_districts,
             'quality_mkt_rows': quality_mkt_rows,
             'quality_vid_rows': quality_vid_rows,
+            'default_commodity_comparisons': None,
+            'mandi_comparisons_cache': {},
+            'intel_cache': {},
         }
         _CACHED_STORE = store
         _CACHED_PATH_KEY = path_key
@@ -509,6 +526,9 @@ def get_parquet_commodity_comparisons(
             for spec in TARGET_COMMODITY_SPECS.values()
         ]
 
+    if date_from is None and date_to is None and store['default_commodity_comparisons'] is not None:
+        return list(store['default_commodity_comparisons'])
+
     out: list[CommodityComparisonItem] = []
     for slug, spec in TARGET_COMMODITY_SPECS.items():
         sub = store['by_commodity'][slug]
@@ -568,6 +588,10 @@ def get_parquet_commodity_comparisons(
                 is_historical=True,
             )
         )
+    if date_from is None and date_to is None:
+        with _RESULT_CACHE_LOCK:
+            if store['default_commodity_comparisons'] is None:
+                store['default_commodity_comparisons'] = list(out)
     return out
 
 
@@ -581,6 +605,9 @@ def get_parquet_mandi_comparisons(
     if not slug or not _state_allows_maharashtra(state):
         return []
     store = get_parquet_store()
+    if date_from is None and date_to is None and slug in store['mandi_comparisons_cache']:
+        return list(store['mandi_comparisons_cache'][slug])
+
     sub = store['by_commodity'][slug]
     if date_from is not None:
         sub = sub[sub['Arrival_Date'] >= date_from]
@@ -590,24 +617,34 @@ def get_parquet_mandi_comparisons(
         return []
 
     # Latest row per apmc_code (using mean if multiple varieties reported on latest date)
-    grp = sub.groupby('apmc_code', sort=False).agg(
+    grp = sub.groupby('apmc_code', sort=False, observed=True).agg(
         observations_count=('Modal_Price', 'size'),
         avg_modal_price=('Modal_Price', 'mean'),
         latest_date=('Arrival_Date', 'max'),
     )
     latest_joined = sub.merge(grp[['latest_date']], left_on=['apmc_code', 'Arrival_Date'], right_on=['apmc_code', 'latest_date'])
-    latest_vals = latest_joined.groupby('apmc_code', sort=False).agg(
+    latest_vals = latest_joined.groupby('apmc_code', sort=False, observed=True).agg(
         latest_modal_price=('Modal_Price', 'mean'),
         min_price=('Min_Price', 'min'),
         max_price=('Max_Price', 'max'),
     )
     merged = grp.join(latest_vals)
 
+    apmc_meta = store['apmc_meta']
+    source_name = store['source_name']
     items: list[MandiComparisonItem] = []
-    for code, r in merged.iterrows():
-        meta = store['apmc_meta'][str(code)]
-        min_p = round(float(r['min_price']), 2) if pd.notna(r['min_price']) else None
-        max_p = round(float(r['max_price']), 2) if pd.notna(r['max_price']) else None
+    for code, obs_cnt, avg_p, l_dt, l_modal, min_v, max_v in zip(
+        merged.index,
+        merged['observations_count'].tolist(),
+        merged['avg_modal_price'].tolist(),
+        merged['latest_date'].tolist(),
+        merged['latest_modal_price'].tolist(),
+        merged['min_price'].tolist(),
+        merged['max_price'].tolist(),
+    ):
+        meta = apmc_meta[str(code)]
+        min_p = round(float(min_v), 2) if pd.notna(min_v) else None
+        max_p = round(float(max_v), 2) if pd.notna(max_v) else None
         items.append(
             MandiComparisonItem(
                 apmc_code=meta['apmc_code'],
@@ -618,20 +655,23 @@ def get_parquet_mandi_comparisons(
                 mandi_fee_pct=meta['mandi_fee_pct'],
                 hammali_per_qtl=meta['hammali_per_qtl'],
                 procurement_desk_open=meta['procurement_desk_open'],
-                latest_date=r['latest_date'],
-                latest_modal_price=round(float(r['latest_modal_price']), 2),
+                latest_date=l_dt,
+                latest_modal_price=round(float(l_modal), 2),
                 min_price=min_p,
                 max_price=max_p,
-                avg_modal_price=round(float(r['avg_modal_price']), 2),
+                avg_modal_price=round(float(avg_p), 2),
                 latest_arrival_tonnes=None,
-                observations_count=int(r['observations_count']),
-                source=PARQUET_SOURCE_NAME,
+                observations_count=int(obs_cnt),
+                source=source_name,
                 data_classification='genuine',
                 is_historical=True,
             )
         )
 
     items.sort(key=lambda x: (x.latest_date or date.min, x.latest_modal_price or 0.0), reverse=True)
+    if date_from is None and date_to is None:
+        with _RESULT_CACHE_LOCK:
+            store['mandi_comparisons_cache'].setdefault(slug, list(items))
     return items
 
 
@@ -680,27 +720,41 @@ def query_parquet_prices(
     from datetime import datetime, timezone
 
     now_ts = datetime.now(timezone.utc)
-    for row_idx, r in page.iterrows():
-        spec = TARGET_COMMODITY_SPECS[str(r['commodity_slug'])]
+    src_name = store['source_name']
+    imp_file = store['path'].name
+    for row_idx, c_slug, var, mkt, code, dist, st, arr_dt, min_v, max_v, mod_v in zip(
+        page.index.tolist(),
+        page['commodity_slug'].tolist(),
+        page['Variety'].tolist(),
+        page['Market'].tolist(),
+        page['apmc_code'].tolist(),
+        page['District'].tolist(),
+        page['State'].tolist(),
+        page['Arrival_Date'].tolist(),
+        page['Min_Price'].tolist(),
+        page['Max_Price'].tolist(),
+        page['Modal_Price'].tolist(),
+    ):
+        spec = TARGET_COMMODITY_SPECS[str(c_slug)]
         items.append(
             MarketPriceOut(
                 id=100_000 + int(row_idx),
                 commodity=spec.name,
                 commodity_slug=spec.slug,
-                variety=str(r['Variety']),
-                mandi=str(r['Market']),
-                apmc_code=str(r['apmc_code']),
-                district=str(r['District']),
-                state=str(r['State']),
-                observation_date=r['Arrival_Date'],
-                min_price=round(float(r['Min_Price']), 2) if pd.notna(r['Min_Price']) else None,
-                max_price=round(float(r['Max_Price']), 2) if pd.notna(r['Max_Price']) else None,
-                modal_price=round(float(r['Modal_Price']), 2),
+                variety=str(var),
+                mandi=str(mkt),
+                apmc_code=str(code),
+                district=str(dist),
+                state=str(st),
+                observation_date=arr_dt,
+                min_price=round(float(min_v), 2) if pd.notna(min_v) else None,
+                max_price=round(float(max_v), 2) if pd.notna(max_v) else None,
+                modal_price=round(float(mod_v), 2),
                 arrival_tonnes=None,
-                source=PARQUET_SOURCE_NAME,
+                source=src_name,
                 source_type='historical_parquet',
                 data_classification='genuine',
-                import_filename='maharashtra_target_commodities.parquet',
+                import_filename=imp_file,
                 is_historical=True,
                 fetch_timestamp=now_ts,
             )
@@ -772,6 +826,11 @@ def compute_parquet_price_intelligence(
             is_historical=True,
         )
 
+    cache_key = (slug, window_days, selected_mandi['apmc_code'] if selected_mandi else 'ALL')
+    cached_intel = store['intel_cache'].get(cache_key)
+    if cached_intel is not None:
+        return cached_intel
+
     all_com = store['by_commodity'][slug]
     sub = all_com[all_com['apmc_code'] == selected_mandi['apmc_code']] if selected_mandi else all_com
 
@@ -823,17 +882,23 @@ def compute_parquet_price_intelligence(
         .reset_index()
     )
 
+    source_name = store['source_name']
     full_series: list[PriceTrendPointOut] = [
         PriceTrendPointOut(
-            observation_date=r['Arrival_Date'],
-            min_price=round(float(r['min_price']), 2) if pd.notna(r['min_price']) else None,
-            max_price=round(float(r['max_price']), 2) if pd.notna(r['max_price']) else None,
-            modal_price=round(float(r['modal_price']), 2),
+            observation_date=arr_dt,
+            min_price=round(float(min_v), 2) if pd.notna(min_v) else None,
+            max_price=round(float(max_v), 2) if pd.notna(max_v) else None,
+            modal_price=round(float(mod_v), 2),
             arrival_tonnes=None,
-            source=PARQUET_SOURCE_NAME,
+            source=source_name,
             is_historical=True,
         )
-        for _, r in daily.iterrows()
+        for arr_dt, min_v, max_v, mod_v in zip(
+            daily['Arrival_Date'].tolist(),
+            daily['min_price'].tolist(),
+            daily['max_price'].tolist(),
+            daily['modal_price'].tolist(),
+        )
     ]
 
     latest_pt = full_series[-1]
@@ -901,13 +966,13 @@ def compute_parquet_price_intelligence(
         recent_all = all_com
 
     m_stats: list[MandiWindowComparisonOut] = []
-    tot_counts = all_com.groupby('apmc_code', sort=False).size().to_dict()
-    for code, grp in recent_all.groupby('apmc_code', sort=False):
-        grp = grp.sort_values('Arrival_Date')
-        m_latest_date = grp['Arrival_Date'].iloc[-1]
+    tot_counts = all_com.groupby('apmc_code', sort=False, observed=True).size().to_dict()
+    for code, grp in recent_all.groupby('apmc_code', sort=False, observed=True):
+        dates_list = grp['Arrival_Date'].tolist()
+        modals_list = grp['Modal_Price'].tolist()
+        m_latest_date = dates_list[-1]
         m_cutoff = m_latest_date - timedelta(days=window_days - 1)
-        m_win = grp[grp['Arrival_Date'] >= m_cutoff]
-        m_modals = m_win['Modal_Price'].tolist()
+        m_modals = [m for dt_v, m in zip(dates_list, modals_list) if dt_v >= m_cutoff]
         m_rets = [
             ((m_modals[i] - m_modals[i - 1]) / m_modals[i - 1]) * 100.0
             for i in range(1, len(m_modals))
@@ -919,7 +984,8 @@ def compute_parquet_price_intelligence(
             if len(m_modals) > 1 and m_modals[0] > 0
             else None
         )
-        last_r = grp.iloc[-1]
+        last_min = grp['Min_Price'].iloc[-1]
+        last_max = grp['Max_Price'].iloc[-1]
         meta = store['apmc_meta'][str(code)]
         m_stats.append(
             MandiWindowComparisonOut(
@@ -927,12 +993,12 @@ def compute_parquet_price_intelligence(
                 mandi_name=meta['name'],
                 district=meta['district'],
                 state=meta['state'],
-                observations_in_window=int(len(m_win)),
-                total_observations=int(tot_counts.get(str(code), len(grp))),
+                observations_in_window=int(len(m_modals)),
+                total_observations=int(tot_counts.get(str(code), len(dates_list))),
                 latest_date=m_latest_date,
-                latest_modal_price=round(float(last_r['Modal_Price']), 2),
-                min_price=round(float(last_r['Min_Price']), 2) if pd.notna(last_r['Min_Price']) else None,
-                max_price=round(float(last_r['Max_Price']), 2) if pd.notna(last_r['Max_Price']) else None,
+                latest_modal_price=round(float(modals_list[-1]), 2),
+                min_price=round(float(last_min), 2) if pd.notna(last_min) else None,
+                max_price=round(float(last_max), 2) if pd.notna(last_max) else None,
                 window_avg_modal_price=round(float(mean(m_modals)), 2),
                 window_change_pct=m_win_pct,
                 daily_return_std_pct=m_vol,
@@ -943,7 +1009,7 @@ def compute_parquet_price_intelligence(
     m_stats.sort(key=lambda x: (x.latest_date, x.latest_modal_price), reverse=True)
 
     # District-level genuine benchmarks (top 12 active districts by observations in recent window)
-    dist_grp = recent_all.groupby('District', sort=False).agg(
+    dist_grp = recent_all.groupby('District', sort=False, observed=True).agg(
         observations_count=('Modal_Price', 'size'),
         markets_count=('apmc_code', 'nunique'),
         avg_modal_price=('Modal_Price', 'mean'),
@@ -966,11 +1032,11 @@ def compute_parquet_price_intelligence(
         )
     dist_benchmarks.sort(key=lambda d: (not d.is_vidarbha_5, -d.observations_count))
 
-    # Real 12-month historical seasonal modal price index across 2015-2025 (Price-Only, NO fake arrivals)
+    # Real historical seasonal modal price index across retained years (Price-Only, NO fake arrivals)
     month_names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-    mon_series = pd.to_datetime(sub['Arrival_Date']).dt.month
+    mon_arr = np.fromiter((d.month for d in sub['Arrival_Date']), dtype=np.int8, count=len(sub))
     overall_avg = float(sub['Modal_Price'].mean()) if not sub.empty else 0.0
-    m_grp = sub.assign(_m=mon_series).groupby('_m', sort=True).agg(
+    m_grp = sub.assign(_m=mon_arr).groupby('_m', sort=True).agg(
         avg_modal=('Modal_Price', 'mean'),
         obs=('Modal_Price', 'size'),
     )
@@ -988,7 +1054,7 @@ def compute_parquet_price_intelligence(
                 )
             )
 
-    return PriceIntelligenceOut(
+    result = PriceIntelligenceOut(
         commodity_slug=spec.slug,
         commodity_name=spec.name,
         variety=spec.default_variety,
@@ -1006,6 +1072,11 @@ def compute_parquet_price_intelligence(
         synthetic_records_excluded=0,
         is_historical=True,
     )
+    with _RESULT_CACHE_LOCK:
+        if len(store['intel_cache']) >= _INTEL_CACHE_MAX:
+            store['intel_cache'].pop(next(iter(store['intel_cache'])))
+        store['intel_cache'][cache_key] = result
+    return result
 
 
 def get_parquet_quality_contributions() -> dict[str, Any]:
@@ -1036,5 +1107,5 @@ def get_parquet_quality_contributions() -> dict[str, Any]:
         'commodity_coverage': com_rows,
         'mandi_coverage': store['quality_mkt_rows'],
         'vidarbha_coverage': store['quality_vid_rows'],
-        'source_name': PARQUET_SOURCE_NAME,
+        'source_name': store['source_name'],
     }

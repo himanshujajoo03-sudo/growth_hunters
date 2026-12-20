@@ -543,8 +543,8 @@ def test_genuine_parquet_loading_and_six_commodities_coverage(tmp_path: Path):
         h = health.json()
         assert h['status'] == 'ok'
         assert h['genuine_dataset_available'] is True
-        assert h['parquet_genuine_records'] == 1011493
-        assert h['genuine_price_records'] == 1011493
+        assert h['parquet_genuine_records'] == 372162
+        assert h['genuine_price_records'] == 372162
         assert h['soybean_model_available'] is True
 
         comps = client.get('/api/v1/comparisons/commodities', params={'data_classification': 'genuine'})
@@ -552,7 +552,7 @@ def test_genuine_parquet_loading_and_six_commodities_coverage(tmp_path: Path):
         rows = comps.json()
         slugs = {r['commodity_slug'] for r in rows}
         assert slugs == {'soybean', 'wheat', 'cotton', 'maize', 'tur', 'chana'}
-        assert sum(r['observations_count'] for r in rows) == 1011493
+        assert sum(r['observations_count'] for r in rows) == 372162
         # AGMARKNET processed dataset has no arrival quantity; never fabricate 0
         assert all(r['reported_arrivals_tonnes'] is None for r in rows)
         assert all(r['latest_modal_price'] is not None for r in rows)
@@ -627,12 +627,12 @@ def test_soybean_unsupported_mandi_and_other_commodities_unavailable(tmp_path: P
             assert res.json()['model_status'] == 'unavailable'
             assert res.json()['forecast_horizon'] == []
 
-        # 2. Unsupported/omitted Tier-3 Soybean market (not in 134 trained Tier-1/2 markets)
-        ghoti_code = resolve_apmc_code('Ghoti')
-        assert ghoti_code is not None
+        # 2. Unsupported/omitted Tier-3 Soybean market (not in trained Tier-1/2 markets)
+        akole_meta = resolve_apmc_code('Akole')
+        assert akole_meta is not None
         res_tier3 = client.get(
             '/api/v1/intelligence/forecast',
-            params={'commodity': 'soybean', 'mandi': ghoti_code},
+            params={'commodity': 'soybean', 'mandi': akole_meta['apmc_code']},
         )
         assert res_tier3.status_code == 200
         assert res_tier3.json()['model_status'] == 'unavailable'
